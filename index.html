@@ -81,7 +81,7 @@ pre.stata-out{background:#fbfbfb;border:1px solid #e3e7ec;border-left:4px solid 
 <div id="tab-full">
 <section class="card"><h2>1. Đề tài và câu hỏi nghiên cứu</h2>
 <p>Đề tài xem xét việc doanh nghiệp sử dụng <b>khoản phải trả người bán</b> — một dạng tín dụng thương mại do nhà cung cấp cho phép trả chậm — có liên hệ như thế nào với <b>hiệu quả hoạt động</b>, đo bằng vòng quay tổng tài sản. Nghiên cứu đồng thời hỏi liệu <b>thanh khoản</b> có làm mối liên hệ này thay đổi hay không.</p>
-<p>Về kinh tế, trả chậm có thể hỗ trợ vốn lưu động và duy trì hoạt động, nhưng phụ thuộc quá nhiều cũng có thể phản ánh thiếu tiền hoặc tạo áp lực thanh toán. Doanh nghiệp thanh khoản tốt có khả năng quản lý nghĩa vụ với nhà cung cấp khác doanh nghiệp thiếu thanh khoản; đó là cơ sở của biến tương tác. Mục tiêu của bài thực hành là đo <b>mối liên hệ có điều kiện</b> bằng OLS, không khẳng định khoản phải trả là nguyên nhân gây thay đổi hiệu quả.</p></section>
+<p>Về kinh tế, trả chậm có thể hỗ trợ vốn lưu động và duy trì hoạt động, nhưng phụ thuộc quá nhiều cũng có thể phản ánh thiếu tiền hoặc tạo áp lực thanh toán. Doanh nghiệp thanh khoản tốt có khả năng quản lý nghĩa vụ với nhà cung cấp khác doanh nghiệp thiếu thanh khoản; đó là cơ sở của biến tương tác. Mục tiêu của bài thực hành là đo <b>mối liên hệ có điều kiện</b> bằng OLS, không khẳng định khoản phải trả là nguyên nhân gây thay đổi hiệu quả.</p><p id="cite-doi" class="note"><b>Bài tham khảo:</b> Dương Trọng Đoàn (2026). Tác động của khoản phải trả thương mại đến hiệu quả hoạt động của doanh nghiệp niêm yết trên thị trường chứng khoán Việt Nam. <i>Tạp chí Công Thương</i>, số 2/2026. DOI: <a href="https://doi.org/10.62831/202602025" target="_blank" rel="noopener">10.62831/202602025</a>. Bài gốc dùng dữ liệu 2011–2022 với OLS, FEM, REM, 2SLS; bài này làm lại trên 2021–2025.</p></section>
 
 <section class="card"><h2>2. Dữ liệu bảng và chọn mẫu</h2><p>Đã ghép báo cáo kết quả kinh doanh với bảng cân đối theo mã và năm. Sau tiêu chí hợp lệ còn <b>7,015 quan sát công ty–năm</b> thuộc <b>1,454 mã</b>; số quan sát theo năm: 2021: 1,388, 2022: 1,407, 2023: 1,408, 2024: 1,406, 2025: 1,406. Mẫu không cân bằng.</p>
 <p><b>Vì sao chọn các công ty này?</b> Phạm vi tải là toàn bộ mã có trong dữ liệu thị trường HOSE, HNX và UPCoM. Doanh nghiệp niêm yết được chọn vì báo cáo tài chính năm công khai giúp lấy cùng các khoản mục giữa nhiều công ty và nhiều kỳ. Một dòng là một công ty trong một năm; cách tổ chức này tạo dữ liệu bảng để so sánh khác biệt giữa công ty và thay đổi theo thời gian.</p>
@@ -2915,7 +2915,7 @@ pre.stata-out{background:#fbfbfb;border:1px solid #e3e7ec;border-left:4px solid 
     <tr>
       <th>TPR</th>
       <td>−</td>
-      <td>Bài tham khảo: phụ thuộc tín dụng nhà cung cấp phản ánh thiếu tiền và áp lực thanh toán, làm giảm hiệu quả</td>
+      <td><a href="https://doi.org/10.62831/202602025" target="_blank" rel="noopener">Dương Trọng Đoàn (2026)</a>: phụ thuộc tín dụng nhà cung cấp phản ánh thiếu tiền và áp lực thanh toán, làm giảm hiệu quả</td>
       <td>+***</td>
       <td>+*</td>
       <td>+***</td>
@@ -3120,7 +3120,7 @@ pre.stata-out{background:#fbfbfb;border:1px solid #e3e7ec;border-left:4px solid 
   </tbody>
 </table></div></section>
 
-<section class="card"><h2>Nguồn và tính tái lập</h2><p>Nguồn dữ liệu báo cáo tài chính: <a href="https://stock.quanganh.org/vi/downloads">trang tải dữ liệu cổ phiếu Việt Nam của Quang Anh</a>; nguồn được trang này ghi cho chỉ số cổ phiếu là Vietcap và bổ sung SSI đối với một số chuỗi chỉ số. Bộ dữ liệu kèm theo trong thư mục <code>data_source</code>.</p><p>Bài tham khảo: <a href="https://nckh.tapchicongthuong.vn/j/nckh/articles/3252-the-effects-of-trade-payables-on-the-performance-of-firms-listed-on-the-vietnam-stock-exchange?lang=en-US">The effects of trade payables on the performance of firms listed on the Vietnam Stock Exchange</a>. Tóm tắt bài báo đề cập panel 2011–2022, thanh khoản điều tiết quan hệ và sử dụng OLS, FE, RE, 2SLS. Bài này dùng 2021–2025 để thực hành, vì vậy khác kỳ nghiên cứu gốc.</p></section>
+<section class="card"><h2>Nguồn và tính tái lập</h2><p>Nguồn dữ liệu báo cáo tài chính: <a href="https://stock.quanganh.org/vi/downloads">trang tải dữ liệu cổ phiếu Việt Nam của Quang Anh</a>; nguồn được trang này ghi cho chỉ số cổ phiếu là Vietcap và bổ sung SSI đối với một số chuỗi chỉ số. Bộ dữ liệu kèm theo trong thư mục <code>data_source</code>.</p><p>Bài tham khảo: Dương Trọng Đoàn (2026). Tác động của khoản phải trả thương mại đến hiệu quả hoạt động của doanh nghiệp niêm yết trên thị trường chứng khoán Việt Nam. <i>Tạp chí Công Thương</i>, số 2/2026. DOI: <a href="https://doi.org/10.62831/202602025" target="_blank" rel="noopener">10.62831/202602025</a>. Trang bài báo: <a href="https://nckh.tapchicongthuong.vn/j/nckh/articles/3252-the-effects-of-trade-payables-on-the-performance-of-firms-listed-on-the-vietnam-stock-exchange?lang=en-US">The effects of trade payables on the performance of firms listed on the Vietnam Stock Exchange</a>. Tóm tắt bài báo đề cập panel 2011–2022, thanh khoản điều tiết quan hệ và sử dụng OLS, FE, RE, 2SLS. Bài này dùng 2021–2025 để thực hành, vì vậy khác kỳ nghiên cứu gốc.</p></section>
 
 </div>
 <div id="tab-tables" hidden><section class="card gallery"><h3>Bảng 1. Đặc điểm dữ liệu bảng</h3><div class="scroll"><table class="dataframe data text">
@@ -5870,7 +5870,7 @@ pre.stata-out{background:#fbfbfb;border:1px solid #e3e7ec;border-left:4px solid 
     <tr>
       <th>TPR</th>
       <td>−</td>
-      <td>Bài tham khảo: phụ thuộc tín dụng nhà cung cấp phản ánh thiếu tiền và áp lực thanh toán, làm giảm hiệu quả</td>
+      <td><a href="https://doi.org/10.62831/202602025" target="_blank" rel="noopener">Dương Trọng Đoàn (2026)</a>: phụ thuộc tín dụng nhà cung cấp phản ánh thiếu tiền và áp lực thanh toán, làm giảm hiệu quả</td>
       <td>+***</td>
       <td>+*</td>
       <td>+***</td>
