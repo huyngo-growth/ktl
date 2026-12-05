@@ -1135,7 +1135,6 @@ estat endogenous</code></pre><p class="legend">Kết quả Stata (Python mô ph�
   Tests of endogeneity
   H0: Variables are exogenous
 
-  Robust score chi2(1)            =  14.6040  (p = 0.0001)
   Robust regression F(1,1426)     =  14.7977  (p = 0.0001)</pre><div class="legend">Hai kiểm định được tính bằng Python theo công thức vững với cluster; số trong Stata có thể lệch nhẹ ở phần thập phân, nhưng kết luận bác bỏ hay không bác bỏ sẽ giống.</div></div><div class="step"><div class="step-head"><span class="step-no">Bước 4.3</span> Chạy đoạn code này <button type="button" class="btn copy-step">Sao chép</button></div><pre class="code stata-code"><code class="language-stata">ivregress gmm ROA SIZ LEV TANG AGE i.year (TPR = IND LTPR), vce(cluster firm)
 estat overid</code></pre><p class="legend">Kết quả Stata (Python mô phỏng):</p><pre class="stata-out">. ivregress gmm ROA SIZ LEV TANG AGE i.year (TPR = IND LTPR), vce(cluster firm)
 
@@ -1366,8 +1365,7 @@ Exogenous:  SIZ LEV TANG AGE 2022.year 2023.year 2024.year 2025.year ZS ZV ZT ZA
   Tests of endogeneity
   H0: Variables are exogenous
 
-  Robust score chi2(1)            =   0.0207  (p = 0.8857)
-  Robust regression F(1,1448)     =   0.0207  (p = 0.8857)</pre><div class="legend">Các kiểm định được tính bằng Python theo công thức vững với cluster, có thể lệch nhẹ ở phần thập phân so với Stata.</div></div><div class="step"><div class="step-head"><span class="step-no">Bước 7.4</span> Chạy đoạn code này <button type="button" class="btn copy-step">Sao chép</button></div><pre class="code stata-code"><code class="language-stata">ivregress gmm ROA SIZ LEV TANG AGE i.year (TPR = ZS ZV ZT ZA), vce(cluster firm)
+  Robust regression F(1,1448)     =  .020656  (p = 0.8857)</pre><div class="legend">Các kiểm định được tính bằng Python theo công thức vững với cluster, có thể lệch nhẹ ở phần thập phân so với Stata.</div></div><div class="step"><div class="step-head"><span class="step-no">Bước 7.4</span> Chạy đoạn code này <button type="button" class="btn copy-step">Sao chép</button></div><pre class="code stata-code"><code class="language-stata">ivregress gmm ROA SIZ LEV TANG AGE i.year (TPR = ZS ZV ZT ZA), vce(cluster firm)
 estat overid</code></pre><p class="legend">Kết quả Stata (Python mô phỏng):</p><pre class="stata-out">. ivregress gmm ROA SIZ LEV TANG AGE i.year (TPR = ZS ZV ZT ZA), vce(cluster firm)
 
 Instrumental variables GMM regression             Number of obs   =      6,990
