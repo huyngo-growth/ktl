@@ -23,7 +23,7 @@ pre.stata-out{background:#fbfbfb;border:1px solid #e3e7ec;border-left:4px solid 
 @media (max-width:720px){#tab-team .cols,#tab-team .foot{grid-template-columns:1fr}main{padding:0 12px 40px}header,.card{padding:16px}}</style></head><body><main>
 <header><span class="tag">Doanh nghiệp niêm yết Việt Nam • 2021–2025</span><h1>Khoản phải trả người bán, thanh khoản và ROA</h1>
 <p class="legend">Mô hình theo Dương Trọng Đoàn (2026). Mọi kết quả trên trang tính bằng Python mô phỏng Stata.</p></header>
-<nav class="tabs" role="tablist"><button type="button" role="tab" id="btn-team" aria-selected="false" onclick="showTab('team')">Phân chia công việc</button><button type="button" role="tab" id="btn-req" aria-selected="false" onclick="showTab('req')">Yêu cầu của thầy</button><button type="button" role="tab" id="btn-full" aria-selected="true" onclick="showTab('full')">Báo cáo đầy đủ</button><button type="button" role="tab" id="btn-models" aria-selected="false" onclick="showTab('models')">Mô hình</button><button type="button" role="tab" id="btn-b1" aria-selected="false" onclick="showTab('b1')">Stata Buổi 1</button><button type="button" role="tab" id="btn-b3" aria-selected="false" onclick="showTab('b3')">Stata Buổi 3</button><button type="button" role="tab" id="btn-b4" aria-selected="false" onclick="showTab('b4')">Stata Buổi 4</button><button type="button" role="tab" id="btn-b5" aria-selected="false" onclick="showTab('b5')">Stata Buổi 5</button></nav>
+<nav class="tabs" role="tablist"><button type="button" role="tab" id="btn-team" aria-selected="false" onclick="showTab('team')">Phân chia công việc</button><button type="button" role="tab" id="btn-req" aria-selected="false" onclick="showTab('req')">Yêu cầu của thầy</button><button type="button" role="tab" id="btn-full" aria-selected="true" onclick="showTab('full')">Báo cáo đầy đủ</button><button type="button" role="tab" id="btn-models" aria-selected="false" onclick="showTab('models')">Mô hình</button><button type="button" role="tab" id="btn-b1" aria-selected="false" onclick="showTab('b1')">Stata Buổi 1</button><button type="button" role="tab" id="btn-b3" aria-selected="false" onclick="showTab('b3')">Stata Buổi 3</button><button type="button" role="tab" id="btn-b4" aria-selected="false" onclick="showTab('b4')">Stata Buổi 4</button><button type="button" role="tab" id="btn-b5" aria-selected="false" onclick="showTab('b5')">Stata Buổi 5</button><button type="button" role="tab" id="btn-iv" aria-selected="false" onclick="showTab('iv')">Phụ lục IV</button></nav>
 <div id="tab-team" hidden>
 <section class="card"><h2>Phân chia công việc cho 6 người</h2>
 <p>Mỗi người đọc <b>phần chung</b> trước, rồi đến phần riêng. Thước đo "hiểu" là tự nói lại được bằng lời của mình mà không nhìn bài, và trả lời được các câu ở cột "Phải giải thích được".</p>
@@ -38,13 +38,13 @@ pre.stata-out{background:#fbfbfb;border:1px solid #e3e7ec;border-left:4px solid 
 <p class="legend">Mô hình 1, FEM, sai số chuẩn gom cụm theo công ty. Số liệu tính bằng Python mô phỏng Stata.</p>
 <div class="foot"><div><b>Đọc ở đâu</b><button type="button" class="go" onclick="goTo('full','2. Dữ liệu bảng')">Báo cáo → mục 2</button><button type="button" class="go" onclick="goTo('full','3. Biến')">Báo cáo → mục 3</button><button type="button" class="go" onclick="goTo('req','Đối chiếu')">Tab Yêu cầu của thầy</button></div>
 <div><b>Tự chạy trong Stata</b><p>Bước 1 của bất kỳ do-file nào: đọc raw_data.csv, winsor2; Buổi 3, 4 tạo thêm biến tương tác.</p></div></div></section>
-<section class="card person"><h3>Người 1: Dữ liệu, thống kê mô tả và đối chiếu bài gốc</h3><p class="legend">Phần riêng: Buổi 1, Báo cáo mục 1–3, 5, 10</p><div class="cols"><div><h4>Phải hiểu các khái niệm</h4><ul><li>Mean, SD, min, max, phân vị; vì sao so trước và sau winsor.</li><li><b>Skewness</b>, <b>kurtosis</b>, <b>sktest</b>; H0 và quy tắc p &lt; 0,05.</li><li><b>Tương quan Pearson</b>; tương quan khác nhân quả.</li><li><b>Đa cộng tuyến</b>, ngưỡng tương quan 0,8 và VIF 10.</li><li><b>Năm giả định OLS</b> và vì sao dùng sai số chuẩn gom cụm.</li><li><b>Kỳ vọng dấu</b> của từng biến; bài gốc tìm ra gì.</li></ul></div><div><h4>Phải giải thích được</h4><ul><li>Đọc bảng summarize: ROA trung bình 3,9%, thấp hơn bài gốc 6,8%, vì sao.</li><li>Vì sao dữ liệu không chuẩn mà vẫn chạy OLS được (mẫu lớn).</li><li>So sánh từng hệ số với bài gốc (bảng mục 10).</li><li><b>Dẫn phần thực hành trên lớp</b>: mở Stata, đổi thư mục làm việc, chạy Bước 1.</li></ul></div></div><div class="foot"><div><b>Đọc ở đâu</b><button type="button" class="go" onclick="goTo('b1','3. Thống kê')">Buổi 1 → mục 3–5</button><button type="button" class="go" onclick="goTo('b1','6. Kiểm định')">Buổi 1 → mục 6</button><button type="button" class="go" onclick="goTo('b1','8. Ma trận')">Buổi 1 → mục 8</button><button type="button" class="go" onclick="goTo('full','1. Đề tài')">Báo cáo → mục 1</button><button type="button" class="go" onclick="goTo('full','5. Thống kê')">Báo cáo → mục 5</button><button type="button" class="go" onclick="goTo('full','10. So sánh')">Báo cáo → mục 10</button></div><div><b>Tự chạy trong Stata</b><p>Do-file Buổi 1, và Bước 1 của mọi do-file.</p></div></div></section><section class="card person"><h3>Người 2: OLS, biến giả, biến tương tác và tác động biên</h3><p class="legend">Phần riêng: Buổi 3, Báo cáo mục 6–7</p><div class="cols"><div><h4>Phải hiểu các khái niệm</h4><ul><li><b>OLS</b>, hệ số, sai số chuẩn, t, p-value, R², F.</li><li><b>Biến giả</b> (DLI, i.year), nhóm gốc, bẫy biến giả.</li><li><b>Biến tương tác</b> TPR × LIQ và TPR × DLI; đọc VIF của mô hình tương tác.</li><li><b>Tác động biên</b> β<sub>TPR</sub> + β<sub>TLI</sub> × LIQ và <b>lincom</b>.</li><li><b>Breusch–Pagan LM</b> (xttest0).</li></ul></div><div><h4>Phải giải thích được</h4><ul><li>Đọc hệ số TPR Pooled OLS (−0,119): TPR cao hơn 10 điểm % thì ROA thấp hơn bao nhiêu.</li><li>Đọc bảng tác động biên mục 7: âm và có ý nghĩa ở doanh nghiệp thanh khoản thấp, mất ý nghĩa khi LIQ cao.</li><li>Vì sao hệ số tương tác có ý nghĩa vẫn chưa đủ, phải lincom tại từng mức LIQ.</li><li>Breusch–Pagan bác bỏ H0 nên bỏ Pooled OLS: cầu nối sang người 3.</li></ul></div></div><div class="foot"><div><b>Đọc ở đâu</b><button type="button" class="go" onclick="goTo('b3','2. Biến giả')">Buổi 3 → mục 2</button><button type="button" class="go" onclick="goTo('b3','4. Mô hình 2')">Buổi 3 → mục 4</button><button type="button" class="go" onclick="goTo('b3','5. Mô hình 3')">Buổi 3 → mục 5</button><button type="button" class="go" onclick="goTo('full','7. Tác động biên')">Báo cáo → mục 7</button><button type="button" class="go" onclick="goTo('b4','4. Chọn mô hình')">Buổi 4 → mục 4 (Breusch–Pagan)</button></div><div><b>Tự chạy trong Stata</b><p>Do-file Buổi 3, và lệnh xttest0 ở Buổi 4 mục 4.</p></div></div></section><section class="card person"><h3>Người 3: Dữ liệu bảng, FEM/REM và kiểm tra độ vững</h3><p class="legend">Phần riêng: Buổi 4, Báo cáo mục 4, 6, 8</p><div class="cols"><div><h4>Phải hiểu các khái niệm</h4><ul><li><b>Hiệu ứng riêng θ<sub>i</sub></b>.</li><li><b>FEM</b>: within, LSDV, sai phân bậc 1.</li><li><b>REM</b>.</li><li><b>Hausman</b>: H0 và cách đọc.</li><li><b>R² within, between, overall</b>, sigma_u, sigma_e, rho.</li><li><b>Kiểm tra độ vững</b> khác <b>code mining</b> thế nào.</li></ul></div><div><h4>Phải giải thích được</h4><ul><li>Hausman χ²(8) = 233,61, bác bỏ H0 nên chọn FEM.</li><li>Đọc hệ số FEM −0,109: so công ty với chính nó qua các năm.</li><li>Vì sao TANG đổi dấu giữa Pooled và FEM; vì sao FEM bỏ biến giả năm 2025 khi có AGE.</li><li>Bảng độ vững mục 8, nhất là vì sao TPR năm trước trong FEM lại dương (nhân quả ngược) và vẫn giữ trong bài.</li></ul></div></div><div class="foot"><div><b>Đọc ở đâu</b><button type="button" class="go" onclick="goTo('b4','3. Pooled')">Buổi 4 → mục 3</button><button type="button" class="go" onclick="goTo('b4','4. Chọn mô hình')">Buổi 4 → mục 4</button><button type="button" class="go" onclick="goTo('b4','6. Kiểm tra')">Buổi 4 → mục 6</button><button type="button" class="go" onclick="goTo('full','4. Phương pháp')">Báo cáo → mục 4</button><button type="button" class="go" onclick="goTo('full','8. Kiểm tra')">Báo cáo → mục 8</button></div><div><b>Tự chạy trong Stata</b><p>Do-file Buổi 4.</p></div></div></section><section class="card person"><h3>Người 4: Nội sinh và IV-2SLS</h3><p class="legend">Phần riêng: Buổi 5 mục 1–5, Phụ lục IV bên ngoài</p><div class="cols"><div><h4>Phải hiểu các khái niệm</h4><ul><li><b>Nội sinh</b>: Cov(X, ε) ≠ 0.</li><li><b>Bốn nguyên nhân</b>.</li><li><b>Biến công cụ</b>: điều kiện liên quan và điều kiện ngoại sinh.</li><li><b>IND</b> (TPR trung bình ngành, bỏ chính công ty), <b>LTPR</b> (TPR năm trước).</li><li><b>2SLS</b>: first stage, second stage.</li><li><b>F first stage</b>, <b>Sargan/Hansen</b>, <b>Durbin–Wu–Hausman</b>.</li><li><b>IV bên ngoài</b> và <b>IV cơ học</b>.</li></ul></div><div><h4>Phải giải thích được</h4><ul><li>Lập luận nhân quả ngược: năm làm ăn kém thì chậm trả nhà cung cấp.</li><li>2SLS −0,097 kém âm hơn OLS −0,117: đúng với dự đoán khi có nhân quả ngược.</li><li>F = 3.370, overid p = 0,544, DWH p &lt; 0,001: đọc từng con số.</li><li>Vì sao các IV bên ngoài bị loại (F &lt; 10).</li></ul></div></div><div class="foot"><div><b>Đọc ở đâu</b><button type="button" class="go" onclick="goTo('b5','Bản chất')">Buổi 5 → Bản chất</button><button type="button" class="go" onclick="goTo('b5','4. 2SLS')">Buổi 5 → mục 4</button><button type="button" class="go" onclick="goTo('b5','5. ivregress')">Buổi 5 → mục 5</button><button type="button" class="go" onclick="goTo('b5','Phụ lục: Tìm IV')">Buổi 5 → Phụ lục</button><button type="button" class="go" onclick="goTo('req','Lập luận 4 nguyên nhân')">Tab Yêu cầu → 4 nguyên nhân</button></div><div><b>Tự chạy trong Stata</b><p>Buổi 5 từ đầu tới estat endogenous, và thư mục Phụ lục - IV bên ngoài.</p></div></div></section><section class="card person"><h3>Người 5: Anderson–Rubin và System GMM</h3><p class="legend">Phần riêng: Buổi 5 mục 6–7</p><div class="cols"><div><h4>Phải hiểu các khái niệm</h4><ul><li><b>Phương trình rút gọn</b>: hồi quy thẳng Y theo IV.</li><li><b>Anderson–Rubin</b>: vững khi IV yếu.</li><li><b>Mô hình động</b>: L.ROA ở vế phải, vì sao nội sinh.</li><li><b>Difference và System GMM</b>.</li><li><b>gmm()</b>, <b>iv()</b>, <b>collapse</b>, <b>twostep robust</b>.</li><li><b>AR(1), AR(2), Hansen</b>, số IV so với số công ty.</li></ul></div><div><h4>Phải giải thích được</h4><ul><li>Anderson–Rubin F = 15,19, p &lt; 0,001: bác bỏ tác động bằng 0.</li><li>Đọc AR(2) (p = 0,689), Hansen (p = 0,341), số IV (14) trước khi đọc hệ số.</li><li>L.ROA = 0,387: quán tính của ROA.</li><li>TPR trong GMM 0,113 (p = 0,145) không có ý nghĩa: vì sao (chỉ 5 năm, IV trễ yếu) và nói gì về kết quả chính.</li></ul></div></div><div class="foot"><div><b>Đọc ở đâu</b><button type="button" class="go" onclick="goTo('b5','6. Kiểm định Anderson')">Buổi 5 → mục 6</button><button type="button" class="go" onclick="goTo('b5','7. System GMM')">Buổi 5 → mục 7</button></div><div><b>Tự chạy trong Stata</b><p>Buổi 5 đoạn Anderson–Rubin và xtabond2.</p></div></div></section><section class="card person"><h3>Người 6: Lewbel, Entropy Balancing và kết luận</h3><p class="legend">Phần riêng: Buổi 5 mục 8–10, Báo cáo mục 9, 11</p><div class="cols"><div><h4>Phải hiểu các khái niệm</h4><ul><li><b>Phương sai sai số thay đổi</b>, Breusch–Pagan.</li><li><b>IV tự tạo của Lewbel</b>.</li><li><b>Nhóm xử lý và đối chứng</b> (HTPR).</li><li><b>Entropy Balancing</b>, trọng số _webal.</li><li>Giới hạn: chỉ cân bằng biến quan sát được.</li></ul></div><div><h4>Phải giải thích được</h4><ul><li>Lewbel: TPR −0,114 (p = 0,016), F = 12,8, overid p = 0,297.</li><li>HTPR = −0,0144: nhóm TPR cao có ROA thấp hơn khoảng 1,44 điểm %.</li><li>Trình bày bảng so sánh mục 10 và kết luận chung, hạn chế, hàm ý.</li><li>Vì sao vẫn lấy FEM làm kết quả chính.</li></ul></div></div><div class="foot"><div><b>Đọc ở đâu</b><button type="button" class="go" onclick="goTo('b5','8. Lewbel')">Buổi 5 → mục 8</button><button type="button" class="go" onclick="goTo('b5','9. Entropy')">Buổi 5 → mục 9</button><button type="button" class="go" onclick="goTo('b5','10. Kết luận')">Buổi 5 → mục 10</button><button type="button" class="go" onclick="goTo('full','11. Kết luận')">Báo cáo → mục 11</button></div><div><b>Tự chạy trong Stata</b><p>Buổi 5 đoạn Lewbel và ebalance.</p></div></div></section>
+<section class="card person"><h3>Người 1: Dữ liệu, thống kê mô tả và đối chiếu bài gốc</h3><p class="legend">Phần riêng: Buổi 1, Báo cáo mục 1–3, 5, 10</p><div class="cols"><div><h4>Phải hiểu các khái niệm</h4><ul><li>Mean, SD, min, max, phân vị; vì sao so trước và sau winsor.</li><li><b>Skewness</b>, <b>kurtosis</b>, <b>sktest</b>; H0 và quy tắc p &lt; 0,05.</li><li><b>Tương quan Pearson</b>; tương quan khác nhân quả.</li><li><b>Đa cộng tuyến</b>, ngưỡng tương quan 0,8 và VIF 10.</li><li><b>Năm giả định OLS</b> và vì sao dùng sai số chuẩn gom cụm.</li><li><b>Kỳ vọng dấu</b> của từng biến; bài gốc tìm ra gì.</li></ul></div><div><h4>Phải giải thích được</h4><ul><li>Đọc bảng summarize: ROA trung bình 3,9%, thấp hơn bài gốc 6,8%, vì sao.</li><li>Vì sao dữ liệu không chuẩn mà vẫn chạy OLS được (mẫu lớn).</li><li>So sánh từng hệ số với bài gốc (bảng mục 10).</li><li><b>Dẫn phần thực hành trên lớp</b>: mở Stata, đổi thư mục làm việc, chạy Bước 1.</li></ul></div></div><div class="foot"><div><b>Đọc ở đâu</b><button type="button" class="go" onclick="goTo('b1','3. Thống kê')">Buổi 1 → mục 3–5</button><button type="button" class="go" onclick="goTo('b1','6. Kiểm định')">Buổi 1 → mục 6</button><button type="button" class="go" onclick="goTo('b1','8. Ma trận')">Buổi 1 → mục 8</button><button type="button" class="go" onclick="goTo('full','1. Đề tài')">Báo cáo → mục 1</button><button type="button" class="go" onclick="goTo('full','5. Thống kê')">Báo cáo → mục 5</button><button type="button" class="go" onclick="goTo('full','10. So sánh')">Báo cáo → mục 10</button></div><div><b>Tự chạy trong Stata</b><p>Do-file Buổi 1, và Bước 1 của mọi do-file.</p></div></div></section><section class="card person"><h3>Người 2: OLS, biến giả, biến tương tác và tác động biên</h3><p class="legend">Phần riêng: Buổi 3, Báo cáo mục 6–7</p><div class="cols"><div><h4>Phải hiểu các khái niệm</h4><ul><li><b>OLS</b>, hệ số, sai số chuẩn, t, p-value, R², F.</li><li><b>Biến giả</b> (DLI, i.year), nhóm gốc, bẫy biến giả.</li><li><b>Biến tương tác</b> TPR × LIQ và TPR × DLI; đọc VIF của mô hình tương tác.</li><li><b>Tác động biên</b> β<sub>TPR</sub> + β<sub>TLI</sub> × LIQ và <b>lincom</b>.</li><li><b>Breusch–Pagan LM</b> (xttest0).</li></ul></div><div><h4>Phải giải thích được</h4><ul><li>Đọc hệ số TPR Pooled OLS (−0,119): TPR cao hơn 10 điểm % thì ROA thấp hơn bao nhiêu.</li><li>Đọc bảng tác động biên mục 7: âm và có ý nghĩa ở doanh nghiệp thanh khoản thấp, mất ý nghĩa khi LIQ cao.</li><li>Vì sao hệ số tương tác có ý nghĩa vẫn chưa đủ, phải lincom tại từng mức LIQ.</li><li>Breusch–Pagan bác bỏ H0 nên bỏ Pooled OLS: cầu nối sang người 3.</li></ul></div></div><div class="foot"><div><b>Đọc ở đâu</b><button type="button" class="go" onclick="goTo('b3','2. Biến giả')">Buổi 3 → mục 2</button><button type="button" class="go" onclick="goTo('b3','4. Mô hình 2')">Buổi 3 → mục 4</button><button type="button" class="go" onclick="goTo('b3','5. Mô hình 3')">Buổi 3 → mục 5</button><button type="button" class="go" onclick="goTo('full','7. Tác động biên')">Báo cáo → mục 7</button><button type="button" class="go" onclick="goTo('b4','4. Chọn mô hình')">Buổi 4 → mục 4 (Breusch–Pagan)</button></div><div><b>Tự chạy trong Stata</b><p>Do-file Buổi 3, và lệnh xttest0 ở Buổi 4 mục 4.</p></div></div></section><section class="card person"><h3>Người 3: Dữ liệu bảng, FEM/REM và kiểm tra độ vững</h3><p class="legend">Phần riêng: Buổi 4, Báo cáo mục 4, 6, 8</p><div class="cols"><div><h4>Phải hiểu các khái niệm</h4><ul><li><b>Hiệu ứng riêng θ<sub>i</sub></b>.</li><li><b>FEM</b>: within, LSDV, sai phân bậc 1.</li><li><b>REM</b>.</li><li><b>Hausman</b>: H0 và cách đọc.</li><li><b>R² within, between, overall</b>, sigma_u, sigma_e, rho.</li><li><b>Kiểm tra độ vững</b> khác <b>code mining</b> thế nào.</li></ul></div><div><h4>Phải giải thích được</h4><ul><li>Hausman χ²(8) = 233,61, bác bỏ H0 nên chọn FEM.</li><li>Đọc hệ số FEM −0,109: so công ty với chính nó qua các năm.</li><li>Vì sao TANG đổi dấu giữa Pooled và FEM; vì sao FEM bỏ biến giả năm 2025 khi có AGE.</li><li>Bảng độ vững mục 8, nhất là vì sao TPR năm trước trong FEM lại dương (nhân quả ngược) và vẫn giữ trong bài.</li></ul></div></div><div class="foot"><div><b>Đọc ở đâu</b><button type="button" class="go" onclick="goTo('b4','3. Pooled')">Buổi 4 → mục 3</button><button type="button" class="go" onclick="goTo('b4','4. Chọn mô hình')">Buổi 4 → mục 4</button><button type="button" class="go" onclick="goTo('b4','6. Kiểm tra')">Buổi 4 → mục 6</button><button type="button" class="go" onclick="goTo('full','4. Phương pháp')">Báo cáo → mục 4</button><button type="button" class="go" onclick="goTo('full','8. Kiểm tra')">Báo cáo → mục 8</button></div><div><b>Tự chạy trong Stata</b><p>Do-file Buổi 4.</p></div></div></section><section class="card person"><h3>Người 4: Nội sinh và IV-2SLS</h3><p class="legend">Phần riêng: Buổi 5 mục 1–5, Phụ lục IV bên ngoài</p><div class="cols"><div><h4>Phải hiểu các khái niệm</h4><ul><li><b>Nội sinh</b>: Cov(X, ε) ≠ 0.</li><li><b>Bốn nguyên nhân</b>.</li><li><b>Biến công cụ</b>: điều kiện liên quan và điều kiện ngoại sinh.</li><li><b>IND</b> (TPR trung bình ngành, bỏ chính công ty), <b>LTPR</b> (TPR năm trước).</li><li><b>2SLS</b>: first stage, second stage.</li><li><b>F first stage</b>, <b>Sargan/Hansen</b>, <b>Durbin–Wu–Hausman</b>.</li><li><b>IV bên ngoài</b> và <b>IV cơ học</b>.</li></ul></div><div><h4>Phải giải thích được</h4><ul><li>Lập luận nhân quả ngược: năm làm ăn kém thì chậm trả nhà cung cấp.</li><li>2SLS −0,097 kém âm hơn OLS −0,117: đúng với dự đoán khi có nhân quả ngược.</li><li>F = 3.370, overid p = 0,544, DWH p &lt; 0,001: đọc từng con số.</li><li>Vì sao các IV bên ngoài bị loại (F &lt; 10).</li></ul></div></div><div class="foot"><div><b>Đọc ở đâu</b><button type="button" class="go" onclick="goTo('b5','Bản chất')">Buổi 5 → Bản chất</button><button type="button" class="go" onclick="goTo('b5','4. 2SLS')">Buổi 5 → mục 4</button><button type="button" class="go" onclick="goTo('b5','5. ivregress')">Buổi 5 → mục 5</button><button type="button" class="go" onclick="goTo('iv','4. Tổng hợp')">Tab Phụ lục IV</button><button type="button" class="go" onclick="goTo('req','Lập luận 4 nguyên nhân')">Tab Yêu cầu → 4 nguyên nhân</button></div><div><b>Tự chạy trong Stata</b><p>Buổi 5 từ đầu tới estat endogenous, và tab, thư mục Phụ lục IV bên ngoài.</p></div></div></section><section class="card person"><h3>Người 5: Anderson–Rubin và System GMM</h3><p class="legend">Phần riêng: Buổi 5 mục 6–7</p><div class="cols"><div><h4>Phải hiểu các khái niệm</h4><ul><li><b>Phương trình rút gọn</b>: hồi quy thẳng Y theo IV.</li><li><b>Anderson–Rubin</b>: vững khi IV yếu.</li><li><b>Mô hình động</b>: L.ROA ở vế phải, vì sao nội sinh.</li><li><b>Difference và System GMM</b>.</li><li><b>gmm()</b>, <b>iv()</b>, <b>collapse</b>, <b>twostep robust</b>.</li><li><b>AR(1), AR(2), Hansen</b>, số IV so với số công ty.</li></ul></div><div><h4>Phải giải thích được</h4><ul><li>Anderson–Rubin F = 15,19, p &lt; 0,001: bác bỏ tác động bằng 0.</li><li>Đọc AR(2) (p = 0,689), Hansen (p = 0,341), số IV (14) trước khi đọc hệ số.</li><li>L.ROA = 0,387: quán tính của ROA.</li><li>TPR trong GMM 0,113 (p = 0,145) không có ý nghĩa: vì sao (chỉ 5 năm, IV trễ yếu) và nói gì về kết quả chính.</li></ul></div></div><div class="foot"><div><b>Đọc ở đâu</b><button type="button" class="go" onclick="goTo('b5','6. Kiểm định Anderson')">Buổi 5 → mục 6</button><button type="button" class="go" onclick="goTo('b5','7. System GMM')">Buổi 5 → mục 7</button></div><div><b>Tự chạy trong Stata</b><p>Buổi 5 đoạn Anderson–Rubin và xtabond2.</p></div></div></section><section class="card person"><h3>Người 6: Lewbel, Entropy Balancing và kết luận</h3><p class="legend">Phần riêng: Buổi 5 mục 8–10, Báo cáo mục 9, 11</p><div class="cols"><div><h4>Phải hiểu các khái niệm</h4><ul><li><b>Phương sai sai số thay đổi</b>, Breusch–Pagan.</li><li><b>IV tự tạo của Lewbel</b>.</li><li><b>Nhóm xử lý và đối chứng</b> (HTPR).</li><li><b>Entropy Balancing</b>, trọng số _webal.</li><li>Giới hạn: chỉ cân bằng biến quan sát được.</li></ul></div><div><h4>Phải giải thích được</h4><ul><li>Lewbel: TPR −0,114 (p = 0,016), F = 12,8, overid p = 0,297.</li><li>HTPR = −0,0144: nhóm TPR cao có ROA thấp hơn khoảng 1,44 điểm %.</li><li>Trình bày bảng so sánh mục 10 và kết luận chung, hạn chế, hàm ý.</li><li>Vì sao vẫn lấy FEM làm kết quả chính.</li></ul></div></div><div class="foot"><div><b>Đọc ở đâu</b><button type="button" class="go" onclick="goTo('b5','8. Lewbel')">Buổi 5 → mục 8</button><button type="button" class="go" onclick="goTo('b5','9. Entropy')">Buổi 5 → mục 9</button><button type="button" class="go" onclick="goTo('b5','10. Kết luận')">Buổi 5 → mục 10</button><button type="button" class="go" onclick="goTo('full','11. Kết luận')">Báo cáo → mục 11</button></div><div><b>Tự chạy trong Stata</b><p>Buổi 5 đoạn Lewbel và ebalance.</p></div></div></section>
 </div>
 <div id="tab-req" hidden>
 <section class="card"><h2>Đối chiếu yêu cầu của thầy</h2>
 <p>Mỗi dòng là một yêu cầu, kèm trạng thái và nút mở thẳng tới phần cần xem.</p>
 <div class="sum"><span class="st st-ok">Đã có: 6</span><span class="st st-part">Có một phần: 2</span></div>
-<div class="scroll"><table class="data text"><thead><tr><th>#</th><th>Yêu cầu</th><th>Trạng thái</th><th>Ai trả lời</th><th>Xem ở đâu</th><th>Ghi chú</th></tr></thead><tbody><tr><td>1</td><td>Chuẩn bị dữ liệu bảng: chọn mẫu, số DN, số năm, số quan sát, cân bằng hay không, lý do chọn và xử lý</td><td><span class="st st-ok">Đã có</span></td><td class="where"><button type="button" class="go who" onclick="goTo(&#39;team&#39;,&#39;Phần chung&#39;)"><b>Cả nhóm</b>: chọn mẫu, số DN, số năm, cân bằng hay không, lý do loại</button><button type="button" class="go who" onclick="goTo(&#39;team&#39;,&#39;Người 1:&#39;)"><b>Người 1</b>: định nghĩa biến, winsor, thống kê mô tả</button></td><td class="where"><button type="button" class="go" onclick="goTo('full','2. Dữ liệu bảng')">Báo cáo → mục 2</button><button type="button" class="go" onclick="goTo('b4','2. Khai báo')">Buổi 4 → mục 2 (xtdescribe)</button><button type="button" class="go" onclick="goTo('b1','4. Winsor')">Buổi 1 → mục 3–5</button></td><td>1.449 DN, 2021–2025, 6.990 quan sát, không cân bằng (1.324 DN đủ 5 năm). Có luồng lọc từng bước, lý do loại ngân hàng/chứng khoán/bảo hiểm, vì sao không ép cân bằng, winsor p1–p99.</td></tr><tr><td>2</td><td>Chạy Pooled OLS, FEM, REM; có file dữ liệu, code, bảng kết quả; cơ sở chọn mô hình</td><td><span class="st st-ok">Đã có</span></td><td class="where"><button type="button" class="go who" onclick="goTo(&#39;team&#39;,&#39;Người 3:&#39;)"><b>Người 3</b>: FEM, REM, Hausman, chọn FEM</button><button type="button" class="go who" onclick="goTo(&#39;team&#39;,&#39;Người 2:&#39;)"><b>Người 2</b>: Pooled OLS, tác động biên (lincom), Breusch–Pagan LM</button></td><td class="where"><button type="button" class="go" onclick="goTo('b4','3. Pooled')">Buổi 4 → mục 3–5</button><button type="button" class="go" onclick="goTo('full','6. Kết quả')">Báo cáo → mục 6</button></td><td>F test u_i = 0 và Breusch–Pagan bác bỏ Pooled; Hausman χ²(8) = 233,61 bác bỏ REM → <b>chọn FEM</b>. Dữ liệu: raw_data.csv; code: stata.do trong từng thư mục buổi.</td></tr><tr><td>3</td><td>Bản chất FEM và within transformation; xử lý hiệu ứng riêng; vì sao biến bị loại; ý nghĩa kết quả</td><td><span class="st st-ok">Đã có</span></td><td class="where"><button type="button" class="go who" onclick="goTo(&#39;team&#39;,&#39;Người 3:&#39;)"><b>Người 3</b>: within, LSDV, vì sao biến bị loại, R² within</button></td><td class="where"><button type="button" class="go" onclick="goTo('full','4. Phương pháp')">Báo cáo → mục 4</button><button type="button" class="go" onclick="goTo('b4','2. Khai báo')">Buổi 4 → mục 2 (xtsum)</button></td><td>Có công thức within, vì sao biến không đổi theo thời gian (ngành, năm thành lập) bị loại, within = LSDV, cách đọc hệ số FEM: TPR = −0,109.</td></tr><tr><td>4</td><td>Nhận diện nội sinh của biến chính theo 4 nguyên nhân, lập luận gắn với đề tài</td><td><span class="st st-ok">Đã có</span></td><td class="where"><button type="button" class="go who" onclick="goTo(&#39;team&#39;,&#39;Người 4:&#39;)"><b>Người 4</b>: lập luận 4 nguyên nhân gắn với đề tài</button></td><td class="where"><button type="button" class="go" onclick="goTo('req','Lập luận 4 nguyên nhân')">Khung bên dưới tab này</button><button type="button" class="go" onclick="goTo('full','9. Xử lý')">Báo cáo → mục 9</button></td><td>Lập luận cho cả 4 nguyên nhân ở khung cuối tab này; nguyên nhân mạnh nhất là nhân quả ngược (làm ăn kém thì chậm trả nhà cung cấp).</td></tr><tr><td>5</td><td>Tìm hiểu và thực hành GMM, Lewbel, Entropy Balancing, IV-2SLS (bản chất, điều kiện, lệnh, kiểm định, ý nghĩa)</td><td><span class="st st-ok">Đã có</span></td><td class="where"><button type="button" class="go who" onclick="goTo(&#39;team&#39;,&#39;Người 4:&#39;)"><b>Người 4</b>: IV-2SLS</button><button type="button" class="go who" onclick="goTo(&#39;team&#39;,&#39;Người 5:&#39;)"><b>Người 5</b>: System GMM</button><button type="button" class="go who" onclick="goTo(&#39;team&#39;,&#39;Người 6:&#39;)"><b>Người 6</b>: Lewbel, Entropy Balancing</button></td><td class="where"><button type="button" class="go" onclick="goTo('b5','5. ivregress')">Buổi 5 → mục 4–5 (IV-2SLS)</button><button type="button" class="go" onclick="goTo('b5','7. System GMM')">Buổi 5 → mục 7</button><button type="button" class="go" onclick="goTo('b5','8. Lewbel')">Buổi 5 → mục 8</button><button type="button" class="go" onclick="goTo('b5','9. Entropy')">Buổi 5 → mục 9</button></td><td>IV-2SLS: TPR −0,097 (p &lt; 0,001), F = 3.370, overid p = 0,544. GMM: TPR 0,113 (p = 0,145), AR(2) p = 0,689, Hansen p = 0,341. Lewbel: TPR −0,114 (p = 0,016). Entropy: HTPR −0,0144 (p &lt; 0,001).</td></tr><tr><td>6</td><td>Đề xuất IV bên ngoài mô hình, có tính ngoại sinh và lập luận thuyết phục (khuyến khích, không bắt buộc)</td><td><span class="st st-part">Có một phần</span></td><td class="where"><button type="button" class="go who" onclick="goTo(&#39;team&#39;,&#39;Người 4:&#39;)"><b>Người 4</b>: IV bên ngoài đã thử và vì sao loại</button></td><td class="where"><button type="button" class="go" onclick="goTo('b5','Phụ lục: Tìm IV')">Buổi 5 → Phụ lục IV bên ngoài</button></td><td>Đã thử 2 nhóm IV bên ngoài (cú sốc lãi suất NHNN 2022 × mức phơi nhiễm năm 2021; chỉ số phải trả của ngành ở Mỹ và thị trường mới nổi theo Damodaran) với lập luận và dấu kỳ vọng. Tất cả đều yếu (F cao nhất 2,94 &lt; 10) nên không dùng; giữ IND và LTPR, nói rõ đây là IV cơ học.</td></tr><tr><td>7</td><td>Trình bày xử lý nội sinh và robustness: so với hồi quy chính; first và second stage; F-test, Anderson–Rubin, Sargan/Hansen; không code mining</td><td><span class="st st-ok">Đã có</span></td><td class="where"><button type="button" class="go who" onclick="goTo(&#39;team&#39;,&#39;Người 4:&#39;)"><b>Người 4</b>: first/second stage, F, Sargan/Hansen</button><button type="button" class="go who" onclick="goTo(&#39;team&#39;,&#39;Người 5:&#39;)"><b>Người 5</b>: Anderson–Rubin</button><button type="button" class="go who" onclick="goTo(&#39;team&#39;,&#39;Người 3:&#39;)"><b>Người 3</b>: độ vững: sai phân, biến trễ</button><button type="button" class="go who" onclick="goTo(&#39;team&#39;,&#39;Người 1:&#39;)"><b>Người 1</b>: độ vững theo mẫu: bỏ ngành, bảng cân bằng</button><button type="button" class="go who" onclick="goTo(&#39;team&#39;,&#39;Người 6:&#39;)"><b>Người 6</b>: bảng so sánh với hồi quy chính</button></td><td class="where"><button type="button" class="go" onclick="goTo('b5','4. 2SLS')">Buổi 5 → mục 4–5</button><button type="button" class="go" onclick="goTo('b5','6. Kiểm định Anderson')">Buổi 5 → mục 6</button><button type="button" class="go" onclick="goTo('b4','6. Kiểm tra')">Buổi 4 → mục 6 (sai phân)</button><button type="button" class="go" onclick="goTo('full','8. Kiểm tra')">Báo cáo → mục 8</button></td><td>First và second stage, F, Sargan/Hansen, Durbin–Wu–Hausman (p &lt; 0,001: TPR nội sinh), Anderson–Rubin F = 15,19 (p &lt; 0,001). Robustness: bỏ ngành, bảng cân bằng, sai phân, biến trễ. Kết quả bất lợi (TPR năm trước trong FEM dương; GMM không có ý nghĩa) được giữ nguyên và giải thích, không chỉnh code để đẹp số.</td></tr><tr><td>8</td><td>Chuẩn bị thực hành trên lớp: thao tác chạy, xử lý dữ liệu, giải thích phương pháp và kết quả</td><td><span class="st st-part">Có một phần</span></td><td class="where"><button type="button" class="go who" onclick="goTo(&#39;team&#39;,&#39;Người 1:&#39;)"><b>Người 1</b>: dẫn phần thực hành: mở Stata, chạy Bước 1</button><button type="button" class="go who" onclick="goTo(&#39;team&#39;,&#39;Phần chung&#39;)"><b>Cả nhóm</b>: mỗi người tự chạy do-file phần mình và giải thích output</button></td><td class="where"><button type="button" class="go" onclick="goTo('b1','1. Thiết lập')">Tab Stata Buổi 1, 3, 4, 5</button></td><td>Mỗi buổi có do-file chạy được, output mẫu và phần đọc kết quả. <b>Còn thiếu:</b> kết quả từ Stata thật cho cả 4 buổi (output trên trang do Python mô phỏng). Buổi 5 dùng hai gói <code>xtabond2</code> và <code>ebalance</code>, đã cài sẵn trên máy bằng <code>ssc install</code>.</td></tr></tbody></table></div>
+<div class="scroll"><table class="data text"><thead><tr><th>#</th><th>Yêu cầu</th><th>Trạng thái</th><th>Ai trả lời</th><th>Xem ở đâu</th><th>Ghi chú</th></tr></thead><tbody><tr><td>1</td><td>Chuẩn bị dữ liệu bảng: chọn mẫu, số DN, số năm, số quan sát, cân bằng hay không, lý do chọn và xử lý</td><td><span class="st st-ok">Đã có</span></td><td class="where"><button type="button" class="go who" onclick="goTo(&#39;team&#39;,&#39;Phần chung&#39;)"><b>Cả nhóm</b>: chọn mẫu, số DN, số năm, cân bằng hay không, lý do loại</button><button type="button" class="go who" onclick="goTo(&#39;team&#39;,&#39;Người 1:&#39;)"><b>Người 1</b>: định nghĩa biến, winsor, thống kê mô tả</button></td><td class="where"><button type="button" class="go" onclick="goTo('full','2. Dữ liệu bảng')">Báo cáo → mục 2</button><button type="button" class="go" onclick="goTo('b4','2. Khai báo')">Buổi 4 → mục 2 (xtdescribe)</button><button type="button" class="go" onclick="goTo('b1','4. Winsor')">Buổi 1 → mục 3–5</button></td><td>1.449 DN, 2021–2025, 6.990 quan sát, không cân bằng (1.324 DN đủ 5 năm). Có luồng lọc từng bước, lý do loại ngân hàng/chứng khoán/bảo hiểm, vì sao không ép cân bằng, winsor p1–p99.</td></tr><tr><td>2</td><td>Chạy Pooled OLS, FEM, REM; có file dữ liệu, code, bảng kết quả; cơ sở chọn mô hình</td><td><span class="st st-ok">Đã có</span></td><td class="where"><button type="button" class="go who" onclick="goTo(&#39;team&#39;,&#39;Người 3:&#39;)"><b>Người 3</b>: FEM, REM, Hausman, chọn FEM</button><button type="button" class="go who" onclick="goTo(&#39;team&#39;,&#39;Người 2:&#39;)"><b>Người 2</b>: Pooled OLS, tác động biên (lincom), Breusch–Pagan LM</button></td><td class="where"><button type="button" class="go" onclick="goTo('b4','3. Pooled')">Buổi 4 → mục 3–5</button><button type="button" class="go" onclick="goTo('full','6. Kết quả')">Báo cáo → mục 6</button></td><td>F test u_i = 0 và Breusch–Pagan bác bỏ Pooled; Hausman χ²(8) = 233,61 bác bỏ REM → <b>chọn FEM</b>. Dữ liệu: raw_data.csv; code: stata.do trong từng thư mục buổi.</td></tr><tr><td>3</td><td>Bản chất FEM và within transformation; xử lý hiệu ứng riêng; vì sao biến bị loại; ý nghĩa kết quả</td><td><span class="st st-ok">Đã có</span></td><td class="where"><button type="button" class="go who" onclick="goTo(&#39;team&#39;,&#39;Người 3:&#39;)"><b>Người 3</b>: within, LSDV, vì sao biến bị loại, R² within</button></td><td class="where"><button type="button" class="go" onclick="goTo('full','4. Phương pháp')">Báo cáo → mục 4</button><button type="button" class="go" onclick="goTo('b4','2. Khai báo')">Buổi 4 → mục 2 (xtsum)</button></td><td>Có công thức within, vì sao biến không đổi theo thời gian (ngành, năm thành lập) bị loại, within = LSDV, cách đọc hệ số FEM: TPR = −0,109.</td></tr><tr><td>4</td><td>Nhận diện nội sinh của biến chính theo 4 nguyên nhân, lập luận gắn với đề tài</td><td><span class="st st-ok">Đã có</span></td><td class="where"><button type="button" class="go who" onclick="goTo(&#39;team&#39;,&#39;Người 4:&#39;)"><b>Người 4</b>: lập luận 4 nguyên nhân gắn với đề tài</button></td><td class="where"><button type="button" class="go" onclick="goTo('req','Lập luận 4 nguyên nhân')">Khung bên dưới tab này</button><button type="button" class="go" onclick="goTo('full','9. Xử lý')">Báo cáo → mục 9</button></td><td>Lập luận cho cả 4 nguyên nhân ở khung cuối tab này; nguyên nhân mạnh nhất là nhân quả ngược (làm ăn kém thì chậm trả nhà cung cấp).</td></tr><tr><td>5</td><td>Tìm hiểu và thực hành GMM, Lewbel, Entropy Balancing, IV-2SLS (bản chất, điều kiện, lệnh, kiểm định, ý nghĩa)</td><td><span class="st st-ok">Đã có</span></td><td class="where"><button type="button" class="go who" onclick="goTo(&#39;team&#39;,&#39;Người 4:&#39;)"><b>Người 4</b>: IV-2SLS</button><button type="button" class="go who" onclick="goTo(&#39;team&#39;,&#39;Người 5:&#39;)"><b>Người 5</b>: System GMM</button><button type="button" class="go who" onclick="goTo(&#39;team&#39;,&#39;Người 6:&#39;)"><b>Người 6</b>: Lewbel, Entropy Balancing</button></td><td class="where"><button type="button" class="go" onclick="goTo('b5','5. ivregress')">Buổi 5 → mục 4–5 (IV-2SLS)</button><button type="button" class="go" onclick="goTo('b5','7. System GMM')">Buổi 5 → mục 7</button><button type="button" class="go" onclick="goTo('b5','8. Lewbel')">Buổi 5 → mục 8</button><button type="button" class="go" onclick="goTo('b5','9. Entropy')">Buổi 5 → mục 9</button></td><td>IV-2SLS: TPR −0,097 (p &lt; 0,001), F = 3.370, overid p = 0,544. GMM: TPR 0,113 (p = 0,145), AR(2) p = 0,689, Hansen p = 0,341. Lewbel: TPR −0,114 (p = 0,016). Entropy: HTPR −0,0144 (p &lt; 0,001).</td></tr><tr><td>6</td><td>Đề xuất IV bên ngoài mô hình, có tính ngoại sinh và lập luận thuyết phục (khuyến khích, không bắt buộc)</td><td><span class="st st-part">Có một phần</span></td><td class="where"><button type="button" class="go who" onclick="goTo(&#39;team&#39;,&#39;Người 4:&#39;)"><b>Người 4</b>: IV bên ngoài đã thử và vì sao loại</button></td><td class="where"><button type="button" class="go" onclick="goTo('iv','4. Tổng hợp')">Tab Phụ lục IV</button></td><td>Đã thử 2 nhóm IV bên ngoài (cú sốc lãi suất NHNN 2022 × mức phơi nhiễm năm 2021; chỉ số phải trả của ngành ở Mỹ và thị trường mới nổi theo Damodaran) với lập luận và dấu kỳ vọng. Tất cả đều yếu (F cao nhất 2,94 &lt; 10) nên không dùng; giữ IND và LTPR, nói rõ đây là IV cơ học.</td></tr><tr><td>7</td><td>Trình bày xử lý nội sinh và robustness: so với hồi quy chính; first và second stage; F-test, Anderson–Rubin, Sargan/Hansen; không code mining</td><td><span class="st st-ok">Đã có</span></td><td class="where"><button type="button" class="go who" onclick="goTo(&#39;team&#39;,&#39;Người 4:&#39;)"><b>Người 4</b>: first/second stage, F, Sargan/Hansen</button><button type="button" class="go who" onclick="goTo(&#39;team&#39;,&#39;Người 5:&#39;)"><b>Người 5</b>: Anderson–Rubin</button><button type="button" class="go who" onclick="goTo(&#39;team&#39;,&#39;Người 3:&#39;)"><b>Người 3</b>: độ vững: sai phân, biến trễ</button><button type="button" class="go who" onclick="goTo(&#39;team&#39;,&#39;Người 1:&#39;)"><b>Người 1</b>: độ vững theo mẫu: bỏ ngành, bảng cân bằng</button><button type="button" class="go who" onclick="goTo(&#39;team&#39;,&#39;Người 6:&#39;)"><b>Người 6</b>: bảng so sánh với hồi quy chính</button></td><td class="where"><button type="button" class="go" onclick="goTo('b5','4. 2SLS')">Buổi 5 → mục 4–5</button><button type="button" class="go" onclick="goTo('b5','6. Kiểm định Anderson')">Buổi 5 → mục 6</button><button type="button" class="go" onclick="goTo('b4','6. Kiểm tra')">Buổi 4 → mục 6 (sai phân)</button><button type="button" class="go" onclick="goTo('full','8. Kiểm tra')">Báo cáo → mục 8</button></td><td>First và second stage, F, Sargan/Hansen, Durbin–Wu–Hausman (p &lt; 0,001: TPR nội sinh), Anderson–Rubin F = 15,19 (p &lt; 0,001). Robustness: bỏ ngành, bảng cân bằng, sai phân, biến trễ. Kết quả bất lợi (TPR năm trước trong FEM dương; GMM không có ý nghĩa) được giữ nguyên và giải thích, không chỉnh code để đẹp số.</td></tr><tr><td>8</td><td>Chuẩn bị thực hành trên lớp: thao tác chạy, xử lý dữ liệu, giải thích phương pháp và kết quả</td><td><span class="st st-part">Có một phần</span></td><td class="where"><button type="button" class="go who" onclick="goTo(&#39;team&#39;,&#39;Người 1:&#39;)"><b>Người 1</b>: dẫn phần thực hành: mở Stata, chạy Bước 1</button><button type="button" class="go who" onclick="goTo(&#39;team&#39;,&#39;Phần chung&#39;)"><b>Cả nhóm</b>: mỗi người tự chạy do-file phần mình và giải thích output</button></td><td class="where"><button type="button" class="go" onclick="goTo('b1','1. Thiết lập')">Tab Stata Buổi 1, 3, 4, 5</button></td><td>Mỗi buổi có do-file chạy được, output mẫu và phần đọc kết quả. <b>Còn thiếu:</b> kết quả từ Stata thật cho cả 4 buổi (output trên trang do Python mô phỏng). Buổi 5 dùng hai gói <code>xtabond2</code> và <code>ebalance</code>, đã cài sẵn trên máy bằng <code>ssc install</code>.</td></tr></tbody></table></div>
 </section>
 <section class="card"><h3>Việc còn thiếu</h3><ol>
 <li><b>Chạy Stata thật</b> (yêu cầu 8): mỗi người chạy do-file buổi của mình, in cửa sổ Results ra result.pdf (File → Print → Microsoft Print to PDF), đặt vào thư mục nộp. So với khung "Kết quả Stata" trên trang; lệch ở đâu thì báo cả nhóm.</li>
@@ -1481,54 +1481,7 @@ Linear regression                               Number of obs     =      6,990
        2025  |   .0030708   .0027158     1.13   0.258    -.0022566    .0083981
              |
        _cons |   .0108111   .0083055     1.30   0.193    -.0054809    .0271031
-------------------------------------------------------------------------------</pre></div><div class="read"><b>Đọc kết quả:</b> <b>Trước khi cân bằng:</b> nhóm TPR cao có LEV trung bình 0,235, nhóm thấp 0,183; TANG 0,202 so với 0,256: hai nhóm khác nhau rõ. <b>Sau khi cân bằng:</b> trung bình bốn biến của nhóm đối chứng bằng đúng nhóm xử lý (LEV cùng 0,235), nên hai nhóm so sánh được. Hệ số HTPR chưa cân bằng = −0,0134 (p &lt; 0,001), sau cân bằng = −0,0144 (p &lt; 0,001). Công ty có TPR trên trung vị có ROA thấp hơn khoảng 1,44 điểm %, và khác biệt này không do hai nhóm khác nhau về quy mô, đòn bẩy, tài sản cố định hay tuổi doanh nghiệp. Kết quả <b>vững</b> trước lệch về biến quan sát được, nhưng vẫn không loại trừ nhân quả ngược.</div></section><section class="card"><h3>10. Kết luận Buổi 5</h3><p><b>Mục tiêu:</b> đặt các phương pháp cạnh nhau để rút ra kết luận chung.</p><div class="read"><b>Đọc kết quả:</b> <div class='scroll'><table class='data text'><thead><tr><th>Phương pháp</th><th>Hệ số TPR</th><th>Ý nghĩa</th><th>Kiểm định chính</th></tr></thead><tbody><tr><td>OLS (mẫu IV)</td><td>−0,117</td><td>p &lt; 0,001</td><td>–</td></tr><tr><td>2SLS (IND, LTPR)</td><td>−0,097</td><td>p &lt; 0,001</td><td>F = 3.370; overid p = 0,544; nội sinh p &lt; 0,001</td></tr><tr><td>Anderson–Rubin</td><td>–</td><td>p &lt; 0,001</td><td>hai IV cùng dấu</td></tr><tr><td>System GMM</td><td>0,113</td><td>p = 0,145</td><td>AR(2) p = 0,689, Hansen p = 0,341</td></tr><tr><td>Lewbel</td><td>−0,114</td><td>p = 0,016</td><td>F = 12,8; overid p = 0,297</td></tr><tr><td>Entropy balancing (HTPR)*</td><td>−0,0144</td><td>p &lt; 0,001</td><td>trung bình biến kiểm soát đã cân bằng</td></tr></tbody></table></div><p class='legend'>* HTPR là biến giả (TPR trên trung vị), không cùng thang đo với hệ số TPR liên tục ở các dòng khác, nên chỉ so chiều tác động, không so độ lớn.</p>(1) 2SLS, Anderson–Rubin, Lewbel và Entropy balancing đều cho <b>tác động âm của TPR lên ROA</b>, cùng chiều với FEM ở Buổi 4. 2SLS qua được kiểm định overid; Lewbel không dùng biến trễ mà vẫn ra âm, có ý nghĩa. (2) System GMM không có ý nghĩa vì dùng IV trễ xa (t−2, t−3), yếu hơn nhiều so với IV ở mục 5. (3) Hệ số IV kém âm hơn OLS, phù hợp với nhân quả ngược (làm ăn kém thì chậm trả nhà cung cấp): một phần tương quan âm trong OLS là do ROA tác động ngược lên TPR. <b>Kết luận:</b> TPR có tác động âm lên ROA, vững qua nhiều phương pháp; độ lớn sau khi xử lý nội sinh khoảng −0,10 (TPR tăng 10 điểm % thì ROA giảm khoảng 1 điểm %). Hạn chế: hai IV chính là IV cơ học, nên đây là bằng chứng củng cố cho kết quả FEM, không phải bằng chứng nhân quả tuyệt đối.</div></section><section class="card" id="iv-ngoai"><h3>Phụ lục: Tìm IV bên ngoài – đã thử và vì sao loại</h3>
-<p><b>Vì sao phải tìm:</b> hai IV đang dùng là TPR trung bình ngành (IND) và TPR năm trước (LTPR), đúng loại IV mang tính cơ học (trung bình, độ trễ) mà bài giảng dặn tránh. Nhóm vì vậy tìm IV <b>nằm ngoài mô hình</b>: có câu chuyện kinh tế nối tới TPR, không có đường đi thẳng tới ROA, và biến động theo công ty (mẫu chỉ có Việt Nam, nên một biến vĩ mô thuần theo năm sẽ trùng với biến giả năm <code>i.year</code>).</p>
-<ol>
-<li><b>Cú sốc tín dụng × mức phơi nhiễm của công ty.</b> Năm 2022 NHNN nâng lãi suất tái cấp vốn từ 4,0% lên 6,0%, rồi hạ về 4,5% từ năm 2023. Lập luận (Petersen &amp; Rajan 1997; Nilsen 2002): khi vay ngân hàng khó hơn, công ty phụ thuộc vay nhiều hoặc thiếu thanh khoản phải chiếm dụng vốn nhà cung cấp nhiều hơn, nên TPR tăng. Mức phơi nhiễm đo bằng giá trị <b>năm 2021</b>, trước cú sốc; biến phơi nhiễm gốc được đưa vào làm biến kiểm soát.</li>
-<li><b>Tỷ lệ phải trả / doanh thu của cùng ngành ở thị trường khác</b> (theo Fisman &amp; Love 2003): mức mua chịu một phần do đặc thù công nghệ của ngành, không do cú sốc riêng của công ty Việt Nam. Số liệu 2021–2025 từ <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/wcdata.html" target="_blank" rel="noopener">bộ dữ liệu vốn lưu động theo ngành của Damodaran (NYU Stern)</a>, gồm Mỹ (APUS) và nhóm thị trường mới nổi (APEM), ghép thủ công với 17 ngành ICB2 (file <code>iv_nganh.csv</code>, bảng ghép ngành ở <code>iv_nganh_map.csv</code>).</li>
-</ol>
-<p><b>Kết quả first stage</b> (biến phụ thuộc TPR; kiểm soát SIZ, LEV, TANG, AGE, biến giả năm; sai số chuẩn gom cụm theo công ty; FE là hồi quy within theo công ty):</p>
-<div class="scroll"><table class="data text"><thead><tr><th>IV</th><th>Lập luận</th><th>Dấu kỳ vọng</th><th>Hệ số (pooled)</th><th>F (pooled)</th><th>Hệ số (FE)</th><th>F (FE)</th></tr></thead><tbody>
-<tr><td>LEV<sub>2021</sub> × lãi suất tái cấp vốn</td><td>Công ty phụ thuộc vay chuyển sang mua chịu khi lãi suất tăng</td><td>+</td><td>−0,0031 (t = −0,95)</td><td>0,90</td><td>−0,0031 (t = −1,00)</td><td>1,01</td></tr>
-<tr><td>(LIQ<sub>2021</sub> &lt; 1) × lãi suất tái cấp vốn</td><td>Công ty thiếu thanh khoản dựa vào nhà cung cấp khi tín dụng thắt</td><td>+</td><td>−0,0006 (t = −0,33)</td><td>0,11</td><td>−0,0011 (t = −0,68)</td><td>0,46</td></tr>
-<tr><td>Phải trả / doanh thu ngành, Mỹ</td><td>Đặc thù công nghệ mua chịu của ngành</td><td>+</td><td>0,1189 (t = 1,22)</td><td>1,49</td><td>−0,2058 (t = −1,72)</td><td>2,94</td></tr>
-<tr><td>Phải trả / doanh thu ngành, thị trường mới nổi</td><td>Như trên, môi trường gần Việt Nam hơn</td><td>+</td><td>0,0175 (t = 0,56)</td><td>0,31</td><td>0,0307 (t = 0,76)</td><td>0,57</td></tr>
-</tbody></table></div>
-<p class="legend">Ngưỡng IV đủ mạnh: F &gt; 10. Với một IV, F = t². Tính bằng Python mô phỏng Stata. Code Stata nằm trong thư mục nộp bài <b>Phụ lục - IV bên ngoài</b> (<code>stata.do</code>, chạy độc lập, cần <code>raw_data.csv</code> và <code>iv_nganh.csv</code> cùng thư mục), in ở khung dưới.</p>
-<div class="read"><b>Đọc kết quả:</b> F cao nhất chỉ 1,49 (pooled) và 2,94 (FE), đều dưới ngưỡng 10.
-<ul>
-<li><b>Cú sốc tín dụng:</b> đợt tăng lãi suất của NHNN ngắn (chủ yếu năm 2022), và nhà cung cấp cũng bị thắt tín dụng cùng lúc nên không bán chịu thêm.</li>
-<li><b>Chỉ số ngành nước ngoài:</b> ở cấp ngành, tương quan hạng giữa APUS và TPR Việt Nam là −0,05, giữa APUS và ROA là 0,25. ICB2 chỉ có 17 ngành nên chỉ số ngành gần như không đổi trong cùng công ty; FEM đã hút phần này.</li>
-</ul>
-<b>Kết luận:</b> nhóm <b>không dùng</b> các IV này vì IV yếu làm 2SLS lệch về phía OLS và cho khoảng tin cậy sai. IND và LTPR được giữ lại kèm thừa nhận rõ hạn chế, và kết luận dựa vào việc nhiều phương pháp khác nhau cùng cho một chiều tác động (mục 10).</div><div class="step"><div class="step-head"><span class="step-no">Phụ lục</span> Code đầy đủ (stata.do) <button type="button" class="btn copy-step">Sao chép</button></div><pre class="code stata-code"><code class="language-stata">* 1. Chuẩn bị dữ liệu
-import delimited &quot;raw_data.csv&quot;, clear encoding(&quot;utf-8&quot;) case(preserve)
-winsor2 ROA TPR LIQ SIZ LEV TANG, cuts(1 99) replace
-xtset firm year
-
-* 2. Cú sốc lãi suất × mức phơi nhiễm (KL, KQ)
-gen RATE = 4 if year == 2021
-replace RATE = 6 if year == 2022
-replace RATE = 4.5 if year &gt;= 2023
-egen LEV21 = max(cond(year == 2021, LEV, .)), by(firm)
-egen LIQ21 = max(cond(year == 2021, LIQ, .)), by(firm)
-gen LQ21 = LIQ21 &lt; 1 if LIQ21 != .
-gen KL = LEV21 * RATE
-gen KQ = LQ21 * RATE
-regress TPR KL LEV21 SIZ LEV TANG AGE i.year, vce(cluster firm)
-xtreg TPR KL SIZ LEV TANG AGE i.year, fe vce(cluster firm)
-regress TPR KQ LQ21 SIZ LEV TANG AGE i.year, vce(cluster firm)
-xtreg TPR KQ SIZ LEV TANG AGE i.year, fe vce(cluster firm)
-
-* 3. Phải trả / doanh thu ngành ở nước ngoài (APUS, APEM)
-preserve
-import delimited &quot;iv_nganh.csv&quot;, clear encoding(&quot;utf-8&quot;) case(preserve)
-save &quot;iv_nganh.dta&quot;, replace
-restore
-merge m:1 icb2 year using &quot;iv_nganh.dta&quot;, keep(master match) nogenerate
-regress TPR APUS SIZ LEV TANG AGE i.year, vce(cluster firm)
-xtreg TPR APUS SIZ LEV TANG AGE i.year, fe vce(cluster firm)
-regress TPR APEM SIZ LEV TANG AGE i.year, vce(cluster firm)
-xtreg TPR APEM SIZ LEV TANG AGE i.year, fe vce(cluster firm)</code></pre></div></section><section class="card"><h3>Toàn bộ code Buổi 5</h3><p>Dùng khi muốn chạy cả buổi một lần: dán vào Do-file Editor, không bôi đen gì, bấm Ctrl+D.</p><div class="step"><div class="step-head"><span class="step-no">Toàn bộ</span> Code đầy đủ <button type="button" class="btn copy-step">Sao chép</button></div><pre class="code stata-code"><code class="language-stata">* 1. Chuẩn bị dữ liệu
+------------------------------------------------------------------------------</pre></div><div class="read"><b>Đọc kết quả:</b> <b>Trước khi cân bằng:</b> nhóm TPR cao có LEV trung bình 0,235, nhóm thấp 0,183; TANG 0,202 so với 0,256: hai nhóm khác nhau rõ. <b>Sau khi cân bằng:</b> trung bình bốn biến của nhóm đối chứng bằng đúng nhóm xử lý (LEV cùng 0,235), nên hai nhóm so sánh được. Hệ số HTPR chưa cân bằng = −0,0134 (p &lt; 0,001), sau cân bằng = −0,0144 (p &lt; 0,001). Công ty có TPR trên trung vị có ROA thấp hơn khoảng 1,44 điểm %, và khác biệt này không do hai nhóm khác nhau về quy mô, đòn bẩy, tài sản cố định hay tuổi doanh nghiệp. Kết quả <b>vững</b> trước lệch về biến quan sát được, nhưng vẫn không loại trừ nhân quả ngược.</div></section><section class="card"><h3>10. Kết luận Buổi 5</h3><p><b>Mục tiêu:</b> đặt các phương pháp cạnh nhau để rút ra kết luận chung.</p><div class="read"><b>Đọc kết quả:</b> <div class='scroll'><table class='data text'><thead><tr><th>Phương pháp</th><th>Hệ số TPR</th><th>Ý nghĩa</th><th>Kiểm định chính</th></tr></thead><tbody><tr><td>OLS (mẫu IV)</td><td>−0,117</td><td>p &lt; 0,001</td><td>–</td></tr><tr><td>2SLS (IND, LTPR)</td><td>−0,097</td><td>p &lt; 0,001</td><td>F = 3.370; overid p = 0,544; nội sinh p &lt; 0,001</td></tr><tr><td>Anderson–Rubin</td><td>–</td><td>p &lt; 0,001</td><td>hai IV cùng dấu</td></tr><tr><td>System GMM</td><td>0,113</td><td>p = 0,145</td><td>AR(2) p = 0,689, Hansen p = 0,341</td></tr><tr><td>Lewbel</td><td>−0,114</td><td>p = 0,016</td><td>F = 12,8; overid p = 0,297</td></tr><tr><td>Entropy balancing (HTPR)*</td><td>−0,0144</td><td>p &lt; 0,001</td><td>trung bình biến kiểm soát đã cân bằng</td></tr></tbody></table></div><p class='legend'>* HTPR là biến giả (TPR trên trung vị), không cùng thang đo với hệ số TPR liên tục ở các dòng khác, nên chỉ so chiều tác động, không so độ lớn.</p>(1) 2SLS, Anderson–Rubin, Lewbel và Entropy balancing đều cho <b>tác động âm của TPR lên ROA</b>, cùng chiều với FEM ở Buổi 4. 2SLS qua được kiểm định overid; Lewbel không dùng biến trễ mà vẫn ra âm, có ý nghĩa. (2) System GMM không có ý nghĩa vì dùng IV trễ xa (t−2, t−3), yếu hơn nhiều so với IV ở mục 5. (3) Hệ số IV kém âm hơn OLS, phù hợp với nhân quả ngược (làm ăn kém thì chậm trả nhà cung cấp): một phần tương quan âm trong OLS là do ROA tác động ngược lên TPR. <b>Kết luận:</b> TPR có tác động âm lên ROA, vững qua nhiều phương pháp; độ lớn sau khi xử lý nội sinh khoảng −0,10 (TPR tăng 10 điểm % thì ROA giảm khoảng 1 điểm %). Hạn chế: hai IV chính là IV cơ học, nên đây là bằng chứng củng cố cho kết quả FEM, không phải bằng chứng nhân quả tuyệt đối.</div></section><section class="card"><h3>Phụ lục: IV bên ngoài</h3><p>Phần thử IV bên ngoài mô hình (KL, KQ, APUS, APEM) nằm ở tab riêng và thư mục nộp bài riêng.</p><button type="button" class="go" onclick="goTo('iv','4. Tổng hợp')">Mở tab Phụ lục IV</button></section><section class="card"><h3>Toàn bộ code Buổi 5</h3><p>Dùng khi muốn chạy cả buổi một lần: dán vào Do-file Editor, không bôi đen gì, bấm Ctrl+D.</p><div class="step"><div class="step-head"><span class="step-no">Toàn bộ</span> Code đầy đủ <button type="button" class="btn copy-step">Sao chép</button></div><pre class="code stata-code"><code class="language-stata">* 1. Chuẩn bị dữ liệu
 import delimited &quot;raw_data.csv&quot;, clear encoding(&quot;utf-8&quot;) case(preserve)
 winsor2 ROA TPR LIQ SIZ LEV TANG, cuts(1 99) replace
 xtset firm year
@@ -1585,8 +1538,378 @@ gen HTPR = TPR &gt; medTPR
 ebalance HTPR SIZ LEV TANG AGE
 regress ROA HTPR SIZ LEV TANG AGE i.year, vce(cluster firm)
 regress ROA HTPR SIZ LEV TANG AGE i.year [pweight=_webal], vce(cluster firm)</code></pre></div></section></div>
+<div id="tab-iv" hidden><section class="card"><h2>Phụ lục – Tìm IV bên ngoài mô hình</h2><p><b>Vì sao phải tìm:</b> hai IV đang dùng là TPR trung bình ngành (IND) và TPR năm trước (LTPR), đúng loại IV mang tính cơ học (trung bình, độ trễ) mà bài giảng dặn tránh. Nhóm vì vậy tìm IV <b>nằm ngoài mô hình</b>: có câu chuyện kinh tế nối tới TPR, không có đường đi thẳng tới ROA, và biến động theo công ty (mẫu chỉ có Việt Nam, nên một biến vĩ mô thuần theo năm sẽ trùng với biến giả năm <code>i.year</code>).</p>
+<ol>
+<li><b>Cú sốc tín dụng × mức phơi nhiễm của công ty.</b> Năm 2022 NHNN nâng lãi suất tái cấp vốn từ 4,0% lên 6,0%, rồi hạ về 4,5% từ năm 2023. Lập luận (Petersen &amp; Rajan 1997; Nilsen 2002): khi vay ngân hàng khó hơn, công ty phụ thuộc vay nhiều hoặc thiếu thanh khoản phải chiếm dụng vốn nhà cung cấp nhiều hơn, nên TPR tăng. Mức phơi nhiễm đo bằng giá trị <b>năm 2021</b>, trước cú sốc; biến phơi nhiễm gốc được đưa vào làm biến kiểm soát.</li>
+<li><b>Tỷ lệ phải trả / doanh thu của cùng ngành ở thị trường khác</b> (theo Fisman &amp; Love 2003): mức mua chịu một phần do đặc thù công nghệ của ngành, không do cú sốc riêng của công ty Việt Nam. Số liệu 2021–2025 từ <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/wcdata.html" target="_blank" rel="noopener">bộ dữ liệu vốn lưu động theo ngành của Damodaran (NYU Stern)</a>, gồm Mỹ (APUS) và nhóm thị trường mới nổi (APEM), ghép thủ công với 17 ngành ICB2 (file <code>iv_nganh.csv</code>, bảng ghép ngành ở <code>iv_nganh_map.csv</code>).</li>
+</ol><p>Mỗi bước chỉ dùng lệnh Stata cơ bản, in kết quả thẳng ra cửa sổ Results. Không dùng vòng lặp, macro, <code>eststo/esttab</code> hay tùy chọn định dạng.</p><ol><li>Tải <b>raw_data.csv</b>, đặt cùng thư mục với do-file. Trong Stata chọn File → Change Working Directory, trỏ tới thư mục đó.</li><li>Mở Do-file Editor (Ctrl+9). Dán từng bước, bôi đen đúng đoạn vừa dán rồi bấm Ctrl+D. Chạy đúng thứ tự từ Bước 1.</li><li>Thư mục nộp bài <b>Phụ lục - IV bên ngoài</b> cần <code>raw_data.csv</code> và <code>iv_nganh.csv</code> cùng thư mục với <code>stata.do</code>.</li><li>Tự đọc output trong Stata trước, rồi so với khung <i>Kết quả Stata</i> và phần <i>Đọc kết quả</i> ở cuối mỗi mục.</li></ol><p class="note"><b>Lưu ý:</b> máy dựng trang không có Stata. Mọi khung <i>Kết quả Stata</i> được tính bằng Python theo đúng công thức của Stata. Hệ số sẽ trùng với Stata; có thể lệch ở chữ số thập phân cuối hoặc cách căn lề. Nhóm vẫn cần chạy Stata thật để có kết quả nộp bài.</p><div class="dt-controls"><a class="dl" style="margin-left:0" href="raw_data.csv" download>Tải dữ liệu (raw_data.csv)</a></div><div class="dt-controls"><a class="dl" style="margin-left:0" href="iv_nganh.csv" download>Tải chỉ số ngành (iv_nganh.csv)</a></div></section><section class="card"><h3>1. Chuẩn bị dữ liệu</h3><p><b>Mục tiêu:</b> đọc dữ liệu, winsor và khai báo dữ liệu bảng (cần cho <code>xtreg, fe</code>).</p><table class="data text stata-explain"><thead><tr><th>Lệnh</th><th>Làm gì, in ra gì</th></tr></thead><tbody><tr><td><code>winsor2 ROA TPR LIQ SIZ LEV TANG, cuts(1 99) replace</code></td><td>Giống các buổi trước.</td></tr><tr><td><code>xtset firm year</code></td><td>Khai báo công ty và năm.</td></tr></tbody></table><div class="step"><div class="step-head"><span class="step-no">Bước 1.1</span> Mở dữ liệu bằng menu</div><ol style="margin:.5em 0 .3em 1.2em"><li>Vào <b>File → Import → Text data (delimited, *.csv, ...)</b>.</li><li>Bấm <b>Browse</b>, chọn <code>raw_data.csv</code>.</li><li>Ở mục <b>Text encoding</b>, chọn <b>UTF-8</b> (để tên ngành tiếng Việt không lỗi font).</li><li>Ở mục <b>Variable names case</b>, chọn <b>Preserve</b> (giữ tên biến viết hoa ROA, TPR…).</li><li>Bấm <b>OK</b>. Nếu Stata hỏi xóa dữ liệu đang mở, chọn đồng ý.</li></ol><p class="legend">Stata báo <code>(12 vars, 6,990 obs)</code> là đọc đúng. File đã có sẵn cột <code>firm</code> (mã số công ty) nên không cần lệnh <code>encode</code>. Code đầy đủ cuối trang vẫn có dòng <code>import delimited</code> thay cho thao tác này.</p></div><div class="step"><div class="step-head"><span class="step-no">Bước 1.2</span> Chạy đoạn code này <button type="button" class="btn copy-step">Sao chép</button></div><pre class="code stata-code"><code class="language-stata">winsor2 ROA TPR LIQ SIZ LEV TANG, cuts(1 99) replace
+xtset firm year</code></pre><p class="legend">Kết quả Stata (Python mô phỏng):</p><pre class="stata-out">. winsor2 ROA TPR LIQ SIZ LEV TANG, cuts(1 99) replace
+
+. xtset firm year
+
+Panel variable: firm (unbalanced)
+ Time variable: year, 2021 to 2025, but with gaps
+         Delta: 1 unit</pre></div></section><section class="card"><h3>2. Cú sốc lãi suất × mức phơi nhiễm (KL, KQ)</h3><p><b>Mục tiêu:</b> tạo IV từ lãi suất tái cấp vốn của NHNN nhân với mức phụ thuộc vay hoặc thiếu thanh khoản năm 2021, rồi chạy first stage.</p><table class="data text stata-explain"><thead><tr><th>Lệnh</th><th>Làm gì, in ra gì</th></tr></thead><tbody><tr><td><code>gen RATE … / replace RATE …</code></td><td>Lãi suất tái cấp vốn: 4% năm 2021, 6% năm 2022, 4,5% từ 2023.</td></tr><tr><td><code>egen LEV21 = max(cond(year == 2021, LEV, .)), by(firm)</code></td><td>Đòn bẩy năm 2021 của từng công ty, điền cho mọi năm (tương tự LIQ21).</td></tr><tr><td><code>gen LQ21 = LIQ21 &lt; 1 if LIQ21 != .</code></td><td>Biến giả: thanh khoản năm 2021 dưới 1.</td></tr><tr><td><code>gen KL = LEV21 * RATE</code></td><td>IV thứ nhất: lãi suất × đòn bẩy 2021 (KQ: lãi suất × thiếu thanh khoản 2021).</td></tr><tr><td><code>regress TPR KL LEV21 … / xtreg TPR KL …, fe</code></td><td>First stage pooled (giữ biến phơi nhiễm gốc LEV21) và FE (LEV21 không đổi theo năm nên FE đã hút).</td></tr></tbody></table><div class="step"><div class="step-head"><span class="step-no">Bước 2.1</span> Chạy đoạn code này <button type="button" class="btn copy-step">Sao chép</button></div><pre class="code stata-code"><code class="language-stata">gen RATE = 4 if year == 2021
+replace RATE = 6 if year == 2022
+replace RATE = 4.5 if year &gt;= 2023
+egen LEV21 = max(cond(year == 2021, LEV, .)), by(firm)
+egen LIQ21 = max(cond(year == 2021, LIQ, .)), by(firm)
+gen LQ21 = LIQ21 &lt; 1 if LIQ21 != .
+gen KL = LEV21 * RATE
+gen KQ = LQ21 * RATE</code></pre><p class="legend">Kết quả Stata (Python mô phỏng):</p><pre class="stata-out">. gen RATE = 4 if year == 2021
+(5,608 missing values generated)
+
+. replace RATE = 6 if year == 2022
+(1,401 real changes made)
+
+. replace RATE = 4.5 if year &gt;= 2023
+(4,207 real changes made)
+
+. egen LEV21 = max(cond(year == 2021, LEV, .)), by(firm)
+(194 missing values generated)
+
+. egen LIQ21 = max(cond(year == 2021, LIQ, .)), by(firm)
+(194 missing values generated)
+
+. gen LQ21 = LIQ21 &lt; 1 if LIQ21 != .
+(194 missing values generated)
+
+. gen KL = LEV21 * RATE
+(194 missing values generated)
+
+. gen KQ = LQ21 * RATE
+(194 missing values generated)</pre><div class="legend">Các dòng (… missing values generated) là công ty không có số liệu năm 2021.</div></div><div class="step"><div class="step-head"><span class="step-no">Bước 2.2</span> Chạy đoạn code này <button type="button" class="btn copy-step">Sao chép</button></div><pre class="code stata-code"><code class="language-stata">regress TPR KL LEV21 SIZ LEV TANG AGE i.year, vce(cluster firm)
+xtreg TPR KL SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+regress TPR KQ LQ21 SIZ LEV TANG AGE i.year, vce(cluster firm)
+xtreg TPR KQ SIZ LEV TANG AGE i.year, fe vce(cluster firm)</code></pre><p class="legend">Kết quả Stata (Python mô phỏng):</p><pre class="stata-out">. regress TPR KL LEV21 SIZ LEV TANG AGE i.year, vce(cluster firm)
+
+Linear regression                               Number of obs     =      6,796
+                                                F(10, 1381)       =      10.58
+                                                Prob &gt; F          =     0.0000
+                                                R-squared         =     0.0646
+                                                Root MSE          =     .12059
+
+                               (Std. err. adjusted for 1,382 clusters in firm)
+------------------------------------------------------------------------------
+             |               Robust
+         TPR | Coefficient  std. err.      t    P&gt;|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+          KL |  -.0030816   .0032513    -0.95   0.343    -.0094596    .0032964
+       LEV21 |   .1046584   .0301325     3.47   0.001      .045548    .1637687
+         SIZ |  -.0114693   .0021734    -5.28   0.000    -.0157328   -.0072058
+         LEV |    .022954     .02371     0.97   0.333    -.0235576    .0694657
+        TANG |  -.0973154   .0128568    -7.57   0.000    -.1225363   -.0720944
+         AGE |   .0003567   .0001597     2.23   0.026     .0000434      .00067
+             |
+        year |
+       2022  |   .0027431   .0022891     1.20   0.231    -.0017474    .0072336
+       2023  |  -.0042242   .0020857    -2.03   0.043    -.0083157   -.0001327
+       2024  |  -.0045119   .0023173    -1.95   0.052    -.0090576    .0000339
+       2025  |   -.009411   .0026058    -3.61   0.000    -.0145227   -.0042993
+             |
+       _cons |   .1725423   .0142565    12.10   0.000     .1445757     .200509
+------------------------------------------------------------------------------
+
+. xtreg TPR KL SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+
+Fixed-effects (within) regression               Number of obs     =      6,796
+Group variable: firm                            Number of groups  =      1,382
+
+R-squared:                                      Obs per group:
+     Within  = 0.0382                                         min =          1
+     Between = 0.0230                                         avg =        4.9
+     Overall = 0.0150                                         max =          5
+
+                                                F(8,1381)         =       7.56
+corr(u_i, Xb) = -0.5740                         Prob &gt; F          =     0.0000
+
+                               (Std. err. adjusted for 1,382 clusters in firm)
+------------------------------------------------------------------------------
+             |               Robust
+         TPR | Coefficient  std. err.      t    P&gt;|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+          KL |    -.00312   .0031046    -1.00   0.315    -.0092102    .0029702
+         SIZ |   .0227292   .0092514     2.46   0.014     .0045809    .0408775
+         LEV |  -.0986657   .0193402    -5.10   0.000    -.1366051   -.0607264
+        TANG |  -.0522108   .0177949    -2.93   0.003    -.0871187   -.0173028
+         AGE |  -.0026008   .0007251    -3.59   0.000    -.0040232   -.0011785
+             |
+        year |
+       2022  |   .0041356   .0019165     2.16   0.031     .0003761    .0078951
+       2023  |   .0006886    .001497     0.46   0.646    -.0022481    .0036252
+       2024  |   .0031674   .0014095     2.25   0.025     .0004024    .0059325
+       2025  |          0  (omitted)
+             |
+       _cons |   .0768232    .049409     1.55   0.120    -.0201016    .1737479
+-------------+----------------------------------------------------------------
+     sigma_u |   .1422346
+     sigma_e |   .0465681
+         rho |    .903185   (fraction of variance due to u_i)
+------------------------------------------------------------------------------
+
+. regress TPR KQ LQ21 SIZ LEV TANG AGE i.year, vce(cluster firm)
+
+Linear regression                               Number of obs     =      6,796
+                                                F(10, 1381)       =      13.27
+                                                Prob &gt; F          =     0.0000
+                                                R-squared         =     0.0838
+                                                Root MSE          =     .11935
+
+                               (Std. err. adjusted for 1,382 clusters in firm)
+------------------------------------------------------------------------------
+             |               Robust
+         TPR | Coefficient  std. err.      t    P&gt;|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+          KQ |  -.0005701   .0017205    -0.33   0.740    -.0039452    .0028049
+        LQ21 |   .0585173   .0124415     4.70   0.000      .034111    .0829235
+         SIZ |  -.0096498   .0021006    -4.59   0.000    -.0137705   -.0055291
+         LEV |   .0704217   .0206834     3.40   0.001     .0298474     .110996
+        TANG |  -.1226174   .0131227    -9.34   0.000      -.14836   -.0968749
+         AGE |   .0003362   .0001611     2.09   0.037     .0000202    .0006523
+             |
+        year |
+       2022  |    .001457   .0018631     0.78   0.434    -.0021978    .0051117
+       2023  |  -.0050441   .0020733    -2.43   0.015    -.0091112    -.000977
+       2024  |   -.005439   .0022971    -2.37   0.018    -.0099451   -.0009328
+       2025  |  -.0107564    .002607    -4.13   0.000    -.0158705   -.0056422
+             |
+       _cons |   .1663534   .0137877    12.07   0.000     .1393063    .1934005
+------------------------------------------------------------------------------
+
+. xtreg TPR KQ SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+
+Fixed-effects (within) regression               Number of obs     =      6,796
+Group variable: firm                            Number of groups  =      1,382
+
+R-squared:                                      Obs per group:
+     Within  = 0.0381                                         min =          1
+     Between = 0.0224                                         avg =        4.9
+     Overall = 0.0147                                         max =          5
+
+                                                F(8,1381)         =       7.57
+corr(u_i, Xb) = -0.5757                         Prob &gt; F          =     0.0000
+
+                               (Std. err. adjusted for 1,382 clusters in firm)
+------------------------------------------------------------------------------
+             |               Robust
+         TPR | Coefficient  std. err.      t    P&gt;|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+          KQ |  -.0010598   .0015684    -0.68   0.499    -.0041365    .0020169
+         SIZ |   .0227082   .0092481     2.46   0.014     .0045663    .0408501
+         LEV |  -.0985757   .0193284    -5.10   0.000    -.1364919   -.0606596
+        TANG |  -.0522262   .0177976    -2.93   0.003    -.0871393    -.017313
+         AGE |  -.0026577   .0007286    -3.65   0.000     -.004087   -.0012283
+             |
+        year |
+       2022  |   .0032882   .0015227     2.16   0.031     .0003011    .0062752
+       2023  |   .0005761   .0014932     0.39   0.700    -.0023531    .0035052
+       2024  |   .0031116   .0014066     2.21   0.027     .0003523    .0058709
+       2025  |          0  (omitted)
+             |
+       _cons |   .0768722   .0494124     1.56   0.120    -.0200593    .1738036
+-------------+----------------------------------------------------------------
+     sigma_u |   .1424742
+     sigma_e |   .0465698
+         rho |   .9034726   (fraction of variance due to u_i)
+------------------------------------------------------------------------------</pre></div><div class="read"><b>Đọc kết quả:</b> Với một IV, F = t². KL: pooled hệ số −0,0031 (t = −0,95, F = 0,90); FE hệ số −0,0031 (t = −1,00, F = 1,01). KQ: pooled hệ số −0,0006 (t = −0,33, F = 0,11); FE hệ số −0,0011 (t = −0,68, F = 0,46). Cả hai đều yếu, F dưới 10 rất xa.</div></section><section class="card"><h3>3. Phải trả / doanh thu ngành ở nước ngoài (APUS, APEM)</h3><p><b>Mục tiêu:</b> ghép chỉ số ngành của Damodaran (Mỹ, thị trường mới nổi) vào dữ liệu theo ngành ICB2 và năm, rồi chạy first stage.</p><table class="data text stata-explain"><thead><tr><th>Lệnh</th><th>Làm gì, in ra gì</th></tr></thead><tbody><tr><td><code>preserve / import delimited &quot;iv_nganh.csv&quot; … / save / restore</code></td><td>Đọc file chỉ số ngành, lưu thành .dta, rồi quay lại dữ liệu chính.</td></tr><tr><td><code>merge m:1 icb2 year using &quot;iv_nganh.dta&quot;, keep(master match) nogenerate</code></td><td>Ghép theo ngành và năm. Ngành Dịch vụ tài chính không có số liệu tương ứng nên không ghép được.</td></tr><tr><td><code>regress TPR APUS … / xtreg TPR APUS …, fe</code></td><td>First stage pooled và FE; tương tự với APEM.</td></tr></tbody></table><div class="step"><div class="step-head"><span class="step-no">Bước 3.1</span> Chạy đoạn code này <button type="button" class="btn copy-step">Sao chép</button></div><pre class="code stata-code"><code class="language-stata">preserve
+import delimited &quot;iv_nganh.csv&quot;, clear encoding(&quot;utf-8&quot;) case(preserve)
+save &quot;iv_nganh.dta&quot;, replace
+restore
+merge m:1 icb2 year using &quot;iv_nganh.dta&quot;, keep(master match) nogenerate</code></pre><p class="legend">Kết quả Stata (Python mô phỏng):</p><pre class="stata-out">. preserve
+
+. import delimited &quot;iv_nganh.csv&quot;, clear encoding(&quot;utf-8&quot;) case(preserve)
+(4 vars, 80 obs)
+
+. save &quot;iv_nganh.dta&quot;, replace
+file iv_nganh.dta saved
+
+. restore
+
+. merge m:1 icb2 year using &quot;iv_nganh.dta&quot;, keep(master match) nogenerate
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                            19
+        from master                        19
+        from using                          0
+
+    Matched                             6,971
+    -----------------------------------------</pre></div><div class="step"><div class="step-head"><span class="step-no">Bước 3.2</span> Chạy đoạn code này <button type="button" class="btn copy-step">Sao chép</button></div><pre class="code stata-code"><code class="language-stata">regress TPR APUS SIZ LEV TANG AGE i.year, vce(cluster firm)
+xtreg TPR APUS SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+regress TPR APEM SIZ LEV TANG AGE i.year, vce(cluster firm)
+xtreg TPR APEM SIZ LEV TANG AGE i.year, fe vce(cluster firm)</code></pre><p class="legend">Kết quả Stata (Python mô phỏng):</p><pre class="stata-out">. regress TPR APUS SIZ LEV TANG AGE i.year, vce(cluster firm)
+
+Linear regression                               Number of obs     =      6,971
+                                                F(9, 1444)        =      11.91
+                                                Prob &gt; F          =     0.0000
+                                                R-squared         =     0.0637
+                                                Root MSE          =     .12143
+
+                               (Std. err. adjusted for 1,445 clusters in firm)
+------------------------------------------------------------------------------
+             |               Robust
+         TPR | Coefficient  std. err.      t    P&gt;|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        APUS |   .1188594   .0973942     1.22   0.223    -.0721899    .3099086
+         SIZ |  -.0109054   .0021127    -5.16   0.000    -.0150496   -.0067612
+         LEV |   .1015195   .0207036     4.90   0.000     .0609072    .1421318
+        TANG |   -.096072   .0122411    -7.85   0.000    -.1200842   -.0720597
+         AGE |   .0003421   .0001571     2.18   0.030      .000034    .0006501
+             |
+        year |
+       2022  |   .0028779   .0018704     1.54   0.124    -.0007911    .0065469
+       2023  |  -.0032962   .0023052    -1.43   0.153    -.0078182    .0012257
+       2024  |  -.0035692   .0024487    -1.46   0.145    -.0083727    .0012342
+       2025  |  -.0094831   .0026224    -3.62   0.000    -.0146273   -.0043389
+             |
+       _cons |   .1586055   .0183937     8.62   0.000     .1225242    .1946867
+------------------------------------------------------------------------------
+
+. xtreg TPR APUS SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+
+Fixed-effects (within) regression               Number of obs     =      6,971
+Group variable: firm                            Number of groups  =      1,445
+
+R-squared:                                      Obs per group:
+     Within  = 0.0400                                         min =          1
+     Between = 0.0213                                         avg =        4.8
+     Overall = 0.0137                                         max =          5
+
+                                                F(8,1444)         =       8.48
+corr(u_i, Xb) = -0.5965                         Prob &gt; F          =     0.0000
+
+                               (Std. err. adjusted for 1,445 clusters in firm)
+------------------------------------------------------------------------------
+             |               Robust
+         TPR | Coefficient  std. err.      t    P&gt;|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        APUS |  -.2058015   .1199668    -1.72   0.086    -.4411293    .0295263
+         SIZ |   .0220756   .0093373     2.36   0.018     .0037595    .0403916
+         LEV |  -.1034869   .0187674    -5.51   0.000    -.1403012   -.0666725
+        TANG |  -.0519123   .0177108    -2.93   0.003    -.0866541   -.0171706
+         AGE |  -.0029818   .0007237    -4.12   0.000    -.0044014   -.0015622
+             |
+        year |
+       2022  |   .0025339   .0016305     1.55   0.120    -.0006645    .0057323
+       2023  |  -.0010531   .0020497    -0.51   0.607    -.0050739    .0029677
+       2024  |   .0027306   .0015832     1.72   0.085    -.0003751    .0058363
+       2025  |          0  (omitted)
+             |
+       _cons |   .1145174   .0528264     2.17   0.030     .0108928     .218142
+-------------+----------------------------------------------------------------
+     sigma_u |   .1456739
+     sigma_e |    .048294
+         rho |    .900977   (fraction of variance due to u_i)
+------------------------------------------------------------------------------
+
+. regress TPR APEM SIZ LEV TANG AGE i.year, vce(cluster firm)
+
+Linear regression                               Number of obs     =      6,971
+                                                F(9, 1444)        =      11.79
+                                                Prob &gt; F          =     0.0000
+                                                R-squared         =     0.0627
+                                                Root MSE          =     .12150
+
+                               (Std. err. adjusted for 1,445 clusters in firm)
+------------------------------------------------------------------------------
+             |               Robust
+         TPR | Coefficient  std. err.      t    P&gt;|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        APEM |   .0175375   .0314985     0.56   0.578    -.0442502    .0793252
+         SIZ |  -.0111248    .002101    -5.29   0.000    -.0152462   -.0070034
+         LEV |   .1017172   .0206169     4.93   0.000     .0612749    .1421594
+        TANG |  -.0925526   .0126048    -7.34   0.000    -.1172784   -.0678269
+         AGE |   .0003517   .0001576     2.23   0.026     .0000425     .000661
+             |
+        year |
+       2022  |   .0021436   .0018261     1.17   0.241    -.0014386    .0057258
+       2023  |  -.0046698   .0021119    -2.21   0.027    -.0088126    -.000527
+       2024  |  -.0045974   .0024092    -1.91   0.057    -.0093233    .0001285
+       2025  |  -.0103161   .0026946    -3.83   0.000    -.0156018   -.0050303
+             |
+       _cons |   .1688045   .0153261    11.01   0.000     .1387407    .1988683
+------------------------------------------------------------------------------
+
+. xtreg TPR APEM SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+
+Fixed-effects (within) regression               Number of obs     =      6,971
+Group variable: firm                            Number of groups  =      1,445
+
+R-squared:                                      Obs per group:
+     Within  = 0.0395                                         min =          1
+     Between = 0.0197                                         avg =        4.8
+     Overall = 0.0125                                         max =          5
+
+                                                F(8,1444)         =       7.84
+corr(u_i, Xb) = -0.5969                         Prob &gt; F          =     0.0000
+
+                               (Std. err. adjusted for 1,445 clusters in firm)
+------------------------------------------------------------------------------
+             |               Robust
+         TPR | Coefficient  std. err.      t    P&gt;|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        APEM |   .0306816   .0405831     0.76   0.450    -.0489265    .1102896
+         SIZ |   .0222164   .0093847     2.37   0.018     .0038073    .0406254
+         LEV |  -.1034827   .0188136    -5.50   0.000    -.1403876   -.0665778
+        TANG |  -.0525783   .0177376    -2.96   0.003    -.0873725   -.0177842
+         AGE |  -.0030652   .0008446    -3.63   0.000     -.004722   -.0014085
+             |
+        year |
+       2022  |   .0036364   .0014541     2.50   0.013     .0007841    .0064887
+       2023  |   .0012072   .0015724     0.77   0.443    -.0018772    .0042916
+       2024  |   .0038179   .0014999     2.55   0.011     .0008756    .0067602
+       2025  |          0  (omitted)
+             |
+       _cons |   .0864288   .0512141     1.69   0.092    -.0140332    .1868908
+-------------+----------------------------------------------------------------
+     sigma_u |   .1458111
+     sigma_e |   .0483066
+         rho |   .9010982   (fraction of variance due to u_i)
+------------------------------------------------------------------------------</pre></div><div class="read"><b>Đọc kết quả:</b> APUS: pooled hệ số 0,1189 (t = 1,22, F = 1,49); FE hệ số −0,2058 (t = −1,72, F = 2,94). APEM: pooled hệ số 0,0175 (t = 0,56, F = 0,31); FE hệ số 0,0307 (t = 0,76, F = 0,57). APUS trong FE gần có ý nghĩa nhưng sai dấu so với kỳ vọng; còn lại không có ý nghĩa. Cả hai đều yếu.</div></section><section class="card" id="iv-ngoai"><h3>4. Tổng hợp: IV bên ngoài đã thử và vì sao loại</h3>
+<p><b>Kết quả first stage</b> (biến phụ thuộc TPR; kiểm soát SIZ, LEV, TANG, AGE, biến giả năm; sai số chuẩn gom cụm theo công ty; FE là hồi quy within theo công ty):</p>
+<div class="scroll"><table class="data text"><thead><tr><th>IV</th><th>Lập luận</th><th>Dấu kỳ vọng</th><th>Hệ số (pooled)</th><th>F (pooled)</th><th>Hệ số (FE)</th><th>F (FE)</th></tr></thead><tbody>
+<tr><td>LEV<sub>2021</sub> × lãi suất tái cấp vốn</td><td>Công ty phụ thuộc vay chuyển sang mua chịu khi lãi suất tăng</td><td>+</td><td>−0,0031 (t = −0,95)</td><td>0,90</td><td>−0,0031 (t = −1,00)</td><td>1,01</td></tr>
+<tr><td>(LIQ<sub>2021</sub> &lt; 1) × lãi suất tái cấp vốn</td><td>Công ty thiếu thanh khoản dựa vào nhà cung cấp khi tín dụng thắt</td><td>+</td><td>−0,0006 (t = −0,33)</td><td>0,11</td><td>−0,0011 (t = −0,68)</td><td>0,46</td></tr>
+<tr><td>Phải trả / doanh thu ngành, Mỹ</td><td>Đặc thù công nghệ mua chịu của ngành</td><td>+</td><td>0,1189 (t = 1,22)</td><td>1,49</td><td>−0,2058 (t = −1,72)</td><td>2,94</td></tr>
+<tr><td>Phải trả / doanh thu ngành, thị trường mới nổi</td><td>Như trên, môi trường gần Việt Nam hơn</td><td>+</td><td>0,0175 (t = 0,56)</td><td>0,31</td><td>0,0307 (t = 0,76)</td><td>0,57</td></tr>
+</tbody></table></div>
+<p class="legend">Ngưỡng IV đủ mạnh: F &gt; 10. Với một IV, F = t². Tính bằng Python mô phỏng Stata. Code Stata nằm trong thư mục nộp bài <b>Phụ lục - IV bên ngoài</b>.</p>
+<div class="read"><b>Đọc kết quả:</b> F cao nhất chỉ 1,49 (pooled) và 2,94 (FE), đều dưới ngưỡng 10.
+<ul>
+<li><b>Cú sốc tín dụng:</b> đợt tăng lãi suất của NHNN ngắn (chủ yếu năm 2022), và nhà cung cấp cũng bị thắt tín dụng cùng lúc nên không bán chịu thêm.</li>
+<li><b>Chỉ số ngành nước ngoài:</b> ở cấp ngành, tương quan hạng giữa APUS và TPR Việt Nam là −0,05, giữa APUS và ROA là 0,25. ICB2 chỉ có 17 ngành nên chỉ số ngành gần như không đổi trong cùng công ty; FEM đã hút phần này.</li>
+</ul>
+<b>Kết luận:</b> nhóm <b>không dùng</b> các IV này vì IV yếu làm 2SLS lệch về phía OLS và cho khoảng tin cậy sai. IND và LTPR được giữ lại kèm thừa nhận rõ hạn chế, và kết luận dựa vào việc nhiều phương pháp khác nhau cùng cho một chiều tác động (Buổi 5, mục 10).</div></section><section class="card"><h3>Toàn bộ code Phụ lục</h3><p>Dùng khi muốn chạy cả buổi một lần: dán vào Do-file Editor, không bôi đen gì, bấm Ctrl+D.</p><div class="step"><div class="step-head"><span class="step-no">Toàn bộ</span> Code đầy đủ <button type="button" class="btn copy-step">Sao chép</button></div><pre class="code stata-code"><code class="language-stata">* 1. Chuẩn bị dữ liệu
+import delimited &quot;raw_data.csv&quot;, clear encoding(&quot;utf-8&quot;) case(preserve)
+winsor2 ROA TPR LIQ SIZ LEV TANG, cuts(1 99) replace
+xtset firm year
+
+* 2. Cú sốc lãi suất × mức phơi nhiễm (KL, KQ)
+gen RATE = 4 if year == 2021
+replace RATE = 6 if year == 2022
+replace RATE = 4.5 if year &gt;= 2023
+egen LEV21 = max(cond(year == 2021, LEV, .)), by(firm)
+egen LIQ21 = max(cond(year == 2021, LIQ, .)), by(firm)
+gen LQ21 = LIQ21 &lt; 1 if LIQ21 != .
+gen KL = LEV21 * RATE
+gen KQ = LQ21 * RATE
+regress TPR KL LEV21 SIZ LEV TANG AGE i.year, vce(cluster firm)
+xtreg TPR KL SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+regress TPR KQ LQ21 SIZ LEV TANG AGE i.year, vce(cluster firm)
+xtreg TPR KQ SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+
+* 3. Phải trả / doanh thu ngành ở nước ngoài (APUS, APEM)
+preserve
+import delimited &quot;iv_nganh.csv&quot;, clear encoding(&quot;utf-8&quot;) case(preserve)
+save &quot;iv_nganh.dta&quot;, replace
+restore
+merge m:1 icb2 year using &quot;iv_nganh.dta&quot;, keep(master match) nogenerate
+regress TPR APUS SIZ LEV TANG AGE i.year, vce(cluster firm)
+xtreg TPR APUS SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+regress TPR APEM SIZ LEV TANG AGE i.year, vce(cluster firm)
+xtreg TPR APEM SIZ LEV TANG AGE i.year, fe vce(cluster firm)</code></pre></div></section></div>
 <footer><small>Winsor p1–p99, không xóa quan sát • Kết quả Stata do Python mô phỏng, nhóm chạy lại bằng do-file để có output thật</small></footer></main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/stata.min.js"></script>
-<script>function goTo(t,h){showTab(t);const el=[...document.querySelectorAll('#tab-'+t+' h2,#tab-'+t+' h3')].find(e=>e.textContent.trim().startsWith(h));if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),30);}const HM={team:'#phan-cong',req:'#yeu-cau',full:'#bao-cao',models:'#mo-hinh',b1:'#buoi-1',b3:'#buoi-3',b4:'#buoi-4',b5:'#buoi-5'};function showTab(t){for(const k of ['team','req','full','models','b1','b3','b4','b5']){const el=document.getElementById('tab-'+k);if(!el)continue;el.hidden=k!==t;document.getElementById('btn-'+k).setAttribute('aria-selected',String(k===t));}try{history.replaceState(null,'',HM[t]);}catch(e){}window.scrollTo(0,0);}for(const k in HM){if(location.hash===HM[k])showTab(k);}if(window.hljs){document.querySelectorAll("pre.stata-code code").forEach(function(c){hljs.highlightElement(c);});}document.querySelectorAll(".copy-step").forEach(function(b){b.addEventListener("click",async function(){const c=b.closest(".step").querySelector("pre code");try{await navigator.clipboard.writeText(c.innerText);b.textContent="Đã sao chép";}catch(e){const r=document.createRange();r.selectNodeContents(c);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Đã chọn, bấm Ctrl+C";}setTimeout(function(){b.textContent="Sao chép";},2000);});});document.querySelectorAll("a.dl").forEach(function(a){a.addEventListener("click",async function(ev){const w=window.claude;if(!w||!w.use)return;ev.preventDefault();try{const d=await w.use("downloads");const r=await fetch(a.getAttribute("href"));const b=await r.blob();if(d){await d.save({filename:"raw_data.csv",data:b});}else{location.href=a.href;}}catch(e){a.textContent="Chưa tải được, lấy file trong thư mục nộp bài";}});});</script>
+<script>function goTo(t,h){showTab(t);const el=[...document.querySelectorAll('#tab-'+t+' h2,#tab-'+t+' h3')].find(e=>e.textContent.trim().startsWith(h));if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),30);}const HM={team:'#phan-cong',req:'#yeu-cau',full:'#bao-cao',models:'#mo-hinh',b1:'#buoi-1',b3:'#buoi-3',b4:'#buoi-4',b5:'#buoi-5',iv:'#phu-luc-iv'};function showTab(t){for(const k of ['team','req','full','models','b1','b3','b4','b5','iv']){const el=document.getElementById('tab-'+k);if(!el)continue;el.hidden=k!==t;document.getElementById('btn-'+k).setAttribute('aria-selected',String(k===t));}try{history.replaceState(null,'',HM[t]);}catch(e){}window.scrollTo(0,0);}for(const k in HM){if(location.hash===HM[k])showTab(k);}if(window.hljs){document.querySelectorAll("pre.stata-code code").forEach(function(c){hljs.highlightElement(c);});}document.querySelectorAll(".copy-step").forEach(function(b){b.addEventListener("click",async function(){const c=b.closest(".step").querySelector("pre code");try{await navigator.clipboard.writeText(c.innerText);b.textContent="Đã sao chép";}catch(e){const r=document.createRange();r.selectNodeContents(c);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Đã chọn, bấm Ctrl+C";}setTimeout(function(){b.textContent="Sao chép";},2000);});});document.querySelectorAll("a.dl").forEach(function(a){a.addEventListener("click",async function(ev){const w=window.claude;if(!w||!w.use)return;ev.preventDefault();try{const d=await w.use("downloads");const r=await fetch(a.getAttribute("href"));const b=await r.blob();if(d){await d.save({filename:a.getAttribute("href"),data:b});}else{location.href=a.href;}}catch(e){a.textContent="Chưa tải được, lấy file trong thư mục nộp bài";}});});</script>
 </body></html>
