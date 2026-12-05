@@ -1063,7 +1063,7 @@ Linear regression                               Number of obs     =      5,522
        2025  |   .0051822   .0022965     2.26   0.024     .0006774    .0096871
              |
        _cons |   .0225272   .0086614     2.60   0.009     .0055368    .0395176
-------------------------------------------------------------------------------</pre></div><div class="read"><b>Đọc kết quả:</b> Trên mẫu 5.522 quan sát, hệ số OLS của TPR = −0,117 (p &lt; 0,001), gần với mô hình 1 ở Buổi 3 trên toàn mẫu. Nếu nhân quả ngược (làm ăn kém nên chậm trả nhà cung cấp) là đúng, OLS đang làm hệ số <b>âm hơn</b> thực tế, nên kỳ vọng hệ số IV kém âm hơn con số này.</div></section><section class="card"><h3>4. ivregress 2sls và ba kiểm định</h3><p><b>Mục tiêu:</b> ước lượng 2SLS đúng chuẩn, kiểm tra hai điều kiện của IV và tính nội sinh của TPR.</p><table class="data text stata-explain"><thead><tr><th>Lệnh</th><th>Làm gì, in ra gì</th></tr></thead><tbody><tr><td><code>ivregress 2sls ROA SIZ LEV TANG AGE i.year (TPR = IND LTPR), vce(cluster firm) first</code></td><td>Cú pháp: <code>(biến nội sinh = các biến công cụ)</code>. Stata làm cả hai bước 2SLS trong một lệnh và tính sai số chuẩn đúng. <code>first</code> in thêm bảng <b>first stage</b> (TPR theo IND, LTPR và các biến ngoại sinh) trước bảng <b>second stage</b> (ROA theo TPR). Bảng second stage dùng z thay vì t.</td></tr><tr><td><code>estat firststage</code></td><td>Điều kiện 1, Cov(IV, TPR) ≠ 0: F của first stage. F &gt; 10 thì IV không yếu.</td></tr><tr><td><code>estat overid</code></td><td>Điều kiện 2, Cov(IV, ε) = 0: kiểm định Sargan/Hansen (khi có cluster Stata in Score chi2). <b>H0: các IV ngoại sinh.</b> Chỉ chạy được khi số IV nhiều hơn số biến nội sinh, vì vậy cần ít nhất 2 IV.</td></tr><tr><td><code>estat endogenous</code></td><td>Kiểm định Durbin–Wu–Hausman. <b>H0: TPR ngoại sinh</b> (OLS là đủ). Bác bỏ H0 thì TPR nội sinh, cần IV.</td></tr></tbody></table><div class="step"><div class="step-head"><span class="step-no">Bước 4.1</span> Chạy đoạn code này <button type="button" class="btn copy-step">Sao chép</button></div><pre class="code stata-code"><code class="language-stata">ivregress 2sls ROA SIZ LEV TANG AGE i.year (TPR = IND LTPR), vce(cluster firm) first</code></pre><p class="legend">Kết quả Stata (Python mô phỏng):</p><pre class="stata-out">. ivregress 2sls ROA SIZ LEV TANG AGE i.year (TPR = IND LTPR), vce(cluster firm) first
+------------------------------------------------------------------------------</pre></div><div class="read"><b>Đọc kết quả:</b> Trên mẫu 5.522 quan sát, hệ số OLS của TPR = −0,117 (p &lt; 0,001), gần với mô hình 1 ở Buổi 3 trên toàn mẫu. Nếu nhân quả ngược (làm ăn kém nên chậm trả nhà cung cấp) là đúng, OLS đang làm hệ số <b>âm hơn</b> thực tế, nên kỳ vọng hệ số IV kém âm hơn con số này.</div></section><section class="card"><h3>4. ivregress 2sls và ba kiểm định</h3><p><b>Mục tiêu:</b> ước lượng 2SLS đúng chuẩn, kiểm tra hai điều kiện của IV và tính nội sinh của TPR.</p><table class="data text stata-explain"><thead><tr><th>Lệnh</th><th>Làm gì, in ra gì</th></tr></thead><tbody><tr><td><code>ivregress 2sls ROA SIZ LEV TANG AGE i.year (TPR = IND LTPR), vce(cluster firm) first</code></td><td>Cú pháp: <code>(biến nội sinh = các biến công cụ)</code>. Stata làm cả hai bước 2SLS trong một lệnh và tính sai số chuẩn đúng. <code>first</code> in thêm bảng <b>first stage</b> (TPR theo IND, LTPR và các biến ngoại sinh) trước bảng <b>second stage</b> (ROA theo TPR). Bảng second stage dùng z thay vì t.</td></tr><tr><td><code>estat firststage</code></td><td>Điều kiện 1, Cov(IV, TPR) ≠ 0: F của first stage. F &gt; 10 thì IV không yếu.</td></tr><tr><td><code>estat endogenous</code></td><td>Kiểm định Durbin–Wu–Hausman. <b>H0: TPR ngoại sinh</b> (OLS là đủ). Bác bỏ H0 thì TPR nội sinh, cần IV.</td></tr><tr><td><code>ivregress gmm ROA SIZ LEV TANG AGE i.year (TPR = IND LTPR), vce(cluster firm)</code></td><td>Ước lượng lại bằng GMM với ma trận trọng số gom cụm theo công ty, chỉ để lấy kiểm định overid.</td></tr><tr><td><code>estat overid</code></td><td>Điều kiện 2, Cov(IV, ε) = 0: kiểm định <b>Hansen J</b>. <b>H0: các IV ngoại sinh.</b> Chỉ chạy được khi số IV nhiều hơn số biến nội sinh, vì vậy cần ít nhất 2 IV. Trên máy nhóm, <code>estat overid</code> chạy ngay sau <code>ivregress 2sls</code> có cluster báo lỗi r(498), nên kiểm định overid lấy từ <code>ivregress gmm</code>: Stata in <b>Hansen J</b>, bản vững với cluster của kiểm định Sargan/Hansen.</td></tr></tbody></table><div class="step"><div class="step-head"><span class="step-no">Bước 4.1</span> Chạy đoạn code này <button type="button" class="btn copy-step">Sao chép</button></div><pre class="code stata-code"><code class="language-stata">ivregress 2sls ROA SIZ LEV TANG AGE i.year (TPR = IND LTPR), vce(cluster firm) first</code></pre><p class="legend">Kết quả Stata (Python mô phỏng):</p><pre class="stata-out">. ivregress 2sls ROA SIZ LEV TANG AGE i.year (TPR = IND LTPR), vce(cluster firm) first
 
 First-stage regressions
 -----------------------
@@ -1120,7 +1120,6 @@ Instrumental variables 2SLS regression            Number of obs   =      5,522
 ------------------------------------------------------------------------------
 Endogenous: TPR
 Exogenous:  SIZ LEV TANG AGE 2023.year 2024.year 2025.year IND LTPR</pre></div><div class="step"><div class="step-head"><span class="step-no">Bước 4.2</span> Chạy đoạn code này <button type="button" class="btn copy-step">Sao chép</button></div><pre class="code stata-code"><code class="language-stata">estat firststage
-estat overid
 estat endogenous</code></pre><p class="legend">Kết quả Stata (Python mô phỏng):</p><pre class="stata-out">. estat firststage
 
   First-stage regression summary statistics
@@ -1131,19 +1130,47 @@ estat endogenous</code></pre><p class="legend">Kết quả Stata (Python mô ph�
            TPR |    0.7912     0.7909       0.7784      3369.756     0.0000
   ----------------------------------------------------------------------------
 
-. estat overid
-
-  Test of overidentifying restrictions:
-
-  Score chi2(1)          =  0.36822  (p = 0.5440)
-
 . estat endogenous
 
   Tests of endogeneity
   H0: Variables are exogenous
 
   Robust score chi2(1)            =  14.6040  (p = 0.0001)
-  Robust regression F(1,1426)     =  14.7977  (p = 0.0001)</pre><div class="legend">Ba kiểm định được tính bằng Python theo công thức kiểm định score vững với cluster; số trong Stata có thể lệch nhẹ ở phần thập phân, nhưng kết luận bác bỏ hay không bác bỏ sẽ giống.</div></div><div class="read"><b>Đọc kết quả:</b> <b>First stage:</b> LTPR = 0,883 (p &lt; 0,001), IND = 0,108 (p &lt; 0,001): cả hai dương, đúng lập luận; gần như toàn bộ sức mạnh đến từ LTPR. <b>Second stage:</b> hệ số TPR theo 2SLS = −0,097 (p &lt; 0,001), <b>âm và có ý nghĩa</b>, kém âm hơn OLS (−0,117) đúng như kỳ vọng ở mục 3. Bài gốc (2SLS): −0,066. <b>IV yếu?</b> F = 3.369,8 &gt; 10: không. <b>IV ngoại sinh?</b> estat overid: chi2(1) = 0,37, p = 0,544 &gt; 0,05, <b>không bác bỏ H0</b>: không có bằng chứng hai IV vi phạm điều kiện 2. <b>TPR nội sinh?</b> estat endogenous: p &lt; 0,001 &lt; 0,05, bác bỏ H0: TPR nội sinh, dùng IV là cần thiết. Lưu ý: overid chỉ phát hiện được khi hai IV "kể chuyện khác nhau"; nếu cả IND và LTPR cùng bị nhiễm theo một hướng thì kiểm định không thấy. Vì vậy vẫn phải nói rõ hạn chế của IV cơ học.</div></section><section class="card"><h3>5. Kiểm định Anderson–Rubin</h3><p><b>Mục tiêu:</b> <b>Bản chất:</b> hồi quy thẳng ROA theo các IV (phương trình rút gọn, không qua TPR). Nếu IV ngoại sinh thì IV chỉ tác động tới ROA <i>thông qua</i> TPR, nên khi hệ số TPR thật bằng 0 thì các IV cũng phải đồng thời bằng 0 trong hồi quy này. <b>H0: tác động của TPR lên ROA bằng 0.</b> Điểm mạnh: kết luận vẫn đúng khi IV yếu, vì không cần ước lượng first stage. <b>Điều kiện:</b> vẫn cần IV ngoại sinh (điều kiện 2).</p><table class="data text stata-explain"><thead><tr><th>Lệnh</th><th>Làm gì, in ra gì</th></tr></thead><tbody><tr><td><code>regress ROA IND LTPR SIZ LEV TANG AGE i.year, vce(cluster firm)</code></td><td>Hồi quy rút gọn: ROA theo IND, LTPR và các biến ngoại sinh, <b>không có TPR</b>. Stata tự bỏ các dòng thiếu LTPR nên cùng mẫu với IV.</td></tr><tr><td><code>test IND LTPR</code></td><td>F kiểm định IND = LTPR = 0. Đây chính là thống kê Anderson–Rubin (bản vững với cluster). Gói <code>weakiv</code> làm tự động, nhưng hai lệnh này đủ để thấy bản chất.</td></tr></tbody></table><div class="step"><div class="step-head"><span class="step-no">Bước 5.1</span> Chạy đoạn code này <button type="button" class="btn copy-step">Sao chép</button></div><pre class="code stata-code"><code class="language-stata">regress ROA IND LTPR SIZ LEV TANG AGE i.year, vce(cluster firm)
+  Robust regression F(1,1426)     =  14.7977  (p = 0.0001)</pre><div class="legend">Hai kiểm định được tính bằng Python theo công thức vững với cluster; số trong Stata có thể lệch nhẹ ở phần thập phân, nhưng kết luận bác bỏ hay không bác bỏ sẽ giống.</div></div><div class="step"><div class="step-head"><span class="step-no">Bước 4.3</span> Chạy đoạn code này <button type="button" class="btn copy-step">Sao chép</button></div><pre class="code stata-code"><code class="language-stata">ivregress gmm ROA SIZ LEV TANG AGE i.year (TPR = IND LTPR), vce(cluster firm)
+estat overid</code></pre><p class="legend">Kết quả Stata (Python mô phỏng):</p><pre class="stata-out">. ivregress gmm ROA SIZ LEV TANG AGE i.year (TPR = IND LTPR), vce(cluster firm)
+
+Instrumental variables GMM regression             Number of obs   =      5,522
+                                                  Wald chi2(8)    =     248.45
+                                                  Prob &gt; chi2     =     0.0000
+                                                  R-squared       =     0.2335
+GMM weight matrix: Cluster (firm)                 Root MSE        =     .07742
+
+                               (Std. err. adjusted for 1,427 clusters in firm)
+------------------------------------------------------------------------------
+             |               Robust
+         ROA | Coefficient  std. err.      z    P&gt;|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+         TPR |  -.0990853   .0178538    -5.55   0.000    -.1340781   -.0640925
+         SIZ |   .0091084   .0013001     7.01   0.000     .0065602    .0116567
+         LEV |  -.1772194    .015048   -11.78   0.000     -.206713   -.1477258
+        TANG |   .0347788   .0083968     4.14   0.000     .0183214    .0512363
+         AGE |   .0000868   .0000856     1.01   0.311     -.000081    .0002545
+             |
+        year |
+       2023  |    -.00924   .0019022    -4.86   0.000    -.0129683   -.0055117
+       2024  |  -.0019857   .0020787    -0.96   0.339    -.0060598    .0020885
+       2025  |   .0053316   .0023048     2.31   0.021     .0008143    .0098489
+             |
+       _cons |   .0181876    .008679     2.10   0.036     .0011771    .0351981
+------------------------------------------------------------------------------
+Endogenous: TPR
+Exogenous:  SIZ LEV TANG AGE 2023.year 2024.year 2025.year IND LTPR
+
+. estat overid
+
+  Test of overidentifying restriction:
+
+  Hansen&#x27;s J chi2(1) =  .3682241 (p = 0.5440)</pre><div class="legend">Hệ số TPR theo GMM (−0,099) gần với 2SLS nhưng không trùng hẳn vì GMM dùng trọng số khác; bảng chính vẫn lấy 2SLS ở Bước 4.1.</div></div><div class="read"><b>Đọc kết quả:</b> <b>First stage:</b> LTPR = 0,883 (p &lt; 0,001), IND = 0,108 (p &lt; 0,001): cả hai dương, đúng lập luận; gần như toàn bộ sức mạnh đến từ LTPR. <b>Second stage:</b> hệ số TPR theo 2SLS = −0,097 (p &lt; 0,001), <b>âm và có ý nghĩa</b>, kém âm hơn OLS (−0,117) đúng như kỳ vọng ở mục 3. Bài gốc (2SLS): −0,066. <b>IV yếu?</b> F = 3.369,8 &gt; 10: không. <b>IV ngoại sinh?</b> Hansen J chi2(1) = 0,37, p = 0,544 &gt; 0,05, <b>không bác bỏ H0</b>: không có bằng chứng hai IV vi phạm điều kiện 2. <b>TPR nội sinh?</b> estat endogenous: p &lt; 0,001 &lt; 0,05, bác bỏ H0: TPR nội sinh, dùng IV là cần thiết. Lưu ý: overid chỉ phát hiện được khi hai IV "kể chuyện khác nhau"; nếu cả IND và LTPR cùng bị nhiễm theo một hướng thì kiểm định không thấy. Vì vậy vẫn phải nói rõ hạn chế của IV cơ học.</div></section><section class="card"><h3>5. Kiểm định Anderson–Rubin</h3><p><b>Mục tiêu:</b> <b>Bản chất:</b> hồi quy thẳng ROA theo các IV (phương trình rút gọn, không qua TPR). Nếu IV ngoại sinh thì IV chỉ tác động tới ROA <i>thông qua</i> TPR, nên khi hệ số TPR thật bằng 0 thì các IV cũng phải đồng thời bằng 0 trong hồi quy này. <b>H0: tác động của TPR lên ROA bằng 0.</b> Điểm mạnh: kết luận vẫn đúng khi IV yếu, vì không cần ước lượng first stage. <b>Điều kiện:</b> vẫn cần IV ngoại sinh (điều kiện 2).</p><table class="data text stata-explain"><thead><tr><th>Lệnh</th><th>Làm gì, in ra gì</th></tr></thead><tbody><tr><td><code>regress ROA IND LTPR SIZ LEV TANG AGE i.year, vce(cluster firm)</code></td><td>Hồi quy rút gọn: ROA theo IND, LTPR và các biến ngoại sinh, <b>không có TPR</b>. Stata tự bỏ các dòng thiếu LTPR nên cùng mẫu với IV.</td></tr><tr><td><code>test IND LTPR</code></td><td>F kiểm định IND = LTPR = 0. Đây chính là thống kê Anderson–Rubin (bản vững với cluster). Gói <code>weakiv</code> làm tự động, nhưng hai lệnh này đủ để thấy bản chất.</td></tr></tbody></table><div class="step"><div class="step-head"><span class="step-no">Bước 5.1</span> Chạy đoạn code này <button type="button" class="btn copy-step">Sao chép</button></div><pre class="code stata-code"><code class="language-stata">regress ROA IND LTPR SIZ LEV TANG AGE i.year, vce(cluster firm)
 test IND LTPR</code></pre><p class="legend">Kết quả Stata (Python mô phỏng):</p><pre class="stata-out">. regress ROA IND LTPR SIZ LEV TANG AGE i.year, vce(cluster firm)
 
 Linear regression                               Number of obs     =      5,522
@@ -1232,7 +1259,7 @@ Arellano-Bond test for AR(1) in first differences: z =  -7.72  Pr &gt; z =  0.00
 Arellano-Bond test for AR(2) in first differences: z =   0.40  Pr &gt; z =  0.689
 ------------------------------------------------------------------------------
 Hansen test of overid. restrictions: chi2(4)    =   4.51  Prob &gt; chi2 =  0.341
-  (Robust, but weakened by many instruments.)</pre><div class="legend">Output GMM được tính bằng Python (gói pydynpd, cùng cách đặt IV với lệnh trên) và rút gọn: xtabond2 trong Stata còn in thêm Sargan và các dòng Difference-in-Hansen. Hệ số và kiểm định có thể lệch nhẹ so với Stata.</div></div><div class="read"><b>Đọc kết quả:</b> <b>Kiểm tra điều kiện trước:</b> AR(1) z = −7,72 (p &lt; 0,001): có tự tương quan bậc 1, đúng như mong đợi. AR(2) z = 0,40 (p = 0,689): <b>không có AR(2)</b>, đạt điều kiện 1. Hansen chi2(4) = 4,51, p = 0,341: <b>không bác bỏ H0</b>, đạt điều kiện 2. Số IV = 14, nhỏ hơn nhiều số công ty (1.427), đạt điều kiện 3. <b>Hệ số:</b> L.ROA = 0,387 (p &lt; 0,001): lợi nhuận có quán tính, khoảng 39% ROA năm trước được giữ lại. TPR = 0,113 (p = 0,145): <b>không có ý nghĩa thống kê</b>. Khi đã tính quán tính của ROA và dùng trễ 2–3 năm làm IV, không còn bằng chứng TPR tác động lên ROA. IV trễ xa yếu hơn nhiều so với IV ở mục 4, nên sai số chuẩn lớn; mất ý nghĩa không chứng minh tác động bằng 0. Đây là kết quả duy nhất không cùng chiều với các phương pháp còn lại, cần nói rõ khi trình bày.</div></section><section class="card"><h3>7. Lewbel: IV tự tạo từ phương sai sai số thay đổi</h3><p><b>Mục tiêu:</b> <b>Bản chất:</b> khi không tìm được IV bên ngoài, Lewbel (2012) tự tạo IV từ dữ liệu sẵn có: lấy phần dư e của hồi quy TPR theo các biến ngoại sinh Z, rồi nhân với từng biến Z đã trừ trung bình: <code>(Z − mean Z) × e</code>. Phần tích này tương quan với TPR nhưng (theo giả định) không tương quan với sai số của phương trình ROA. <b>Điều kiện:</b> (1) sai số của phương trình TPR phải có <b>phương sai thay đổi</b> theo Z (không có thì IV tự tạo không tương quan với TPR, tức IV yếu); (2) Cov(Z, ε·e) = 0, giả định không kiểm tra trực tiếp được, chỉ thấy gián tiếp qua estat overid. Dùng mẫu đầy đủ, không mất năm 2021 như LTPR.</p><table class="data text stata-explain"><thead><tr><th>Lệnh</th><th>Làm gì, in ra gì</th></tr></thead><tbody><tr><td><code>regress TPR SIZ LEV TANG AGE i.year</code></td><td>Hồi quy first stage không có IV: TPR theo các biến ngoại sinh. Không dùng cluster để chạy được estat hettest.</td></tr><tr><td><code>estat hettest SIZ LEV TANG AGE</code></td><td>Breusch–Pagan. <b>H0: phương sai sai số không đổi.</b> Phải bác bỏ H0 thì Lewbel mới dùng được.</td></tr><tr><td><code>predict eT, residuals</code></td><td>Lưu phần dư e của TPR.</td></tr><tr><td><code>egen mSIZ = mean(SIZ)</code></td><td>Trung bình của SIZ (tương tự cho LEV, TANG, AGE).</td></tr><tr><td><code>gen ZS = (SIZ - mSIZ) * eT</code></td><td>Bốn IV tự tạo: ZS, ZV, ZT, ZA = (Z − trung bình Z) × eT.</td></tr><tr><td><code>ivregress 2sls ROA SIZ LEV TANG AGE i.year (TPR = ZS ZV ZT ZA), vce(cluster firm)</code></td><td>2SLS với bốn IV tự tạo, rồi ba lệnh estat như mục 4. Gói <code>ivreg2h</code> làm tự động; ở đây làm tay để thấy bản chất.</td></tr></tbody></table><div class="step"><div class="step-head"><span class="step-no">Bước 7.1</span> Chạy đoạn code này <button type="button" class="btn copy-step">Sao chép</button></div><pre class="code stata-code"><code class="language-stata">regress TPR SIZ LEV TANG AGE i.year
+  (Robust, but weakened by many instruments.)</pre><div class="legend">Output GMM được tính bằng Python (gói pydynpd, cùng cách đặt IV với lệnh trên) và rút gọn: xtabond2 trong Stata còn in thêm Sargan và các dòng Difference-in-Hansen. Hệ số và kiểm định có thể lệch nhẹ so với Stata.</div></div><div class="read"><b>Đọc kết quả:</b> <b>Kiểm tra điều kiện trước:</b> AR(1) z = −7,72 (p &lt; 0,001): có tự tương quan bậc 1, đúng như mong đợi. AR(2) z = 0,40 (p = 0,689): <b>không có AR(2)</b>, đạt điều kiện 1. Hansen chi2(4) = 4,51, p = 0,341: <b>không bác bỏ H0</b>, đạt điều kiện 2. Số IV = 14, nhỏ hơn nhiều số công ty (1.427), đạt điều kiện 3. <b>Hệ số:</b> L.ROA = 0,387 (p &lt; 0,001): lợi nhuận có quán tính, khoảng 39% ROA năm trước được giữ lại. TPR = 0,113 (p = 0,145): <b>không có ý nghĩa thống kê</b>. Khi đã tính quán tính của ROA và dùng trễ 2–3 năm làm IV, không còn bằng chứng TPR tác động lên ROA. IV trễ xa yếu hơn nhiều so với IV ở mục 4, nên sai số chuẩn lớn; mất ý nghĩa không chứng minh tác động bằng 0. Đây là kết quả duy nhất không cùng chiều với các phương pháp còn lại, cần nói rõ khi trình bày.</div></section><section class="card"><h3>7. Lewbel: IV tự tạo từ phương sai sai số thay đổi</h3><p><b>Mục tiêu:</b> <b>Bản chất:</b> khi không tìm được IV bên ngoài, Lewbel (2012) tự tạo IV từ dữ liệu sẵn có: lấy phần dư e của hồi quy TPR theo các biến ngoại sinh Z, rồi nhân với từng biến Z đã trừ trung bình: <code>(Z − mean Z) × e</code>. Phần tích này tương quan với TPR nhưng (theo giả định) không tương quan với sai số của phương trình ROA. <b>Điều kiện:</b> (1) sai số của phương trình TPR phải có <b>phương sai thay đổi</b> theo Z (không có thì IV tự tạo không tương quan với TPR, tức IV yếu); (2) Cov(Z, ε·e) = 0, giả định không kiểm tra trực tiếp được, chỉ thấy gián tiếp qua estat overid. Dùng mẫu đầy đủ, không mất năm 2021 như LTPR.</p><table class="data text stata-explain"><thead><tr><th>Lệnh</th><th>Làm gì, in ra gì</th></tr></thead><tbody><tr><td><code>regress TPR SIZ LEV TANG AGE i.year</code></td><td>Hồi quy first stage không có IV: TPR theo các biến ngoại sinh. Không dùng cluster để chạy được estat hettest.</td></tr><tr><td><code>estat hettest SIZ LEV TANG AGE</code></td><td>Breusch–Pagan. <b>H0: phương sai sai số không đổi.</b> Phải bác bỏ H0 thì Lewbel mới dùng được.</td></tr><tr><td><code>predict eT, residuals</code></td><td>Lưu phần dư e của TPR.</td></tr><tr><td><code>egen mSIZ = mean(SIZ)</code></td><td>Trung bình của SIZ (tương tự cho LEV, TANG, AGE).</td></tr><tr><td><code>gen ZS = (SIZ - mSIZ) * eT</code></td><td>Bốn IV tự tạo: ZS, ZV, ZT, ZA = (Z − trung bình Z) × eT.</td></tr><tr><td><code>ivregress 2sls ROA SIZ LEV TANG AGE i.year (TPR = ZS ZV ZT ZA), vce(cluster firm)</code></td><td>2SLS với bốn IV tự tạo, rồi <code>estat firststage</code>, <code>estat endogenous</code> như mục 4. Gói <code>ivreg2h</code> làm tự động; ở đây làm tay để thấy bản chất.</td></tr><tr><td><code>ivregress gmm ROA SIZ LEV TANG AGE i.year (TPR = ZS ZV ZT ZA), vce(cluster firm)</code></td><td>Như mục 4: chạy GMM rồi <code>estat overid</code> để lấy Hansen J cho bốn IV tự tạo.</td></tr></tbody></table><div class="step"><div class="step-head"><span class="step-no">Bước 7.1</span> Chạy đoạn code này <button type="button" class="btn copy-step">Sao chép</button></div><pre class="code stata-code"><code class="language-stata">regress TPR SIZ LEV TANG AGE i.year
 estat hettest SIZ LEV TANG AGE</code></pre><p class="legend">Kết quả Stata (Python mô phỏng):</p><pre class="stata-out">. regress TPR SIZ LEV TANG AGE i.year
 
       Source |       SS           df       MS      Number of obs   =     6,990
@@ -1294,7 +1321,6 @@ gen ZA = (AGE - mAGE) * eT</code></pre><p class="legend">Kết quả Stata (Pyth
 
 . gen ZA = (AGE - mAGE) * eT</pre></div><div class="step"><div class="step-head"><span class="step-no">Bước 7.3</span> Chạy đoạn code này <button type="button" class="btn copy-step">Sao chép</button></div><pre class="code stata-code"><code class="language-stata">ivregress 2sls ROA SIZ LEV TANG AGE i.year (TPR = ZS ZV ZT ZA), vce(cluster firm)
 estat firststage
-estat overid
 estat endogenous</code></pre><p class="legend">Kết quả Stata (Python mô phỏng):</p><pre class="stata-out">. ivregress 2sls ROA SIZ LEV TANG AGE i.year (TPR = ZS ZV ZT ZA), vce(cluster firm)
 
 Instrumental variables 2SLS regression            Number of obs   =      6,990
@@ -1335,19 +1361,48 @@ Exogenous:  SIZ LEV TANG AGE 2022.year 2023.year 2024.year 2025.year ZS ZV ZT ZA
            TPR |    0.2015     0.2002       0.1484        12.838     0.0000
   ----------------------------------------------------------------------------
 
-. estat overid
-
-  Test of overidentifying restrictions:
-
-  Score chi2(3)          =  3.69198  (p = 0.2967)
-
 . estat endogenous
 
   Tests of endogeneity
   H0: Variables are exogenous
 
   Robust score chi2(1)            =   0.0207  (p = 0.8857)
-  Robust regression F(1,1448)     =   0.0207  (p = 0.8857)</pre><div class="legend">Ba kiểm định được tính bằng Python theo công thức score vững với cluster, có thể lệch nhẹ ở phần thập phân so với Stata.</div></div><div class="read"><b>Đọc kết quả:</b> <b>Điều kiện 1:</b> Breusch–Pagan chi2(4) = 581,64, p &lt; 0,001: phương sai thay đổi rất rõ, nên Lewbel áp dụng được. First stage F = 12,8 &gt; 10: IV tự tạo không yếu. estat overid chi2(3) = 3,69, p = 0,297: không bác bỏ H0, không thấy bằng chứng IV tự tạo vi phạm điều kiện 2. Hệ số TPR = −0,114 (p = 0,016): <b>âm, có ý nghĩa ở mức 5%</b>, gần với 2SLS ở mục 4 (−0,097). estat endogenous p = 0,886: không bác bỏ TPR ngoại sinh khi dùng IV tự tạo, tức hệ số OLS không bị chệch đáng kể. Lewbel không dùng biến trễ nên tránh được điểm yếu của LTPR, và vẫn cho tác động âm.</div></section><section class="card"><h3>8. Entropy Balancing</h3><p><b>Mục tiêu:</b> <b>Bản chất:</b> chia công ty thành nhóm TPR cao ("được xử lý") và TPR thấp ("đối chứng"). Hai nhóm vốn khác nhau về quy mô, đòn bẩy, tài sản cố định, tuổi, nên so ROA trực tiếp là so táo với cam. Entropy balancing gán <b>trọng số</b> cho từng công ty nhóm đối chứng sao cho trung bình (và phương sai, độ lệch) của các biến kiểm soát khớp đúng với nhóm xử lý, rồi chạy hồi quy có trọng số. Giống PSM nhưng không bỏ quan sát nào. Cần gói <code>ebalance</code> (cài sẵn một lần bằng <code>ssc install ebalance</code>). <b>Điều kiện:</b> chỉ cân bằng được những gì <i>quan sát được</i>; không xử lý biến bỏ sót không quan sát được hay nhân quả ngược. Vì vậy đây là kiểm tra độ vững, không phải cách chữa nội sinh hoàn toàn.</p><table class="data text stata-explain"><thead><tr><th>Lệnh</th><th>Làm gì, in ra gì</th></tr></thead><tbody><tr><td><code>egen medTPR = median(TPR)</code></td><td>Trung vị TPR của toàn mẫu (= 0,0641).</td></tr><tr><td><code>gen HTPR = TPR &gt; medTPR</code></td><td>Biến xử lý: 1 nếu TPR trên trung vị, 0 nếu không.</td></tr><tr><td><code>ebalance HTPR SIZ LEV TANG AGE</code></td><td>Tìm trọng số cho nhóm đối chứng để trung bình bốn biến kiểm soát bằng nhóm xử lý. Trọng số lưu vào biến <code>_webal</code> (nhóm xử lý có trọng số 1).</td></tr><tr><td><code>regress ROA HTPR SIZ LEV TANG AGE i.year, vce(cluster firm)</code></td><td>Hồi quy chưa cân bằng để so sánh.</td></tr><tr><td><code>regress ROA HTPR SIZ LEV TANG AGE i.year [pweight=_webal], vce(cluster firm)</code></td><td>Hồi quy có trọng số <code>_webal</code>. Hệ số HTPR là chênh lệch ROA giữa hai nhóm sau khi đã cân bằng.</td></tr></tbody></table><div class="step"><div class="step-head"><span class="step-no">Bước 8.1</span> Chạy đoạn code này <button type="button" class="btn copy-step">Sao chép</button></div><pre class="code stata-code"><code class="language-stata">egen medTPR = median(TPR)
+  Robust regression F(1,1448)     =   0.0207  (p = 0.8857)</pre><div class="legend">Các kiểm định được tính bằng Python theo công thức vững với cluster, có thể lệch nhẹ ở phần thập phân so với Stata.</div></div><div class="step"><div class="step-head"><span class="step-no">Bước 7.4</span> Chạy đoạn code này <button type="button" class="btn copy-step">Sao chép</button></div><pre class="code stata-code"><code class="language-stata">ivregress gmm ROA SIZ LEV TANG AGE i.year (TPR = ZS ZV ZT ZA), vce(cluster firm)
+estat overid</code></pre><p class="legend">Kết quả Stata (Python mô phỏng):</p><pre class="stata-out">. ivregress gmm ROA SIZ LEV TANG AGE i.year (TPR = ZS ZV ZT ZA), vce(cluster firm)
+
+Instrumental variables GMM regression             Number of obs   =      6,990
+                                                  Wald chi2(9)    =     265.43
+                                                  Prob &gt; chi2     =     0.0000
+                                                  R-squared       =     0.2244
+GMM weight matrix: Cluster (firm)                 Root MSE        =     .07743
+
+                               (Std. err. adjusted for 1,449 clusters in firm)
+------------------------------------------------------------------------------
+             |               Robust
+         ROA | Coefficient  std. err.      z    P&gt;|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+         TPR |  -.0883319   .0363011    -2.43   0.015    -.1594808    -.017183
+         SIZ |   .0091845   .0012645     7.26   0.000     .0067061    .0116628
+         LEV |  -.1666163   .0144241   -11.55   0.000    -.1948871   -.1383456
+        TANG |   .0330568   .0084022     3.93   0.000     .0165888    .0495247
+         AGE |    .000095   .0000817     1.16   0.245    -.0000652    .0002552
+             |
+        year |
+       2022  |  -.0011425   .0021442    -0.53   0.594    -.0053451    .0030602
+       2023  |  -.0095573    .002154    -4.44   0.000    -.0137791   -.0053356
+       2024  |  -.0021511   .0021897    -0.98   0.326    -.0064429    .0021406
+       2025  |   .0050057   .0023851     2.10   0.036      .000331    .0096803
+             |
+       _cons |   .0151894   .0097181     1.56   0.118    -.0038577    .0342364
+------------------------------------------------------------------------------
+Endogenous: TPR
+Exogenous:  SIZ LEV TANG AGE 2022.year 2023.year 2024.year 2025.year ZS ZV ZT ZA
+
+. estat overid
+
+  Test of overidentifying restrictions:
+
+  Hansen&#x27;s J chi2(3) =  3.691982 (p = 0.2967)</pre></div><div class="read"><b>Đọc kết quả:</b> <b>Điều kiện 1:</b> Breusch–Pagan chi2(4) = 581,64, p &lt; 0,001: phương sai thay đổi rất rõ, nên Lewbel áp dụng được. First stage F = 12,8 &gt; 10: IV tự tạo không yếu. Hansen J chi2(3) = 3,69, p = 0,297: không bác bỏ H0, không thấy bằng chứng IV tự tạo vi phạm điều kiện 2. Hệ số TPR = −0,114 (p = 0,016): <b>âm, có ý nghĩa ở mức 5%</b>, gần với 2SLS ở mục 4 (−0,097). estat endogenous p = 0,886: không bác bỏ TPR ngoại sinh khi dùng IV tự tạo, tức hệ số OLS không bị chệch đáng kể. Lewbel không dùng biến trễ nên tránh được điểm yếu của LTPR, và vẫn cho tác động âm.</div></section><section class="card"><h3>8. Entropy Balancing</h3><p><b>Mục tiêu:</b> <b>Bản chất:</b> chia công ty thành nhóm TPR cao ("được xử lý") và TPR thấp ("đối chứng"). Hai nhóm vốn khác nhau về quy mô, đòn bẩy, tài sản cố định, tuổi, nên so ROA trực tiếp là so táo với cam. Entropy balancing gán <b>trọng số</b> cho từng công ty nhóm đối chứng sao cho trung bình (và phương sai, độ lệch) của các biến kiểm soát khớp đúng với nhóm xử lý, rồi chạy hồi quy có trọng số. Giống PSM nhưng không bỏ quan sát nào. Cần gói <code>ebalance</code> (cài sẵn một lần bằng <code>ssc install ebalance</code>). <b>Điều kiện:</b> chỉ cân bằng được những gì <i>quan sát được</i>; không xử lý biến bỏ sót không quan sát được hay nhân quả ngược. Vì vậy đây là kiểm tra độ vững, không phải cách chữa nội sinh hoàn toàn.</p><table class="data text stata-explain"><thead><tr><th>Lệnh</th><th>Làm gì, in ra gì</th></tr></thead><tbody><tr><td><code>egen medTPR = median(TPR)</code></td><td>Trung vị TPR của toàn mẫu (= 0,0641).</td></tr><tr><td><code>gen HTPR = TPR &gt; medTPR</code></td><td>Biến xử lý: 1 nếu TPR trên trung vị, 0 nếu không.</td></tr><tr><td><code>ebalance HTPR SIZ LEV TANG AGE</code></td><td>Tìm trọng số cho nhóm đối chứng để trung bình bốn biến kiểm soát bằng nhóm xử lý. Trọng số lưu vào biến <code>_webal</code> (nhóm xử lý có trọng số 1).</td></tr><tr><td><code>regress ROA HTPR SIZ LEV TANG AGE i.year, vce(cluster firm)</code></td><td>Hồi quy chưa cân bằng để so sánh.</td></tr><tr><td><code>regress ROA HTPR SIZ LEV TANG AGE i.year [pweight=_webal], vce(cluster firm)</code></td><td>Hồi quy có trọng số <code>_webal</code>. Hệ số HTPR là chênh lệch ROA giữa hai nhóm sau khi đã cân bằng.</td></tr></tbody></table><div class="step"><div class="step-head"><span class="step-no">Bước 8.1</span> Chạy đoạn code này <button type="button" class="btn copy-step">Sao chép</button></div><pre class="code stata-code"><code class="language-stata">egen medTPR = median(TPR)
 gen HTPR = TPR &gt; medTPR
 ebalance HTPR SIZ LEV TANG AGE</code></pre><p class="legend">Kết quả Stata (Python mô phỏng):</p><pre class="stata-out">. egen medTPR = median(TPR)
 
@@ -1463,8 +1518,9 @@ regress ROA TPR SIZ LEV TANG AGE i.year if LTPR != ., vce(cluster firm)
 * 4. ivregress 2sls và ba kiểm định
 ivregress 2sls ROA SIZ LEV TANG AGE i.year (TPR = IND LTPR), vce(cluster firm) first
 estat firststage
-estat overid
 estat endogenous
+ivregress gmm ROA SIZ LEV TANG AGE i.year (TPR = IND LTPR), vce(cluster firm)
+estat overid
 
 * 5. Kiểm định Anderson–Rubin
 regress ROA IND LTPR SIZ LEV TANG AGE i.year, vce(cluster firm)
@@ -1488,8 +1544,9 @@ gen ZT = (TANG - mTANG) * eT
 gen ZA = (AGE - mAGE) * eT
 ivregress 2sls ROA SIZ LEV TANG AGE i.year (TPR = ZS ZV ZT ZA), vce(cluster firm)
 estat firststage
-estat overid
 estat endogenous
+ivregress gmm ROA SIZ LEV TANG AGE i.year (TPR = ZS ZV ZT ZA), vce(cluster firm)
+estat overid
 
 * 8. Entropy Balancing
 egen medTPR = median(TPR)
