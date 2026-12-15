@@ -5,6 +5,28 @@
   "usable_observations": 0,
   "financial_observations": 7086,
   "financial_firms": 1456,
+  "exploratory_oecd": {
+    "mode": "exploratory_only",
+    "source_url": "https://webfs-sti.oecd.org/files/STI-PIE/IOTs/2025/IOTs_DOMIMP.zip",
+    "company_names": "https://huggingface.co/datasets/kjhq/Vietnam-Stock-Symbols-and-Metadata",
+    "icb3_url": "https://github.com/huyngo-growth/ktl/blob/61a1e72bdda346de6ecf0b5ac45216e052c63a49/data/raw_goc_truoc_loc.csv",
+    "mapped": 405,
+    "names": 1218,
+    "icb3": 545,
+    "firms": 399,
+    "n": 1958,
+    "donors": 385,
+    "groups": 16,
+    "min_cov": 0.08167263362848276,
+    "max_cov": 0.6443302993458693,
+    "max_gap_input": 0.007999999999810825,
+    "max_gap_output": 0.0010000000038417056,
+    "sha256": {
+      "VNM2019dom.csv": "777a7ee106ec277018cd760f43e413494f1d54510ca43fe3eb67213c21c11c0c",
+      "vietnam.csv": "b3358753b7411f381607e35060c2018dd1d39610950067accd7027ad4af319ad",
+      "icb3_all.csv": "51ba781f29714575ec90c79adc3c894ebc55608369370f35b1601b9f18ad382c"
+    }
+  },
   "blockers": [
     "Chưa xác minh bảng I–O từ bản gốc; số liệu tìm kiếm chưa được duyệt để ước lượng.",
     "18/18 cột của bản trích I–O chưa đối chiếu khớp tổng; chưa rõ phần thiếu là nhập khẩu, dòng bị bỏ hay lỗi trích xuất.",
