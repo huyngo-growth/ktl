@@ -1,0 +1,15 @@
+{
+  "status": "blocked",
+  "base_year": 2019,
+  "target_observations": 6990,
+  "usable_observations": 0,
+  "financial_observations": 7086,
+  "financial_firms": 1456,
+  "blockers": [
+    "Chưa xác minh bảng I–O từ bản gốc; số liệu tìm kiếm chưa được duyệt để ước lượng.",
+    "18/18 cột của bản trích I–O chưa đối chiếu khớp tổng; chưa rõ phần thiếu là nhập khẩu, dòng bị bỏ hay lỗi trích xuất.",
+    "Thiếu bảng ghép có nguồn từ từng mã doanh nghiệp sang ngành I–O; ICB2 hiện quá rộng để tự gán chính xác."
+  ],
+  "source_url": "https://www.nso.gov.vn/wp-content/uploads/2023/05/Bao-cao-PTDB-nam-2022.pdf#page=134",
+  "indexed_matrix_sha256": "dd9fa373ae9f6f43180b02e3f1f1a63610101d6b8dffd64996a4e199a9039ed3"
+}
