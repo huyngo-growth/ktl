@@ -1,5 +1,5 @@
 <!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Phải trả người bán và ROA</title><meta name="claude:search" content="Báo cáo kinh tế lượng về tác động của khoản phải trả người bán lên ROA của doanh nghiệp niêm yết Việt Nam 2021–2025. Gồm các tab báo cáo đầy đủ, mô hình, hướng dẫn Stata (thống kê mô tả, biến tương tác, dữ liệu bảng, IV-2SLS), có nút sao chép code và tải dữ liệu."><style>
+<title>Phải trả người bán · ROA, ROS và Tobin’s Q</title><meta name="claude:search" content="Báo cáo kinh tế lượng về tác động của khoản phải trả người bán lên ROA của doanh nghiệp niêm yết Việt Nam 2021–2025. Gồm các tab báo cáo đầy đủ, mô hình, hướng dẫn Stata (thống kê mô tả, biến tương tác, dữ liệu bảng, IV-2SLS), có nút sao chép code và tải dữ liệu."><style>
 body{font-family:Arial,"Segoe UI",sans-serif;line-height:1.58;color:#202b3c;background:#f4f7fb;margin:0}
 main{max-width:1180px;margin:28px auto;padding:0 20px 48px} header,.card{background:#fff;border:1px solid #e0e7f0;border-radius:14px;padding:22px 26px;margin:16px 0;box-shadow:0 4px 18px #243b530c}
 h1,h2{color:#123d64} h1{margin:0 0 6px} h2{margin-top:0} .tag{display:inline-block;background:#e9f3ff;color:#145a91;border-radius:999px;padding:4px 11px;font-size:14px}
@@ -21,21 +21,21 @@ pre.stata-out{background:#fbfbfb;border:1px solid #e3e7ec;border-left:4px solid 
 #tab-team .foot{border-top:1px solid #e3e8ee;margin-top:10px;padding-top:10px}#tab-team h4{margin:8px 0 4px;font-size:15px}
 #tab-team ul{margin:4px 0;padding-left:20px}#tab-team li{margin:3px 0}#tab-team .common{border-left:4px solid #075ea8}
 @media (max-width:720px){#tab-team .cols,#tab-team .foot{grid-template-columns:1fr}main{padding:0 12px 40px}header,.card{padding:16px}}.contents{display:flex;gap:8px 20px;flex-wrap:wrap;margin:18px 0}.contents a,#tab-stata>div>a{color:#075ea8;font-weight:600}#tab-stata>div{scroll-margin-top:12px;margin-bottom:24px}</style></head><body><main>
-<header><span class="tag">Doanh nghiệp niêm yết Việt Nam • 2021–2025</span><h1>Khoản phải trả người bán, thanh khoản và ROA</h1></header>
+<header><span class="tag">Doanh nghiệp niêm yết Việt Nam • 2021–2025</span><h1>Khoản phải trả người bán, thanh khoản và hiệu quả doanh nghiệp</h1></header>
 <nav class="tabs" role="tablist"><button type="button" role="tab" id="btn-full" aria-selected="true" onclick="showTab('full')">Báo cáo đầy đủ</button><button type="button" role="tab" id="btn-models" aria-selected="false" onclick="showTab('models')">Mô hình</button><button type="button" role="tab" id="btn-stata" aria-selected="false" onclick="showTab('stata')">Stata</button></nav>
 
 
 <div id="tab-full"><section class="card"><h2>Báo cáo đầy đủ</h2><p>Mô hình theo Dương Trọng Đoàn (2026), dữ liệu doanh nghiệp trên thị trường chứng khoán Việt Nam 2021–2025. Mục lục:</p><ol><li>Đề tài và câu hỏi nghiên cứu</li><li>Dữ liệu bảng và chọn mẫu</li><li>Biến và mô hình</li><li>Phương pháp ước lượng</li><li>Thống kê mô tả và tương quan</li><li>Kết quả hồi quy chính</li><li>Tác động biên của TPR theo mức thanh khoản</li><li>Kiểm tra độ vững</li><li>Xử lý nội sinh</li><li>So sánh với bài gốc</li><li>Kết luận, hàm ý và hạn chế</li></ol></section><section class="card"><h3>1. Đề tài và câu hỏi nghiên cứu</h3>
-<div class="read"><b>Kết quả chính · Python mô phỏng Stata</b><br>Trong cùng doanh nghiệp, TPR cao hơn 10 điểm phần trăm đi kèm ROA thấp hơn 1,09 điểm phần trăm ở mô hình 1. Kết quả phụ thuộc cách đo nợ và xử lý ngoại lệ. Xem vùng thanh khoản ở mục 7 và bảng đối chiếu ở mục 8. IV nhà cung cấp nhạy với cách ghép ngành. Mục 9 đối chiếu 16, 20 và 21 ngành cung cấp, kèm dữ liệu và mã chạy lại.</div>
+<div class="read"><b>Kết quả chính · Python mô phỏng Stata</b><br>Trong cùng doanh nghiệp, TPR cao hơn 10 điểm phần trăm đi kèm ROA thấp hơn 1,09 điểm phần trăm ở mô hình 1. Kết quả phụ thuộc cách đo nợ và xử lý ngoại lệ. Xem vùng thanh khoản ở mục 7 và bảng đối chiếu ở mục 8. IV nhà cung cấp nhạy với cách ghép ngành. Mục 6 so sánh ROA, ROS và Tobin’s Q. Mục 9 dùng SUPLIQ của 20 ngành cung cấp.</div>
 <p><b>Đề tài:</b> tác động của khoản phải trả người bán (tín dụng thương mại) đến hiệu quả hoạt động của doanh nghiệp trên thị trường chứng khoán Việt Nam giai đoạn 2021–2025, và vai trò điều tiết của thanh khoản.</p>
 <p><b>Bài tham khảo:</b> Dương Trọng Đoàn (2026), <i>Tác động của khoản phải trả thương mại đến hiệu quả hoạt động của doanh nghiệp niêm yết trên sàn chứng khoán Việt Nam</i>, Tạp chí Công Thương, số 2/2026, DOI 10.62831/202602025. Bài gốc dùng dữ liệu 2011–2022, đo hiệu quả bằng ROA, ước lượng bằng OLS, FEM, REM và 2SLS. Nhóm kế thừa hai giả thuyết và đối chiếu các cách đo trên dữ liệu 2021–2025.</p>
-<p><b>Câu hỏi:</b> (1) Tỷ lệ phải trả người bán trên tổng tài sản (TPR) có tác động đến ROA không, theo chiều nào? (2) Thanh khoản có làm thay đổi tác động đó không?</p>
+<p><b>Câu hỏi:</b> (1) Tỷ lệ phải trả người bán trên tổng tài sản (TPR) có tác động đến ROA không, theo chiều nào? (2) Thanh khoản có làm thay đổi mối liên hệ đó không? (3) Kết quả có giữ được khi dùng ROS và Tobin’s Q không?</p>
 <p><b>Giả thuyết</b> (theo bài gốc): <b>H1</b>: khoản phải trả thương mại có ảnh hưởng đến hiệu quả hoạt động của doanh nghiệp (kỳ vọng âm: chiếm dụng vốn nhà cung cấp quá mức làm mất chiết khấu thanh toán sớm, tăng chi phí ngầm và phản ánh khó khăn tài chính). <b>H2</b>: thanh khoản đóng vai trò điều tiết (kỳ vọng dương: doanh nghiệp thanh khoản tốt dùng tín dụng thương mại như công cụ chủ động nên ít bị thiệt).</p></section><section class="card"><h3>2. Dữ liệu bảng và chọn mẫu</h3>
 <p>Dữ liệu báo cáo tài chính năm của doanh nghiệp có cổ phiếu giao dịch trên HOSE, HNX và UPCoM, năm tài chính 2021–2025; ngành theo ICB cấp 2. Mẫu được lọc tuần tự theo quy tắc, không theo kết quả hồi quy:</p>
 <div class="scroll"><table class="data text"><thead><tr><th>Bước</th><th>Số quan sát</th><th>Số công ty</th></tr></thead><tbody><tr><td>Ghép được bảng cân đối và báo cáo kết quả kinh doanh theo mã–năm</td><td>7.525</td><td>1.546</td></tr><tr><td>Loại ngân hàng, chứng khoán, bảo hiểm</td><td>7.101</td><td>1.460</td></tr><tr><td>Có đủ các khoản mục gốc để tạo biến</td><td>7.101</td><td>1.460</td></tr><tr><td>Tổng tài sản > 0</td><td>7.101</td><td>1.460</td></tr><tr><td>Bảng cân đối khớp: tổng tài sản = TS ngắn hạn + TS dài hạn</td><td>7.101</td><td>1.460</td></tr><tr><td>Doanh thu thuần > 0 (doanh nghiệp đang hoạt động)</td><td>7.015</td><td>1.454</td></tr><tr><td>Nợ ngắn hạn > 0</td><td>7.015</td><td>1.454</td></tr><tr><td>Các khoản mục tài sản, nợ không âm</td><td>7.015</td><td>1.454</td></tr><tr><td>Các biến hữu hạn, có mã ngành ICB</td><td>7.015</td><td>1.454</td></tr><tr><td>Có năm thành lập (tính được AGE)</td><td>6.990</td><td>1.449</td></tr></tbody></table></div>
 <p><b>Vì sao loại ngân hàng, chứng khoán, bảo hiểm:</b> mẫu biểu báo cáo khác hẳn; "phải trả", "tài sản ngắn hạn" không cùng nội hàm với doanh nghiệp sản xuất, thương mại. <b>Kết quả:</b> 1.449 công ty, 6.990 quan sát; bảng <b>không cân bằng</b>: 1.324 công ty đủ 5 năm. Không ép cân bằng vì sẽ loại công ty mới niêm yết hoặc hủy niêm yết (thiên lệch sống sót); phần kiểm tra độ vững có chạy lại trên bảng cân bằng.</p>
 <p><b>Xử lý giá trị cực đoan:</b> winsor hóa 6 biến liên tục ở phân vị 1% và 99% (kéo về ngưỡng, không xóa quan sát).</p></section><section class="card"><h3>3. Biến và mô hình</h3>
-<div class="scroll"><table class="data text"><thead><tr><th>Ký hiệu</th><th>Tên biến</th><th>Cách tính</th><th>Vai trò</th><th>Kỳ vọng dấu</th></tr></thead><tbody><tr><td>ROA</td><td>Tỷ suất sinh lời trên tài sản</td><td>Lợi nhuận sau thuế / tổng tài sản</td><td>Biến phụ thuộc (hiệu quả hoạt động)</td><td></td></tr><tr><td>TPR</td><td>Phải trả người bán</td><td>Phải trả người bán ngắn hạn / tổng tài sản (Paya trong bài gốc)</td><td>Biến giải thích chính</td><td>−</td></tr><tr><td>LIQ</td><td>Thanh khoản hiện hành</td><td>Tài sản ngắn hạn / nợ ngắn hạn (Liquid)</td><td>Biến điều tiết (mô hình 2)</td><td>+</td></tr><tr><td>TPR × LIQ</td><td>Tương tác</td><td>TPR × LIQ</td><td>Kiểm định H2</td><td>+</td></tr><tr><td>SIZ</td><td>Quy mô</td><td>ln(tổng tài sản, tỷ đồng)</td><td>Kiểm soát</td><td>+</td></tr><tr><td>LEV</td><td>Đòn bẩy</td><td>(Vay ngắn hạn + vay dài hạn) / tổng tài sản</td><td>Kiểm soát</td><td>−</td></tr><tr><td>TANG</td><td>Tài sản hữu hình</td><td>Tài sản cố định / tổng tài sản</td><td>Kiểm soát</td><td>±</td></tr><tr><td>AGE</td><td>Tuổi doanh nghiệp</td><td>Năm − năm thành lập</td><td>Kiểm soát</td><td>±</td></tr><tr><td>DLI</td><td>Biến giả thanh khoản</td><td>1 nếu LIQ ≥ 1</td><td>Mở rộng (mô hình 3)</td><td>+</td></tr></tbody></table></div>
+<div class="scroll"><table class="data text"><thead><tr><th>Ký hiệu</th><th>Tên biến</th><th>Cách tính</th><th>Vai trò</th><th>Kỳ vọng dấu</th></tr></thead><tbody><tr><td>ROA</td><td>Tỷ suất sinh lời trên tài sản</td><td>Lợi nhuận sau thuế / tổng tài sản</td><td>Biến phụ thuộc (hiệu quả hoạt động)</td><td></td></tr><tr><td>ROS</td><td>Biên lợi nhuận ròng</td><td>Lợi nhuận sau thuế / doanh thu thuần</td><td>Biến phụ thuộc bổ sung</td><td></td></tr><tr><td>TQ</td><td>Tobin’s Q xấp xỉ</td><td>(Vốn hóa cuối năm + nợ phải trả) / tổng tài sản</td><td>Biến phụ thuộc bổ sung</td><td></td></tr><tr><td>TPR</td><td>Phải trả người bán</td><td>Phải trả người bán ngắn hạn / tổng tài sản (Paya trong bài gốc)</td><td>Biến giải thích chính</td><td>−</td></tr><tr><td>LIQ</td><td>Thanh khoản hiện hành</td><td>Tài sản ngắn hạn / nợ ngắn hạn (Liquid)</td><td>Biến điều tiết (mô hình 2)</td><td>+</td></tr><tr><td>TPR × LIQ</td><td>Tương tác</td><td>TPR × LIQ</td><td>Kiểm định H2</td><td>+</td></tr><tr><td>SIZ</td><td>Quy mô</td><td>ln(tổng tài sản, tỷ đồng)</td><td>Kiểm soát</td><td>+</td></tr><tr><td>LEV</td><td>Đòn bẩy</td><td>(Vay ngắn hạn + vay dài hạn) / tổng tài sản</td><td>Kiểm soát</td><td>−</td></tr><tr><td>TANG</td><td>Tài sản hữu hình</td><td>Tài sản cố định / tổng tài sản</td><td>Kiểm soát</td><td>±</td></tr><tr><td>AGE</td><td>Tuổi doanh nghiệp</td><td>Năm − năm thành lập</td><td>Kiểm soát</td><td>±</td></tr><tr><td>DLI</td><td>Biến giả thanh khoản</td><td>1 nếu LIQ ≥ 1</td><td>Mở rộng (mô hình 3)</td><td>+</td></tr></tbody></table></div>
 <div class="formula">(1) ROA<sub>it</sub> = β<sub>0</sub> + β<sub>1</sub>TPR<sub>it</sub> + β<sub>2</sub>SIZ<sub>it</sub> + β<sub>3</sub>LEV<sub>it</sub> + β<sub>4</sub>TANG<sub>it</sub> + β<sub>5</sub>AGE<sub>it</sub> + δ<sub>t</sub> + θ<sub>i</sub> + ε<sub>it</sub></div>
 <div class="formula">(2) ROA<sub>it</sub> = β<sub>0</sub> + β<sub>1</sub>TPR<sub>it</sub> + β<sub>2</sub>LIQ<sub>it</sub> + β<sub>3</sub>TPR<sub>it</sub>×LIQ<sub>it</sub> + β<sub>4</sub>SIZ<sub>it</sub> + β<sub>5</sub>LEV<sub>it</sub> + β<sub>6</sub>TANG<sub>it</sub> + β<sub>7</sub>AGE<sub>it</sub> + δ<sub>t</sub> + θ<sub>i</sub> + ε<sub>it</sub></div>
 <p>δ<sub>t</sub> là biến giả năm, θ<sub>i</sub> là đặc điểm riêng không đổi của công ty (FEM loại bỏ). Mô hình 3 (mở rộng, phục vụ phần biến giả) thay LIQ bằng DLI.</p>
@@ -58,6 +58,30 @@ pre.stata-out{background:#fbfbfb;border:1px solid #e3e7ec;border-left:4px solid 
 <p>ROA trung bình sau winsor là 3,95%, thấp hơn 6,77% trong mẫu gốc. Khác biệt về giai đoạn, thành phần mẫu và cách xử lý dữ liệu khiến hai mức trung bình không hoàn toàn so sánh được.</p>
 <div class="scroll"><table class="data"><thead><tr><th></th><th>ROA</th><th>TPR</th><th>LIQ</th><th>SIZ</th><th>LEV</th><th>TANG</th><th>AGE</th></tr></thead><tbody><tr><td>ROA</td><td>1,000</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>TPR</td><td>−0,247</td><td>1,000</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>LIQ</td><td>0,130</td><td>−0,272</td><td>1,000</td><td></td><td></td><td></td><td></td></tr><tr><td>SIZ</td><td>0,113</td><td>−0,119</td><td>−0,149</td><td>1,000</td><td></td><td></td><td></td></tr><tr><td>LEV</td><td>−0,386</td><td>0,114</td><td>−0,349</td><td>0,200</td><td>1,000</td><td></td><td></td></tr><tr><td>TANG</td><td>0,015</td><td>−0,127</td><td>−0,191</td><td>0,006</td><td>0,191</td><td>1,000</td><td></td></tr><tr><td>AGE</td><td>0,016</td><td>0,050</td><td>−0,026</td><td>−0,044</td><td>−0,023</td><td>0,027</td><td>1,000</td></tr></tbody></table></div>
 <p>TPR tương quan âm với ROA (−0,247). Tương quan lớn nhất giữa các biến giải thích là 0,349, dưới 0,8 nên chưa thấy tương quan cặp cao. Điều này chưa loại trừ đa cộng tuyến khi thêm tương tác.</p></section><section class="card"><h3>6. Kết quả hồi quy chính</h3>
+<h3>ROA, ROS và Tobin’s Q · So sánh ba biến phụ thuộc</h3>
+<p>ROA đo lợi nhuận sau thuế trên tài sản. ROS đo lợi nhuận sau thuế trên doanh thu thuần. Tobin’s Q (TQ) xấp xỉ bằng vốn hóa cuối năm cộng tổng nợ phải trả, chia tổng tài sản. ROA là thước đo chính. ROS và TQ là hai phân tích mở rộng.</p>
+<a class="dl" href="supplier_network.zip" download>Tải dữ liệu ba biến, kết quả chi tiết và mã Stata</a>
+<h4>FEM trên từng mẫu có dữ liệu</h4>
+<div class="scroll"><table class="data"><thead><tr><th>Biến phụ thuộc</th><th>Quan sát</th><th>Công ty</th><th>M1 · TPR</th><th>M2 · TPR × LIQ</th><th>M3 · TPR × DLI</th></tr></thead><tbody><tr><td>ROA</td><td>6.990</td><td>1.449</td><td>−0,1086<br><small>p &lt; 0,001</small></td><td>0,0536<br><small>p = 0,006</small></td><td>0,0344<br><small>p = 0,422</small></td></tr><tr><td>ROS</td><td>6.990</td><td>1.449</td><td>−0,5885<br><small>p = 0,001</small></td><td>0,3694<br><small>p = 0,002</small></td><td>−0,2725<br><small>p = 0,328</small></td></tr><tr><td>TQ</td><td>2.501</td><td>601</td><td>0,0062<br><small>p = 0,965</small></td><td>−0,3508<br><small>p = 0,131</small></td><td>−0,9372<br><small>p = 0,003</small></td></tr></tbody></table></div>
+<p>Mỗi cột hiển thị hệ số và giá trị p của một mô hình riêng. M1 xét TPR, M2 tương tác với thanh khoản liên tục, M3 dùng DLI = 1 khi LIQ ≥ 1. Cả ba kiểm soát quy mô, nợ vay, tài sản cố định, hiệu ứng công ty và năm. AGE đồng tuyến với hiệu ứng cố định. Sai số chuẩn gom theo công ty. Các biến liên tục trừ AGE được chặn ở phân vị 1 và 99 trước khi giới hạn mẫu.</p>
+<h4>FEM trên cùng 2.501 quan sát có đủ ba biến</h4>
+<div class="scroll"><table class="data"><thead><tr><th>Biến phụ thuộc</th><th>Quan sát</th><th>Công ty</th><th>M1 · TPR</th><th>M2 · TPR × LIQ</th><th>M3 · TPR × DLI</th></tr></thead><tbody><tr><td>ROA</td><td>2.501</td><td>601</td><td>−0,0739<br><small>p = 0,004</small></td><td>0,0646<br><small>p = 0,013</small></td><td>−0,0098<br><small>p = 0,891</small></td></tr><tr><td>ROS</td><td>2.501</td><td>601</td><td>−0,3959<br><small>p &lt; 0,001</small></td><td>0,2694<br><small>p = 0,110</small></td><td>−0,2358<br><small>p = 0,657</small></td></tr><tr><td>TQ</td><td>2.501</td><td>601</td><td>0,0062<br><small>p = 0,965</small></td><td>−0,3508<br><small>p = 0,131</small></td><td>−0,9372<br><small>p = 0,003</small></td></tr></tbody></table></div>
+<div class="read"><b>TPR cao hơn đi kèm ROA và ROS thấp hơn.</b> Với TQ, hệ số M1 gần 0 và chưa có ý nghĩa thống kê. Tương tác liên tục trong M2 còn có ý nghĩa ở mức 5% với ROA. Với ROS, p tăng lên 0,110 trên mẫu chung. Tương tác âm của TQ trong M3 chỉ xuất hiện có ý nghĩa khi chia nhóm theo ngưỡng thanh khoản. Đây là kết quả thăm dò, chưa hiệu chỉnh cho nhiều phép thử.</div>
+<details><summary>Nguồn vốn hóa và số quan sát từng năm</summary>
+<div class="scroll"><table class="data"><thead><tr><th>Năm</th><th>ROA</th><th>ROS</th><th>TQ</th><th>Tỷ lệ ghép TQ</th></tr></thead><tbody><tr><td>2021</td><td>1382</td><td>1382</td><td>522</td><td>37,8%</td></tr><tr><td>2022</td><td>1401</td><td>1401</td><td>466</td><td>33,3%</td></tr><tr><td>2023</td><td>1403</td><td>1403</td><td>500</td><td>35,6%</td></tr><tr><td>2024</td><td>1401</td><td>1401</td><td>509</td><td>36,3%</td></tr><tr><td>2025</td><td>1403</td><td>1403</td><td>504</td><td>35,9%</td></tr></tbody></table></div>
+<p>Nguồn tài chính Vietcap. Vốn hóa theo bảng lịch sử <a href="https://stockanalysis.com/quote/hose/FPT/market-cap/">Stock Analysis</a> của từng mã, quy đổi về VND từ số đã làm tròn. Ngày chốt lần lượt là 31/12/2021, 30/12/2022, 29/12/2023, 31/12/2024 và 31/12/2025. Tệp outcomes.csv lưu đường dẫn, ngày và giá trị gốc. Có 2.502 dòng ghép đúng ngày, loại KSD năm 2022 do chênh lệch cân đối vượt 0,5% tổng tài sản. Các dòng thiếu giữ trống.</p>
+<p>Mẫu TQ chỉ gồm mã ghép được trên HOSE và HNX. Phạm vi này có thể thiên về cổ phiếu giao dịch thường xuyên. Có 34 công ty chỉ có một năm, không cung cấp biến thiên trong công ty cho FEM. Chưa xác minh ngày cuối niên độ riêng cho từng công ty.</p></details>
+<details><summary>OLS gộp, REM và kiểm tra lựa chọn mô hình</summary>
+<h4>OLS gộp</h4><div class="scroll"><table class="data"><thead><tr><th>Biến phụ thuộc</th><th>Quan sát</th><th>Công ty</th><th>M1 · TPR</th><th>M2 · TPR × LIQ</th><th>M3 · TPR × DLI</th></tr></thead><tbody><tr><td>ROA</td><td>6.990</td><td>1.449</td><td>−0,1192<br><small>p &lt; 0,001</small></td><td>0,0784<br><small>p &lt; 0,001</small></td><td>0,0570<br><small>p = 0,165</small></td></tr><tr><td>ROS</td><td>6.990</td><td>1.449</td><td>−0,6172<br><small>p &lt; 0,001</small></td><td>0,2812<br><small>p = 0,041</small></td><td>0,3232<br><small>p = 0,296</small></td></tr><tr><td>TQ</td><td>2.501</td><td>601</td><td>−0,4494<br><small>p = 0,003</small></td><td>−0,2593<br><small>p = 0,211</small></td><td>−0,2030<br><small>p = 0,630</small></td></tr></tbody></table></div><h4>REM</h4><div class="scroll"><table class="data"><thead><tr><th>Biến phụ thuộc</th><th>Quan sát</th><th>Công ty</th><th>M1 · TPR</th><th>M2 · TPR × LIQ</th><th>M3 · TPR × DLI</th></tr></thead><tbody><tr><td>ROA</td><td>6.990</td><td>1.449</td><td>−0,1105<br><small>p &lt; 0,001</small></td><td>0,0676<br><small>p &lt; 0,001</small></td><td>0,0655<br><small>p = 0,049</small></td></tr><tr><td>ROS</td><td>6.990</td><td>1.449</td><td>−0,5831<br><small>p &lt; 0,001</small></td><td>0,3336<br><small>p = 0,002</small></td><td>0,1866<br><small>p = 0,443</small></td></tr><tr><td>TQ</td><td>2.501</td><td>601</td><td>−0,2802<br><small>p = 0,008</small></td><td>−0,3169<br><small>p = 0,108</small></td><td>−0,7259<br><small>p = 0,005</small></td></tr></tbody></table></div>
+<p>Hausman cổ điển có cảnh báo ma trận chênh lệch phương sai không xác định dương ở các mô hình. Không dựa riêng vào giá trị p này để chọn mô hình. Dùng FEM để so sánh cùng một doanh nghiệp qua thời gian. Hệ số đầy đủ, sai số chuẩn và kết quả trên mẫu chung nằm trong các tệp outcomes_*.csv.</p></details>
+<details><summary>Kiểm tra độ nhạy và các phương pháp bổ sung</summary>
+<div class="scroll"><table class="data"><thead><tr><th>Biến thể</th><th>TPR · M1</th><th>TPR × LIQ · M2</th></tr></thead><tbody><tr><td>ROS chặn p5–p95</td><td>−0,1620<br><small>p &lt; 0,001</small></td><td>0,0422<br><small>p = 0,147</small></td></tr><tr><td>Q trừ phải trả người bán / tài sản</td><td>−0,9785<br><small>p &lt; 0,001</small></td><td>−0,3311<br><small>p = 0,155</small></td></tr></tbody></table></div>
+<p>Khi chặn ROS mạnh hơn, tương tác không còn ý nghĩa ở mức 5%. Vì nợ phải trả chứa khoản phải trả người bán, trừ TPR khỏi Q làm hệ số M1 giảm gần một đơn vị theo đại số. Đây chỉ là minh họa sự chồng lấn kế toán, không phải bằng chứng độc lập.</p>
+<div class="scroll"><table class="data"><thead><tr><th>Biến</th><th>Sai phân</th><th>Đủ 5 năm</th><th>Bỏ BĐS</th><th>Bỏ 3 ngành</th><th>Lewbel</th><th>Entropy · HTPR</th></tr></thead><tbody><tr><td>ROA</td><td>−0,1484<br><small>p &lt; 0,001</small></td><td>−0,1013<br><small>p &lt; 0,001</small></td><td>−0,1212<br><small>p &lt; 0,001</small></td><td>−0,1245<br><small>p &lt; 0,001</small></td><td>−0,1135<br><small>p = 0,016</small></td><td>−0,0144<br><small>p &lt; 0,001</small></td></tr><tr><td>ROS</td><td>−0,7087<br><small>p &lt; 0,001</small></td><td>−0,4573<br><small>p = 0,002</small></td><td>−0,6020<br><small>p &lt; 0,001</small></td><td>−0,5955<br><small>p = 0,005</small></td><td>−0,9210<br><small>p = 0,016</small></td><td>−0,0982<br><small>p &lt; 0,001</small></td></tr><tr><td>TQ</td><td>0,0399<br><small>p = 0,799</small></td><td>−0,0469<br><small>p = 0,785</small></td><td>0,0029<br><small>p = 0,984</small></td><td>−0,0992<br><small>p = 0,571</small></td><td>−0,4799<br><small>p = 0,196</small></td><td>−0,0655<br><small>p = 0,069</small></td></tr></tbody></table></div>
+<p>Ba ngành là bất động sản, xây dựng và vật liệu, điện nước và xăng dầu khí đốt. Entropy so sánh nhóm TPR trên trung vị với phần còn lại sau cân bằng đặc điểm quan sát được.</p></details>
+<h4>IV thanh khoản nhà cung cấp · SUPLIQ</h4><div class="scroll"><table class="data"><thead><tr><th>Biến</th><th>N</th><th>Cụm</th><th>F bước 1</th><th>TPR IV (SE)</th><th>p AR</th><th>KP F · H2</th><th>TPR × LIQ IV (SE)</th><th>p AR chung</th></tr></thead><tbody><tr><td>ROA</td><td>1.958</td><td>16</td><td>0,53</td><td>0,271 (1,966)</td><td>0,886</td><td>0,22</td><td>2,142 (3,494)</td><td>0,123</td></tr><tr><td>ROS</td><td>1.958</td><td>16</td><td>0,53</td><td>−1,244 (4,854)</td><td>0,805</td><td>0,22</td><td>1,736 (8,330)</td><td>0,951</td></tr><tr><td>TQ</td><td>723</td><td>16</td><td>3,45</td><td>−6,192 (5,234)</td><td>0,342</td><td>0,89</td><td>1,255 (3,069)</td><td>0,419</td></tr></tbody></table></div>
+<p>Công cụ yếu với cả ba biến. Kiểm định Anderson–Rubin (AR) chưa bác bỏ giả thuyết hệ số bằng 0 ở mức 5% trong H1. Không diễn giải nhân quả. Mục 9 trình bày cách dựng công cụ.</p>
+<details><summary>IV gộp và cách chạy lại</summary><div class="scroll"><table class="data"><thead><tr><th>Biến</th><th>N</th><th>Cụm</th><th>F bước 1</th><th>TPR IV (SE)</th><th>p AR</th><th>KP F · H2</th><th>TPR × LIQ IV (SE)</th><th>p AR chung</th></tr></thead><tbody><tr><td>ROA</td><td>1.958</td><td>16</td><td>0,95</td><td>−0,948 (0,655)</td><td>0,212</td><td>0,44</td><td>0,542 (1,384)</td><td>0,022</td></tr><tr><td>ROS</td><td>1.958</td><td>16</td><td>0,95</td><td>−0,885 (2,267)</td><td>0,763</td><td>0,44</td><td>−6,251 (7,570)</td><td>0,078</td></tr><tr><td>TQ</td><td>723</td><td>16</td><td>1,34</td><td>0,922 (4,333)</td><td>0,807</td><td>1,71</td><td>4,264 (7,632)</td><td>0,650</td></tr></tbody></table></div><p>Giải nén và chạy outcomes.do. Các chỉ số KP, SW được tính riêng bằng Python. Toàn bộ kết quả do Python mô phỏng Stata, chưa đối chiếu trên Stata.</p></details><h3>Phân tích chi tiết ROA</h3>
 <div class="scroll"><table class="data"><thead><tr><th>Biến</th><th>Mô hình 1: Pooled OLS</th><th>Mô hình 1: FEM</th><th>Mô hình 1: REM</th><th>Mô hình 2: FEM</th><th>Mô hình 3: FEM</th></tr></thead><tbody><tr><td>TPR</td><td>−0,1192***<br><span class='legend'>(0,0152)</span></td><td>−0,1086***<br><span class='legend'>(0,0218)</span></td><td>−0,1105***<br><span class='legend'>(0,0100)</span></td><td>−0,1661***<br><span class='legend'>(0,0345)</span></td><td>−0,1267***<br><span class='legend'>(0,0424)</span></td></tr><tr><td>LIQ</td><td></td><td></td><td></td><td>−0,0002<br><span class='legend'>(0,0005)</span></td><td></td></tr><tr><td>TLI</td><td></td><td></td><td></td><td>0,0536***<br><span class='legend'>(0,0194)</span></td><td></td></tr><tr><td>DLI</td><td></td><td></td><td></td><td></td><td>0,0168***<br><span class='legend'>(0,0063)</span></td></tr><tr><td>TLD</td><td></td><td></td><td></td><td></td><td>0,0344<br><span class='legend'>(0,0429)</span></td></tr><tr><td>SIZ</td><td>0,0092***<br><span class='legend'>(0,0012)</span></td><td>0,0466***<br><span class='legend'>(0,0052)</span></td><td>0,0120***<br><span class='legend'>(0,0009)</span></td><td>0,0462***<br><span class='legend'>(0,0052)</span></td><td>0,0448***<br><span class='legend'>(0,0052)</span></td></tr><tr><td>LEV</td><td>−0,1663***<br><span class='legend'>(0,0139)</span></td><td>−0,1614***<br><span class='legend'>(0,0198)</span></td><td>−0,1594***<br><span class='legend'>(0,0061)</span></td><td>−0,1525***<br><span class='legend'>(0,0196)</span></td><td>−0,1502***<br><span class='legend'>(0,0191)</span></td></tr><tr><td>TANG</td><td>0,0289***<br><span class='legend'>(0,0079)</span></td><td>−0,0898***<br><span class='legend'>(0,0174)</span></td><td>−0,0035<br><span class='legend'>(0,0065)</span></td><td>−0,0867***<br><span class='legend'>(0,0175)</span></td><td>−0,0847***<br><span class='legend'>(0,0174)</span></td></tr><tr><td>AGE</td><td>0,0001<br><span class='legend'>(0,0001)</span></td><td>−0,0016**<br><span class='legend'>(0,0006)</span></td><td>0,0001<br><span class='legend'>(0,0001)</span></td><td>−0,0015**<br><span class='legend'>(0,0006)</span></td><td>−0,0015**<br><span class='legend'>(0,0006)</span></td></tr><tr><td>Số quan sát</td><td>6.990</td><td>6.990</td><td>6.990</td><td>6.990</td><td>6.990</td></tr><tr><td>R²</td><td>0,226</td><td>0,092 (within)</td><td>0,217 (overall)</td><td>0,094 (within)</td><td>0,098 (within)</td></tr></tbody></table></div>
 <p class="legend">Hệ số (sai số chuẩn). *** p &lt; 0,01; ** p &lt; 0,05; * p &lt; 0,1. Pooled OLS và FEM dùng sai số chuẩn gom cụm theo công ty. Mọi mô hình có biến giả năm. Trong FEM, mô phỏng bỏ biến giả năm 2025 vì trùng với AGE; hệ số AGE ở cột FEM không tách được khỏi hiệu ứng năm. Bài gốc: AGE −0,000231 (OLS có ngành và năm), −0,00785 (FEM).</p>
 <p><b>Chọn mô hình:</b> F test u<sub>i</sub> = 0 và Breusch–Pagan đều bác bỏ Pooled OLS; Hausman chi2(8) = 233,61, p &lt; 0,001 bác bỏ REM. <b>FEM là kết quả chính. Kiểm định Hausman cổ điển dùng ước lượng chưa gom cụm. OLS và REM ở bảng này có biến giả năm, mục 8 bổ sung biến giả ngành.</b></p>
@@ -102,14 +126,14 @@ Biến kiểm soát: quy mô lớn sinh lời tốt hơn; vay nhiều lời th�
 <p>H2 dùng SUPLIQ và SUPLIQ × LIQ với giả định LIQ ngoại sinh. Kiểm định chung và từng phương trình đều cho thấy công cụ yếu. Giá đầu vào và gián đoạn giao hàng có thể ảnh hưởng trực tiếp đến ROA, nên điều kiện loại trừ chưa được xác nhận. FEM là kết quả chính về mối liên hệ có điều kiện.</p>
 <a class="dl" href="supplier_network.zip" download>Tải dữ liệu SUPLIQ, mã Python và network.do</a>
 </section><section class="card"><h3>10. So sánh với bài gốc</h3><div class="scroll"><table class="data text"><thead><tr><th></th><th>Dương Trọng Đoàn (2026)</th><th>Bài của nhóm</th></tr></thead><tbody><tr><td>Giai đoạn</td><td>2011–2022</td><td>2021–2025</td></tr><tr><td>Số quan sát</td><td>7.016</td><td>6.990</td></tr><tr><td>Biến kiểm soát</td><td>SIZE, LEV, Tang, Age</td><td>SIZ, LEV, TANG, AGE (đối chiếu LEV tại mục 8)</td></tr><tr><td>TPR (OLS / FEM / REM)</td><td>−0,125 / −0,080 / −0,092</td><td>−0,119 / −0,109 / −0,110</td></tr><tr><td>Mô hình 2, FEM: TPR / TPR × LIQ</td><td>−0,130 / +0,0444</td><td>−0,166 / 0,054</td></tr><tr><td>FE-IV · SUPLIQ</td><td>−0,066 (không công bố IV)</td><td>F bước một = 0,53. IV yếu, chưa thể suy luận nhân quả.</td></tr><tr><td>Kiểm định IV</td><td>Không báo cáo</td><td>F của IV bị loại, partial R², DWH và Anderson–Rubin; không overid cho mô hình vừa nhận dạng</td></tr><tr><td>Phương pháp khác</td><td>–</td><td>Lewbel, entropy balancing, sai phân, biến giải thích trễ (không dùng làm IV)</td></tr></tbody></table></div><p>Kết quả FEM trên dữ liệu 2021–2025 cùng chiều với hai phát hiện của bài gốc: TPR liên hệ âm với ROA, và tương tác thanh khoản mang dấu dương. Đây là so sánh mối liên hệ có điều kiện; phần IV nhà cung cấp cần vượt qua kiểm tra dữ liệu và thống kê trước khi thảo luận nhân quả.</p></section><section class="card"><h3>11. Kết luận, hàm ý và hạn chế</h3>
-<p><b>Kết luận.</b> Sau winsor 1–99% và kiểm soát nợ vay, TPR liên hệ âm với ROA trong cùng doanh nghiệp. Hệ số tương tác dương khi đo thanh khoản liên tục. Khi thay bằng biến giả LIQ ≥ 1, khác biệt giữa hai nhóm chưa có ý nghĩa thống kê. Cả H1 và H2 đều thiếu bằng chứng ở mức 5% trên dữ liệu chưa winsor hoặc khi kiểm soát tổng nợ phải trả. Vì vậy kết luận phụ thuộc cách đo và xử lý dữ liệu. IV thử nghiệm OECD yếu và chưa cho phép suy luận nhân quả.</p>
+<p><b>Ba thước đo.</b> Mô hình cơ sở cho thấy TPR liên hệ âm với ROA và ROS trên cùng mẫu. Chưa thấy mối liên hệ rõ với định giá thị trường qua Tobin’s Q. Kết quả tương tác phụ thuộc thước đo thanh khoản và cách xử lý ngoại lệ.</p><p><b>Kết luận về ROA.</b> Sau winsor 1–99% và kiểm soát nợ vay, TPR liên hệ âm với ROA trong cùng doanh nghiệp. Hệ số tương tác dương khi đo thanh khoản liên tục. Khi thay bằng biến giả LIQ ≥ 1, khác biệt giữa hai nhóm chưa có ý nghĩa thống kê. Cả H1 và H2 đều thiếu bằng chứng ở mức 5% trên dữ liệu chưa winsor hoặc khi kiểm soát tổng nợ phải trả. Vì vậy kết luận phụ thuộc cách đo và xử lý dữ liệu. IV thử nghiệm OECD yếu và chưa cho phép suy luận nhân quả.</p>
 <p><b>Hàm ý.</b> Khi đánh giá khoản phải trả, cần xem đồng thời khả năng thanh toán, điều khoản tín dụng và chi phí bỏ lỡ chiết khấu. Kết quả chưa đủ để khuyến nghị doanh nghiệp tăng hay giảm TPR.</p>
 <p><b>Hạn chế.</b> (1) Bảng OECD khớp tổng nhưng mới ghép ngành gần đúng trên một phần mạng lưới; (2) thanh khoản nhà cung cấp có thể tác động trực tiếp đến ROA qua giá và gián đoạn đầu vào; (3) IV thay đổi theo ngành–năm với ít cụm, mẫu chỉ có 5 năm; (4) TPR là số dư cuối năm và mô hình biến giải thích trễ đổi dấu, nên chưa loại trừ nhân quả ngược; (5) năm thành lập có thể là năm của đơn vị tiền thân; (6) ICB cấp 2 rộng và mẫu doanh nghiệp không đại diện toàn bộ nhà cung cấp.</p></section></div>
-<div id="tab-models" hidden><section class="card"><h2>Các mô hình trong bài</h2><h3>Ký hiệu</h3><table class="data text"><tbody><tr><th>ROA<sub>i,t</sub></th><td>Lợi nhuận sau thuế / tổng tài sản của công ty i năm t (biến phụ thuộc)</td></tr><tr><th>TPR<sub>i,t</sub></th><td>Phải trả người bán ngắn hạn / tổng tài sản (biến giải thích chính; Paya trong bài gốc)</td></tr><tr><th>LIQ<sub>i,t</sub></th><td>Thanh khoản hiện hành = tài sản ngắn hạn / nợ ngắn hạn (biến điều tiết; Liquid trong bài gốc)</td></tr><tr><th>V<sub>i,t</sub></th><td>Biến kiểm soát của nhóm: SIZ = ln(tổng tài sản, tỷ đồng), LEV = nợ vay / tổng tài sản, TANG = tài sản cố định / tổng tài sản, AGE = năm − năm thành lập; φ là véc-tơ hệ số</td></tr><tr><th>TLI<sub>i,t</sub></th><td>Biến tương tác TPR × LIQ (nhân thẳng, không trừ trung bình)</td></tr><tr><th>DLI<sub>i,t</sub></th><td>Biến giả = 1 nếu LIQ ≥ 1, ngược lại = 0; TLD = TPR × DLI</td></tr><tr><th>δ<sub>t</sub></th><td>Hiệu ứng cố định năm: biến giả 2022–2025, năm gốc 2021</td></tr><tr><th>θ<sub>i</sub></th><td>Đặc điểm riêng không đổi theo thời gian của công ty i</td></tr><tr><th>ε<sub>i,t</sub></th><td>Sai số</td></tr></tbody></table><p class="legend">Các biến tỷ số đã winsor hóa p1–p99 (AGE không winsor). i: công ty, t: năm. Kết quả do Python mô phỏng Stata.</p></section><section class="card"><h3>Mô hình 0: OLS đơn giản</h3><div class="formula">ROA<sub>i,t</sub> = β<sub>0</sub> + β<sub>1</sub>TPR<sub>i,t</sub> + ε<sub>i,t</sub></div><p>Mối liên hệ thô giữa phải trả người bán và ROA, chưa có biến kiểm soát.</p><p class="legend">Ước lượng: Pooled OLS, sai số chuẩn gom cụm theo công ty. Số quan sát: 6.990.</p><div class="links"><button class="go" type="button" onclick="goTo('b3','3. Mô hình 0')">Biến giả và tương tác → mục 3</button></div></section><section class="card"><h3>Mô hình 1: TPR và biến kiểm soát</h3><div class="formula">ROA<sub>i,t</sub> = β<sub>0</sub> + β<sub>1</sub>TPR<sub>i,t</sub> + β<sub>3</sub>SIZ<sub>i,t</sub> + β<sub>4</sub>LEV<sub>i,t</sub> + β<sub>5</sub>TANG<sub>i,t</sub> + β<sub>6</sub>AGE<sub>i,t</sub> + δ<sub>t</sub> + ε<sub>i,t</sub></div><p>Kiểm định H1: TPR có tác động đến ROA khi giữ quy mô, đòn bẩy, tài sản cố định, tuổi và năm không đổi.</p><p><b>Kết quả chính:</b> Pooled TPR = −0,119 (p &lt; 0,001); FEM TPR = −0,109 (p &lt; 0,001); REM TPR = −0,110 (p &lt; 0,001). Bài gốc: −0,125 / −0,080 / −0,092.</p><p class="legend">Ước lượng: Pooled OLS, FEM, REM. Số quan sát: 6.990.</p><div class="links"><button class="go" type="button" onclick="goTo('b3','3. Mô hình 0')">Biến giả và tương tác → mục 3</button><button class="go" type="button" onclick="goTo('b4','3. Pooled')">Dữ liệu bảng → mục 3</button><button class="go" type="button" onclick="goTo('full','6. Kết quả')">Báo cáo → mục 6</button></div></section><section class="card"><h3>Mô hình 2: tương tác TPR × thanh khoản</h3><div class="formula">ROA<sub>i,t</sub> = β<sub>0</sub> + β<sub>1</sub>TPR<sub>i,t</sub> + β<sub>2</sub>LIQ<sub>i,t</sub> + β<sub>7</sub>(TPR × LIQ)<sub>i,t</sub> + φ·V<sub>i,t</sub> + δ<sub>t</sub> + ε<sub>i,t</sub></div><p>Kiểm định H2: thanh khoản điều tiết tác động của TPR. Tác động biên của TPR = β<sub>1</sub> + β<sub>7</sub>·LIQ; β<sub>1</sub> là tác động khi LIQ = 0.</p><p><b>Kết quả chính:</b> FEM: TPR = −0,166 (p &lt; 0,001), TLI = 0,054 (p = 0,006). Bài gốc: −0,130 / +0,0444.</p><p class="legend">Ước lượng: Pooled OLS, FEM, REM. Số quan sát: 6.990.</p><div class="links"><button class="go" type="button" onclick="goTo('b3','4. Mô hình 2')">Biến giả và tương tác → mục 4</button><button class="go" type="button" onclick="goTo('b4','5. FEM')">Dữ liệu bảng → mục 5</button><button class="go" type="button" onclick="goTo('full','7. Tác động biên')">Báo cáo → mục 7</button></div></section><section class="card"><h3>Mô hình 3: tương tác với biến giả (mở rộng)</h3><div class="formula">ROA<sub>i,t</sub> = β<sub>0</sub> + β<sub>1</sub>TPR<sub>i,t</sub> + β<sub>2</sub>DLI<sub>i,t</sub> + β<sub>7</sub>(TPR × DLI)<sub>i,t</sub> + φ·V<sub>i,t</sub> + δ<sub>t</sub> + ε<sub>i,t</sub></div><p>Phần thực hành biến giả, không có trong bài gốc. Nhóm DLI = 1 có hệ số chặn β<sub>0</sub> + β<sub>2</sub> và độ dốc β<sub>1</sub> + β<sub>7</sub>.</p><p class="legend">Ước lượng: Pooled OLS, FEM. Số quan sát: 6.990.</p><div class="links"><button class="go" type="button" onclick="goTo('b3','5. Mô hình 3')">Biến giả và tương tác → mục 5</button></div></section><section class="card"><h3>FEM: hiệu ứng cố định công ty</h3><div class="formula">ROA<sub>i,t</sub> − ROA̅<sub>i</sub> = β<sub>1</sub>(TPR<sub>i,t</sub> − TPR̅<sub>i</sub>) + φ(V<sub>i,t</sub> − V̅<sub>i</sub>) + δ<sub>t</sub> + (ε<sub>i,t</sub> − ε̅<sub>i</sub>)</div><p>Áp dụng cho mô hình 1, 2, 3. Trừ trung bình riêng của từng công ty để loại θ<sub>i</sub>; chỉ so công ty với chính nó qua các năm. AGE trùng với xu hướng năm sau phép trừ nên Stata tự bỏ biến giả năm 2025.</p><p class="legend">Ước lượng: xtreg, fe; sai số chuẩn gom cụm theo công ty. Hausman chọn FEM. Số quan sát: 6.990.</p><div class="links"><button class="go" type="button" onclick="goTo('b4','3. Pooled')">Dữ liệu bảng → mục 3–5</button><button class="go" type="button" onclick="goTo('full','4. Phương pháp')">Báo cáo → mục 4</button></div></section><section class="card"><h3>REM: hiệu ứng ngẫu nhiên</h3><div class="formula">ROA<sub>i,t</sub> = β<sub>0</sub> + β<sub>1</sub>TPR<sub>i,t</sub> + φ·V<sub>i,t</sub> + δ<sub>t</sub> + (u<sub>i</sub> + ε<sub>i,t</sub>)</div><p>u<sub>i</sub> ngẫu nhiên, giả định không tương quan với X. Bị Hausman bác bỏ.</p><p class="legend">Ước lượng: xtreg, re (GLS Swamy–Arora). Số quan sát: 6.990.</p><div class="links"><button class="go" type="button" onclick="goTo('b4','4. Chọn mô hình')">Dữ liệu bảng → mục 4</button></div></section><section class="card"><h3>Sai phân bậc 1 (kiểm tra độ vững)</h3><div class="formula">ΔROA<sub>i,t</sub> = β<sub>1</sub>ΔTPR<sub>i,t</sub> + β<sub>3</sub>ΔSIZ<sub>i,t</sub> + β<sub>4</sub>ΔLEV<sub>i,t</sub> + β<sub>5</sub>ΔTANG<sub>i,t</sub> + δ<sub>t</sub> + Δε<sub>i,t</sub></div><p>Một cách khác để loại θ<sub>i</sub>. Không có ΔAGE vì ΔAGE = 1 với mọi quan sát.</p><p class="legend">Ước lượng: regress D.ROA …, vce(cluster firm).</p><div class="links"><button class="go" type="button" onclick="goTo('b4','6. Kiểm tra')">Dữ liệu bảng → mục 6</button><button class="go" type="button" onclick="goTo('full','8. Kiểm tra')">Báo cáo → mục 8</button></div></section><section class="card"><h3>Biến giải thích trễ 1 năm (kiểm tra độ vững)</h3><div class="formula">ROA<sub>i,t</sub> = β<sub>0</sub> + β<sub>1</sub>TPR<sub>i,t−1</sub> + φ·V<sub>i,t−1</sub> + δ<sub>t</sub> + ε<sub>i,t</sub></div><p>Đổi thứ tự thời gian để kiểm tra độ nhạy bằng Pooled OLS và FEM. Không loại trừ nội sinh; biến trễ ở đây là biến giải thích, không làm IV.</p><p class="legend">Ước lượng: Pooled OLS, FEM; năm gốc 2022.</p><div class="links"><button class="go" type="button" onclick="goTo('full','8. Kiểm tra')">Báo cáo → mục 8</button></div></section><section class="card"><h3>IV thanh khoản nhà cung cấp qua I–O</h3><div class="formula">Bước 1: TPR<sub>i,t</sub> = π<sub>0</sub> + π<sub>1</sub>SUPLIQ<sub>j,t</sub> + φ·V<sub>i,t</sub> + δ<sub>t</sub> + v<sub>i,t</sub><br>Bước 2: ROA<sub>i,t</sub> = β<sub>0</sub> + β<sub>1</sub>TPR̂<sub>i,t</sub> + φ·V<sub>i,t</sub> + δ<sub>t</sub> + ε<sub>i,t</sub></div><p>SUPLIQ = thanh khoản các ngành cung cấp khác ngành mua, gia quyền theo đầu vào I–O 2019 cố định. Mẫu gồm 20 ngành cung cấp, phân ngành gần đúng. Pooled để so sánh; FE-IV thêm hiệu ứng công ty và bỏ AGE trùng hiệu ứng năm. Chỉ một IV cho TPR nên không có kiểm định overid.</p><p><b>Kết quả chính:</b> F bước một = 0,53. IV yếu, chưa thể suy luận nhân quả.</p><p class="legend">Ước lượng: ivregress 2sls; xtivreg, fe; cluster ngành I–O.</p><div class="links"><button class="go" type="button" onclick="goTo('b5','1. Chuẩn bị')">Nội sinh và IV → IV nhà cung cấp</button><button class="go" type="button" onclick="goTo('iv','1. Nguồn')">Phụ lục nguồn</button></div></section><section class="card"><h3>Lewbel (IV tự tạo)</h3><div class="formula">Z<sub>i,t</sub> = (V<sub>i,t</sub> − V̅) × ê<sub>i,t</sub>, với ê là phần dư của hồi quy TPR theo V và δ<sub>t</sub>; sau đó 2SLS với IV là Z</div><p>Dùng khi không có IV bên ngoài; cần phương sai sai số thay đổi.</p><p><b>Kết quả chính:</b> TPR = −0,114 (p = 0,016); F = 12,8.</p><p class="legend">Ước lượng: regress + ivregress 2sls.</p><div class="links"><button class="go" type="button" onclick="goTo('b5','7. Lewbel')">Nội sinh và IV → mục 7</button></div></section><section class="card"><h3>Entropy Balancing</h3><div class="formula">ROA<sub>i,t</sub> = β<sub>0</sub> + β<sub>1</sub>HTPR<sub>i,t</sub> + φ·V<sub>i,t</sub> + δ<sub>t</sub> + ε<sub>i,t</sub>, có trọng số _webal</div><p>HTPR = 1 nếu TPR trên trung vị. Trọng số làm trung bình SIZ, LEV, TANG, AGE của hai nhóm bằng nhau.</p><p><b>Kết quả chính:</b> HTPR = −0,0144 (p &lt; 0,001).</p><p class="legend">Ước lượng: ebalance + regress [pweight=_webal].</p><div class="links"><button class="go" type="button" onclick="goTo('b5','8. Entropy')">Nội sinh và IV → mục 8</button></div></section></div>
+<div id="tab-models" hidden><section class="card"><h2>Các mô hình trong bài</h2><h3>Ký hiệu</h3><table class="data text"><tbody><tr><th>ROA<sub>i,t</sub></th><td>Lợi nhuận sau thuế / tổng tài sản của công ty i năm t (biến phụ thuộc)</td></tr><tr><th>ROS<sub>i,t</sub></th><td>Lợi nhuận sau thuế / doanh thu thuần</td></tr><tr><th>TQ<sub>i,t</sub></th><td>(Vốn hóa cuối năm + nợ phải trả) / tổng tài sản</td></tr><tr><th>TPR<sub>i,t</sub></th><td>Phải trả người bán ngắn hạn / tổng tài sản (biến giải thích chính; Paya trong bài gốc)</td></tr><tr><th>LIQ<sub>i,t</sub></th><td>Thanh khoản hiện hành = tài sản ngắn hạn / nợ ngắn hạn (biến điều tiết; Liquid trong bài gốc)</td></tr><tr><th>V<sub>i,t</sub></th><td>Biến kiểm soát của nhóm: SIZ = ln(tổng tài sản, tỷ đồng), LEV = nợ vay / tổng tài sản, TANG = tài sản cố định / tổng tài sản, AGE = năm − năm thành lập; φ là véc-tơ hệ số</td></tr><tr><th>TLI<sub>i,t</sub></th><td>Biến tương tác TPR × LIQ (nhân thẳng, không trừ trung bình)</td></tr><tr><th>DLI<sub>i,t</sub></th><td>Biến giả = 1 nếu LIQ ≥ 1, ngược lại = 0; TLD = TPR × DLI</td></tr><tr><th>δ<sub>t</sub></th><td>Hiệu ứng cố định năm: biến giả 2022–2025, năm gốc 2021</td></tr><tr><th>θ<sub>i</sub></th><td>Đặc điểm riêng không đổi theo thời gian của công ty i</td></tr><tr><th>ε<sub>i,t</sub></th><td>Sai số</td></tr></tbody></table><p class="legend">Các biến tỷ số đã winsor hóa p1–p99 (AGE không winsor). i: công ty, t: năm. Kết quả do Python mô phỏng Stata.</p></section><section class="card"><h3>Mô hình 0: OLS đơn giản</h3><div class="formula">ROA<sub>i,t</sub> = β<sub>0</sub> + β<sub>1</sub>TPR<sub>i,t</sub> + ε<sub>i,t</sub></div><p>Mối liên hệ thô giữa phải trả người bán và ROA, chưa có biến kiểm soát.</p><p class="legend">Ước lượng: Pooled OLS, sai số chuẩn gom cụm theo công ty. Số quan sát: 6.990.</p><div class="links"><button class="go" type="button" onclick="goTo('b3','3. Mô hình 0')">Biến giả và tương tác → mục 3</button></div></section><section class="card"><h3>Mô hình 1: TPR và biến kiểm soát</h3><div class="formula">ROA<sub>i,t</sub> = β<sub>0</sub> + β<sub>1</sub>TPR<sub>i,t</sub> + β<sub>3</sub>SIZ<sub>i,t</sub> + β<sub>4</sub>LEV<sub>i,t</sub> + β<sub>5</sub>TANG<sub>i,t</sub> + β<sub>6</sub>AGE<sub>i,t</sub> + δ<sub>t</sub> + ε<sub>i,t</sub></div><p>Kiểm định H1: TPR có tác động đến ROA khi giữ quy mô, đòn bẩy, tài sản cố định, tuổi và năm không đổi.</p><p><b>Kết quả chính:</b> Pooled TPR = −0,119 (p &lt; 0,001); FEM TPR = −0,109 (p &lt; 0,001); REM TPR = −0,110 (p &lt; 0,001). Bài gốc: −0,125 / −0,080 / −0,092.</p><p class="legend">Ước lượng: Pooled OLS, FEM, REM. Số quan sát: 6.990.</p><div class="links"><button class="go" type="button" onclick="goTo('b3','3. Mô hình 0')">Biến giả và tương tác → mục 3</button><button class="go" type="button" onclick="goTo('b4','3. Pooled')">Dữ liệu bảng và ba biến phụ thuộc → mục 3</button><button class="go" type="button" onclick="goTo('full','6. Kết quả')">Báo cáo → mục 6</button></div></section><section class="card"><h3>Mô hình 2: tương tác TPR × thanh khoản</h3><div class="formula">ROA<sub>i,t</sub> = β<sub>0</sub> + β<sub>1</sub>TPR<sub>i,t</sub> + β<sub>2</sub>LIQ<sub>i,t</sub> + β<sub>7</sub>(TPR × LIQ)<sub>i,t</sub> + φ·V<sub>i,t</sub> + δ<sub>t</sub> + ε<sub>i,t</sub></div><p>Kiểm định H2: thanh khoản điều tiết tác động của TPR. Tác động biên của TPR = β<sub>1</sub> + β<sub>7</sub>·LIQ; β<sub>1</sub> là tác động khi LIQ = 0.</p><p><b>Kết quả chính:</b> FEM: TPR = −0,166 (p &lt; 0,001), TLI = 0,054 (p = 0,006). Bài gốc: −0,130 / +0,0444.</p><p class="legend">Ước lượng: Pooled OLS, FEM, REM. Số quan sát: 6.990.</p><div class="links"><button class="go" type="button" onclick="goTo('b3','4. Mô hình 2')">Biến giả và tương tác → mục 4</button><button class="go" type="button" onclick="goTo('b4','5. FEM')">Dữ liệu bảng và ba biến phụ thuộc → mục 5</button><button class="go" type="button" onclick="goTo('full','7. Tác động biên')">Báo cáo → mục 7</button></div></section><section class="card"><h3>Mô hình 3: tương tác với biến giả (mở rộng)</h3><div class="formula">ROA<sub>i,t</sub> = β<sub>0</sub> + β<sub>1</sub>TPR<sub>i,t</sub> + β<sub>2</sub>DLI<sub>i,t</sub> + β<sub>7</sub>(TPR × DLI)<sub>i,t</sub> + φ·V<sub>i,t</sub> + δ<sub>t</sub> + ε<sub>i,t</sub></div><p>Phần thực hành biến giả, không có trong bài gốc. Nhóm DLI = 1 có hệ số chặn β<sub>0</sub> + β<sub>2</sub> và độ dốc β<sub>1</sub> + β<sub>7</sub>.</p><p class="legend">Ước lượng: Pooled OLS, FEM. Số quan sát: 6.990.</p><div class="links"><button class="go" type="button" onclick="goTo('b3','5. Mô hình 3')">Biến giả và tương tác → mục 5</button></div></section><section class="card"><h3>Ba biến phụ thuộc</h3><div class="formula">Y ∈ &#123;ROA, ROS, Tobin’s Q&#125;</div><p>Thay lần lượt biến phụ thuộc trong M1, M2, M3 và giữ các biến giải thích. So sánh cả trên cùng 2.501 quan sát.</p><p class="legend">Ước lượng: OLS, FEM, REM và IV cho H1, H2.</p><div class="links"><button class="go" type="button" onclick="goTo('full','6. Kết quả')">So sánh ba biến</button><button class="go" type="button" onclick="goTo('b4','7. Ba biến')">Mã Stata</button></div></section><section class="card"><h3>FEM: hiệu ứng cố định công ty</h3><div class="formula">ROA<sub>i,t</sub> − ROA̅<sub>i</sub> = β<sub>1</sub>(TPR<sub>i,t</sub> − TPR̅<sub>i</sub>) + φ(V<sub>i,t</sub> − V̅<sub>i</sub>) + δ<sub>t</sub> + (ε<sub>i,t</sub> − ε̅<sub>i</sub>)</div><p>Áp dụng cho mô hình 1, 2, 3. Trừ trung bình riêng của từng công ty để loại θ<sub>i</sub>; chỉ so công ty với chính nó qua các năm. AGE trùng với xu hướng năm sau phép trừ nên Stata tự bỏ biến giả năm 2025.</p><p class="legend">Ước lượng: xtreg, fe; sai số chuẩn gom cụm theo công ty. Hausman chọn FEM. Số quan sát: 6.990.</p><div class="links"><button class="go" type="button" onclick="goTo('b4','3. Pooled')">Dữ liệu bảng và ba biến phụ thuộc → mục 3–5</button><button class="go" type="button" onclick="goTo('full','4. Phương pháp')">Báo cáo → mục 4</button></div></section><section class="card"><h3>REM: hiệu ứng ngẫu nhiên</h3><div class="formula">ROA<sub>i,t</sub> = β<sub>0</sub> + β<sub>1</sub>TPR<sub>i,t</sub> + φ·V<sub>i,t</sub> + δ<sub>t</sub> + (u<sub>i</sub> + ε<sub>i,t</sub>)</div><p>u<sub>i</sub> ngẫu nhiên, giả định không tương quan với X. Bị Hausman bác bỏ.</p><p class="legend">Ước lượng: xtreg, re (GLS Swamy–Arora). Số quan sát: 6.990.</p><div class="links"><button class="go" type="button" onclick="goTo('b4','4. Chọn mô hình')">Dữ liệu bảng và ba biến phụ thuộc → mục 4</button></div></section><section class="card"><h3>Sai phân bậc 1 (kiểm tra độ vững)</h3><div class="formula">ΔROA<sub>i,t</sub> = β<sub>1</sub>ΔTPR<sub>i,t</sub> + β<sub>3</sub>ΔSIZ<sub>i,t</sub> + β<sub>4</sub>ΔLEV<sub>i,t</sub> + β<sub>5</sub>ΔTANG<sub>i,t</sub> + δ<sub>t</sub> + Δε<sub>i,t</sub></div><p>Một cách khác để loại θ<sub>i</sub>. Không có ΔAGE vì ΔAGE = 1 với mọi quan sát.</p><p class="legend">Ước lượng: regress D.ROA …, vce(cluster firm).</p><div class="links"><button class="go" type="button" onclick="goTo('b4','6. Kiểm tra')">Dữ liệu bảng và ba biến phụ thuộc → mục 6</button><button class="go" type="button" onclick="goTo('full','8. Kiểm tra')">Báo cáo → mục 8</button></div></section><section class="card"><h3>Biến giải thích trễ 1 năm (kiểm tra độ vững)</h3><div class="formula">ROA<sub>i,t</sub> = β<sub>0</sub> + β<sub>1</sub>TPR<sub>i,t−1</sub> + φ·V<sub>i,t−1</sub> + δ<sub>t</sub> + ε<sub>i,t</sub></div><p>Đổi thứ tự thời gian để kiểm tra độ nhạy bằng Pooled OLS và FEM. Không loại trừ nội sinh; biến trễ ở đây là biến giải thích, không làm IV.</p><p class="legend">Ước lượng: Pooled OLS, FEM; năm gốc 2022.</p><div class="links"><button class="go" type="button" onclick="goTo('full','8. Kiểm tra')">Báo cáo → mục 8</button></div></section><section class="card"><h3>IV thanh khoản nhà cung cấp qua I–O</h3><div class="formula">Bước 1: TPR<sub>i,t</sub> = π<sub>0</sub> + π<sub>1</sub>SUPLIQ<sub>j,t</sub> + φ·V<sub>i,t</sub> + δ<sub>t</sub> + v<sub>i,t</sub><br>Bước 2: ROA<sub>i,t</sub> = β<sub>0</sub> + β<sub>1</sub>TPR̂<sub>i,t</sub> + φ·V<sub>i,t</sub> + δ<sub>t</sub> + ε<sub>i,t</sub></div><p>SUPLIQ = thanh khoản các ngành cung cấp khác ngành mua, gia quyền theo đầu vào I–O 2019 cố định. Mẫu gồm 20 ngành cung cấp, phân ngành gần đúng. Pooled để so sánh; FE-IV thêm hiệu ứng công ty và bỏ AGE trùng hiệu ứng năm. Chỉ một IV cho TPR nên không có kiểm định overid.</p><p><b>Kết quả chính:</b> F bước một = 0,53. IV yếu, chưa thể suy luận nhân quả.</p><p class="legend">Ước lượng: ivregress 2sls; xtivreg, fe; cluster ngành I–O.</p><div class="links"><button class="go" type="button" onclick="goTo('b5','1. Chuẩn bị')">Nội sinh và IV → IV nhà cung cấp</button><button class="go" type="button" onclick="goTo('iv','1. Nguồn')">Phụ lục nguồn</button></div></section><section class="card"><h3>Lewbel (IV tự tạo)</h3><div class="formula">Z<sub>i,t</sub> = (V<sub>i,t</sub> − V̅) × ê<sub>i,t</sub>, với ê là phần dư của hồi quy TPR theo V và δ<sub>t</sub>; sau đó 2SLS với IV là Z</div><p>Dùng khi không có IV bên ngoài; cần phương sai sai số thay đổi.</p><p><b>Kết quả chính:</b> TPR = −0,114 (p = 0,016); F = 12,8.</p><p class="legend">Ước lượng: regress + ivregress 2sls.</p><div class="links"><button class="go" type="button" onclick="goTo('b5','7. Lewbel')">Nội sinh và IV → mục 7</button></div></section><section class="card"><h3>Entropy Balancing</h3><div class="formula">ROA<sub>i,t</sub> = β<sub>0</sub> + β<sub>1</sub>HTPR<sub>i,t</sub> + φ·V<sub>i,t</sub> + δ<sub>t</sub> + ε<sub>i,t</sub>, có trọng số _webal</div><p>HTPR = 1 nếu TPR trên trung vị. Trọng số làm trung bình SIZ, LEV, TANG, AGE của hai nhóm bằng nhau.</p><p><b>Kết quả chính:</b> HTPR = −0,0144 (p &lt; 0,001).</p><p class="legend">Ước lượng: ebalance + regress [pweight=_webal].</p><div class="links"><button class="go" type="button" onclick="goTo('b5','8. Entropy')">Nội sinh và IV → mục 8</button></div></section></div>
 <div id="tab-stata" hidden><section class="card"><h2>Phân tích Stata</h2>
-<p>Giải nén bộ dữ liệu, đặt thư mục làm việc của Stata vào thư mục vừa giải nén và chạy <code>do phan_tich.do</code>. Dùng <code>network.do</code> để kiểm tra riêng H1 và H2 với SUPLIQ.</p>
+<p>Giải nén bộ dữ liệu, đặt thư mục làm việc của Stata vào thư mục vừa giải nén và chạy <code>do phan_tich.do</code>. Chạy <code>outcomes.do</code> để so sánh ROA, ROS và Tobin’s Q. Dùng <code>network.do</code> để kiểm tra riêng H1 và H2 với SUPLIQ.</p>
 <a class="dl" download href="supplier_network.zip">Tải mã Stata và dữ liệu</a>
-<nav class="contents" aria-label="Mục lục Stata"><a href="#stata-b1" onclick="goTo('b1','');return false">1. Thống kê mô tả</a><a href="#stata-b3" onclick="goTo('b3','');return false">2. Biến giả và tương tác</a><a href="#stata-b4" onclick="goTo('b4','');return false">3. Dữ liệu bảng</a><a href="#stata-b5" onclick="goTo('b5','');return false">4. Nội sinh và IV</a><a href="#stata-iv" onclick="goTo('iv','');return false">5. Độ phủ IV</a></nav>
+<nav class="contents" aria-label="Mục lục Stata"><a href="#stata-b1" onclick="goTo('b1','');return false">1. Thống kê mô tả</a><a href="#stata-b3" onclick="goTo('b3','');return false">2. Biến giả và tương tác</a><a href="#stata-b4" onclick="goTo('b4','');return false">3. Dữ liệu bảng và ba biến phụ thuộc</a><a href="#stata-b5" onclick="goTo('b5','');return false">4. Nội sinh và IV</a><a href="#stata-iv" onclick="goTo('iv','');return false">5. Độ phủ IV</a></nav>
 <details><summary>Sao chép toàn bộ mã Stata</summary><div class="step"><button type="button" class="btn copy-step">Sao chép</button><pre class="stata-code"><code class="language-stata">capture which winsor2
 if _rc ssc install winsor2
 capture which ebalance
@@ -174,7 +198,7 @@ lincom TPR + TLD
 * 6. Biểu đồ hai đường hồi quy
 twoway (lfit ROA TPR if DLI == 0) (lfit ROA TPR if DLI == 1), legend(order(1 &quot;DLI = 0&quot; 2 &quot;DLI = 1&quot;))
 
-* Dữ liệu bảng
+* Dữ liệu bảng và ba biến phụ thuộc
 * 1. Chuẩn bị dữ liệu
 import delimited &quot;raw_data.csv&quot;, clear encoding(&quot;utf-8&quot;) case(preserve)
 winsor2 ROA TPR LIQ SIZ LEV TANG, cuts(1 99) replace
@@ -204,6 +228,294 @@ xtreg ROA TPR DLI TLD SIZ LEV TANG AGE i.year, fe vce(cluster firm)
 
 * 6. Kiểm tra độ vững: sai phân bậc 1
 regress D.ROA D.TPR D.SIZ D.LEV D.TANG i.year, vce(cluster firm)
+
+* 7. Ba biến phụ thuộc
+* Three outcomes, 2021-2025. Run from the extracted directory.
+capture which winsor2
+if _rc ssc install winsor2
+capture which ebalance
+if _rc ssc install ebalance
+import delimited &quot;outcomes.csv&quot;, clear case(preserve) asdouble encoding(utf8)
+isid firm year
+assert _N == 6990
+assert abs(ROS-isa20/isa3)&lt;1e-7
+assert abs(TQ-(market_cap_vnd+bsa54)/bsa53)&lt;1e-7 if !missing(TQ)
+count if !missing(TQ)
+assert r(N)==2501
+clonevar ROS5=ROS
+winsor2 ROS5, cuts(5 95) replace
+winsor2 ROA ROS TQ Qnet TPR LIQ SIZ LEV TANG, cuts(1 99) replace
+generate double TLI=TPR*LIQ
+generate double TLD=TPR*DLI
+egen grp=group(io_sector)
+xtset firm year
+summarize ROA ROS TQ, detail
+preserve
+keep if !missing(ROA)
+xtset firm year
+* Model 1
+xtreg ROA TPR SIZ LEV TANG AGE i.year, fe
+estimates store fixed3
+xtreg ROA TPR SIZ LEV TANG AGE i.year, re
+estimates store random3
+capture noisily hausman fixed3 random3
+estimates drop fixed3 random3
+regress ROA TPR SIZ LEV TANG AGE i.year, vce(cluster firm)
+xtreg ROA TPR SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+xtreg ROA TPR SIZ LEV TANG AGE i.year, re vce(cluster firm)
+regress ROA TPR SIZ LEV TANG AGE i.year if !missing(TQ), vce(cluster firm)
+xtreg ROA TPR SIZ LEV TANG AGE i.year if !missing(TQ), fe vce(cluster firm)
+xtreg ROA TPR SIZ LEV TANG AGE i.year if !missing(TQ), re vce(cluster firm)
+* Model 2
+xtreg ROA TPR LIQ TLI SIZ LEV TANG AGE i.year, fe
+estimates store fixed3
+xtreg ROA TPR LIQ TLI SIZ LEV TANG AGE i.year, re
+estimates store random3
+capture noisily hausman fixed3 random3
+estimates drop fixed3 random3
+regress ROA TPR LIQ TLI SIZ LEV TANG AGE i.year, vce(cluster firm)
+xtreg ROA TPR LIQ TLI SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+xtreg ROA TPR LIQ TLI SIZ LEV TANG AGE i.year, re vce(cluster firm)
+regress ROA TPR LIQ TLI SIZ LEV TANG AGE i.year if !missing(TQ), vce(cluster firm)
+xtreg ROA TPR LIQ TLI SIZ LEV TANG AGE i.year if !missing(TQ), fe vce(cluster firm)
+xtreg ROA TPR LIQ TLI SIZ LEV TANG AGE i.year if !missing(TQ), re vce(cluster firm)
+* Model 3
+xtreg ROA TPR DLI TLD SIZ LEV TANG AGE i.year, fe
+estimates store fixed3
+xtreg ROA TPR DLI TLD SIZ LEV TANG AGE i.year, re
+estimates store random3
+capture noisily hausman fixed3 random3
+estimates drop fixed3 random3
+regress ROA TPR DLI TLD SIZ LEV TANG AGE i.year, vce(cluster firm)
+xtreg ROA TPR DLI TLD SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+xtreg ROA TPR DLI TLD SIZ LEV TANG AGE i.year, re vce(cluster firm)
+regress ROA TPR DLI TLD SIZ LEV TANG AGE i.year if !missing(TQ), vce(cluster firm)
+xtreg ROA TPR DLI TLD SIZ LEV TANG AGE i.year if !missing(TQ), fe vce(cluster firm)
+xtreg ROA TPR DLI TLD SIZ LEV TANG AGE i.year if !missing(TQ), re vce(cluster firm)
+regress D.ROA D.TPR D.SIZ D.LEV D.TANG i.year, vce(cluster firm)
+bysort firm: gen ny=_N
+xtreg ROA TPR SIZ LEV TANG AGE i.year if ny==5, fe vce(cluster firm)
+xtreg ROA TPR SIZ LEV TANG AGE i.year if icb2!=&quot;Bất động sản&quot;, fe vce(cluster firm)
+xtreg ROA TPR SIZ LEV TANG AGE i.year if !inlist(icb2,&quot;Bất động sản&quot;,&quot;Xây dựng và Vật liệu&quot;,&quot;Điện, nước &amp; xăng dầu khí đốt&quot;), fe vce(cluster firm)
+regress TPR SIZ LEV TANG AGE i.year
+predict double err, residuals
+summarize SIZ, meanonly
+gen double ZS=(SIZ-r(mean))*err
+summarize LEV, meanonly
+gen double ZV=(LEV-r(mean))*err
+summarize TANG, meanonly
+gen double ZT=(TANG-r(mean))*err
+summarize AGE, meanonly
+gen double ZA=(AGE-r(mean))*err
+ivregress 2sls ROA SIZ LEV TANG AGE i.year (TPR=ZS ZV ZT ZA), vce(cluster firm)
+summarize TPR, detail
+gen HTPR=TPR&gt;r(p50)
+ebalance HTPR SIZ LEV TANG AGE
+regress ROA HTPR SIZ LEV TANG AGE i.year [pw=_webal], vce(cluster firm)
+keep if !missing(SUPLIQ)
+gen double ZLI=SUPLIQ*LIQ
+xtset firm year
+regress TPR SUPLIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+test SUPLIQ
+regress ROA SUPLIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+test SUPLIQ
+ivregress 2sls ROA SIZ LEV TANG AGE i.year (TPR=SUPLIQ), vce(cluster grp)
+regress TPR SUPLIQ ZLI LIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+test SUPLIQ ZLI
+regress TLI SUPLIQ ZLI LIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+test SUPLIQ ZLI
+regress ROA SUPLIQ ZLI LIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+test SUPLIQ ZLI
+ivregress 2sls ROA LIQ SIZ LEV TANG AGE i.year (TPR TLI=SUPLIQ ZLI), vce(cluster grp)
+xtreg TPR SUPLIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+test SUPLIQ
+xtreg ROA SUPLIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+test SUPLIQ
+xtivreg ROA SIZ LEV TANG i.year (TPR=SUPLIQ), fe vce(cluster grp)
+xtreg TPR SUPLIQ ZLI LIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+test SUPLIQ ZLI
+xtreg TLI SUPLIQ ZLI LIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+test SUPLIQ ZLI
+xtreg ROA SUPLIQ ZLI LIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+test SUPLIQ ZLI
+xtivreg ROA LIQ SIZ LEV TANG i.year (TPR TLI=SUPLIQ ZLI), fe vce(cluster grp)
+restore
+preserve
+keep if !missing(ROS)
+xtset firm year
+* Model 1
+xtreg ROS TPR SIZ LEV TANG AGE i.year, fe
+estimates store fixed3
+xtreg ROS TPR SIZ LEV TANG AGE i.year, re
+estimates store random3
+capture noisily hausman fixed3 random3
+estimates drop fixed3 random3
+regress ROS TPR SIZ LEV TANG AGE i.year, vce(cluster firm)
+xtreg ROS TPR SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+xtreg ROS TPR SIZ LEV TANG AGE i.year, re vce(cluster firm)
+regress ROS TPR SIZ LEV TANG AGE i.year if !missing(TQ), vce(cluster firm)
+xtreg ROS TPR SIZ LEV TANG AGE i.year if !missing(TQ), fe vce(cluster firm)
+xtreg ROS TPR SIZ LEV TANG AGE i.year if !missing(TQ), re vce(cluster firm)
+* Model 2
+xtreg ROS TPR LIQ TLI SIZ LEV TANG AGE i.year, fe
+estimates store fixed3
+xtreg ROS TPR LIQ TLI SIZ LEV TANG AGE i.year, re
+estimates store random3
+capture noisily hausman fixed3 random3
+estimates drop fixed3 random3
+regress ROS TPR LIQ TLI SIZ LEV TANG AGE i.year, vce(cluster firm)
+xtreg ROS TPR LIQ TLI SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+xtreg ROS TPR LIQ TLI SIZ LEV TANG AGE i.year, re vce(cluster firm)
+regress ROS TPR LIQ TLI SIZ LEV TANG AGE i.year if !missing(TQ), vce(cluster firm)
+xtreg ROS TPR LIQ TLI SIZ LEV TANG AGE i.year if !missing(TQ), fe vce(cluster firm)
+xtreg ROS TPR LIQ TLI SIZ LEV TANG AGE i.year if !missing(TQ), re vce(cluster firm)
+* Model 3
+xtreg ROS TPR DLI TLD SIZ LEV TANG AGE i.year, fe
+estimates store fixed3
+xtreg ROS TPR DLI TLD SIZ LEV TANG AGE i.year, re
+estimates store random3
+capture noisily hausman fixed3 random3
+estimates drop fixed3 random3
+regress ROS TPR DLI TLD SIZ LEV TANG AGE i.year, vce(cluster firm)
+xtreg ROS TPR DLI TLD SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+xtreg ROS TPR DLI TLD SIZ LEV TANG AGE i.year, re vce(cluster firm)
+regress ROS TPR DLI TLD SIZ LEV TANG AGE i.year if !missing(TQ), vce(cluster firm)
+xtreg ROS TPR DLI TLD SIZ LEV TANG AGE i.year if !missing(TQ), fe vce(cluster firm)
+xtreg ROS TPR DLI TLD SIZ LEV TANG AGE i.year if !missing(TQ), re vce(cluster firm)
+regress D.ROS D.TPR D.SIZ D.LEV D.TANG i.year, vce(cluster firm)
+bysort firm: gen ny=_N
+xtreg ROS TPR SIZ LEV TANG AGE i.year if ny==5, fe vce(cluster firm)
+xtreg ROS TPR SIZ LEV TANG AGE i.year if icb2!=&quot;Bất động sản&quot;, fe vce(cluster firm)
+xtreg ROS TPR SIZ LEV TANG AGE i.year if !inlist(icb2,&quot;Bất động sản&quot;,&quot;Xây dựng và Vật liệu&quot;,&quot;Điện, nước &amp; xăng dầu khí đốt&quot;), fe vce(cluster firm)
+xtreg ROS5 TPR SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+xtreg ROS5 TPR LIQ TLI SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+regress TPR SIZ LEV TANG AGE i.year
+predict double err, residuals
+summarize SIZ, meanonly
+gen double ZS=(SIZ-r(mean))*err
+summarize LEV, meanonly
+gen double ZV=(LEV-r(mean))*err
+summarize TANG, meanonly
+gen double ZT=(TANG-r(mean))*err
+summarize AGE, meanonly
+gen double ZA=(AGE-r(mean))*err
+ivregress 2sls ROS SIZ LEV TANG AGE i.year (TPR=ZS ZV ZT ZA), vce(cluster firm)
+summarize TPR, detail
+gen HTPR=TPR&gt;r(p50)
+ebalance HTPR SIZ LEV TANG AGE
+regress ROS HTPR SIZ LEV TANG AGE i.year [pw=_webal], vce(cluster firm)
+keep if !missing(SUPLIQ)
+gen double ZLI=SUPLIQ*LIQ
+xtset firm year
+regress TPR SUPLIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+test SUPLIQ
+regress ROS SUPLIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+test SUPLIQ
+ivregress 2sls ROS SIZ LEV TANG AGE i.year (TPR=SUPLIQ), vce(cluster grp)
+regress TPR SUPLIQ ZLI LIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+test SUPLIQ ZLI
+regress TLI SUPLIQ ZLI LIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+test SUPLIQ ZLI
+regress ROS SUPLIQ ZLI LIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+test SUPLIQ ZLI
+ivregress 2sls ROS LIQ SIZ LEV TANG AGE i.year (TPR TLI=SUPLIQ ZLI), vce(cluster grp)
+xtreg TPR SUPLIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+test SUPLIQ
+xtreg ROS SUPLIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+test SUPLIQ
+xtivreg ROS SIZ LEV TANG i.year (TPR=SUPLIQ), fe vce(cluster grp)
+xtreg TPR SUPLIQ ZLI LIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+test SUPLIQ ZLI
+xtreg TLI SUPLIQ ZLI LIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+test SUPLIQ ZLI
+xtreg ROS SUPLIQ ZLI LIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+test SUPLIQ ZLI
+xtivreg ROS LIQ SIZ LEV TANG i.year (TPR TLI=SUPLIQ ZLI), fe vce(cluster grp)
+restore
+preserve
+keep if !missing(TQ)
+xtset firm year
+* Model 1
+xtreg TQ TPR SIZ LEV TANG AGE i.year, fe
+estimates store fixed3
+xtreg TQ TPR SIZ LEV TANG AGE i.year, re
+estimates store random3
+capture noisily hausman fixed3 random3
+estimates drop fixed3 random3
+regress TQ TPR SIZ LEV TANG AGE i.year, vce(cluster firm)
+xtreg TQ TPR SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+xtreg TQ TPR SIZ LEV TANG AGE i.year, re vce(cluster firm)
+* Model 2
+xtreg TQ TPR LIQ TLI SIZ LEV TANG AGE i.year, fe
+estimates store fixed3
+xtreg TQ TPR LIQ TLI SIZ LEV TANG AGE i.year, re
+estimates store random3
+capture noisily hausman fixed3 random3
+estimates drop fixed3 random3
+regress TQ TPR LIQ TLI SIZ LEV TANG AGE i.year, vce(cluster firm)
+xtreg TQ TPR LIQ TLI SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+xtreg TQ TPR LIQ TLI SIZ LEV TANG AGE i.year, re vce(cluster firm)
+* Model 3
+xtreg TQ TPR DLI TLD SIZ LEV TANG AGE i.year, fe
+estimates store fixed3
+xtreg TQ TPR DLI TLD SIZ LEV TANG AGE i.year, re
+estimates store random3
+capture noisily hausman fixed3 random3
+estimates drop fixed3 random3
+regress TQ TPR DLI TLD SIZ LEV TANG AGE i.year, vce(cluster firm)
+xtreg TQ TPR DLI TLD SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+xtreg TQ TPR DLI TLD SIZ LEV TANG AGE i.year, re vce(cluster firm)
+regress D.TQ D.TPR D.SIZ D.LEV D.TANG i.year, vce(cluster firm)
+bysort firm: gen ny=_N
+xtreg TQ TPR SIZ LEV TANG AGE i.year if ny==5, fe vce(cluster firm)
+xtreg TQ TPR SIZ LEV TANG AGE i.year if icb2!=&quot;Bất động sản&quot;, fe vce(cluster firm)
+xtreg TQ TPR SIZ LEV TANG AGE i.year if !inlist(icb2,&quot;Bất động sản&quot;,&quot;Xây dựng và Vật liệu&quot;,&quot;Điện, nước &amp; xăng dầu khí đốt&quot;), fe vce(cluster firm)
+xtreg Qnet TPR SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+xtreg Qnet TPR LIQ TLI SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+regress TPR SIZ LEV TANG AGE i.year
+predict double err, residuals
+summarize SIZ, meanonly
+gen double ZS=(SIZ-r(mean))*err
+summarize LEV, meanonly
+gen double ZV=(LEV-r(mean))*err
+summarize TANG, meanonly
+gen double ZT=(TANG-r(mean))*err
+summarize AGE, meanonly
+gen double ZA=(AGE-r(mean))*err
+ivregress 2sls TQ SIZ LEV TANG AGE i.year (TPR=ZS ZV ZT ZA), vce(cluster firm)
+summarize TPR, detail
+gen HTPR=TPR&gt;r(p50)
+ebalance HTPR SIZ LEV TANG AGE
+regress TQ HTPR SIZ LEV TANG AGE i.year [pw=_webal], vce(cluster firm)
+keep if !missing(SUPLIQ)
+gen double ZLI=SUPLIQ*LIQ
+xtset firm year
+regress TPR SUPLIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+test SUPLIQ
+regress TQ SUPLIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+test SUPLIQ
+ivregress 2sls TQ SIZ LEV TANG AGE i.year (TPR=SUPLIQ), vce(cluster grp)
+regress TPR SUPLIQ ZLI LIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+test SUPLIQ ZLI
+regress TLI SUPLIQ ZLI LIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+test SUPLIQ ZLI
+regress TQ SUPLIQ ZLI LIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+test SUPLIQ ZLI
+ivregress 2sls TQ LIQ SIZ LEV TANG AGE i.year (TPR TLI=SUPLIQ ZLI), vce(cluster grp)
+xtreg TPR SUPLIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+test SUPLIQ
+xtreg TQ SUPLIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+test SUPLIQ
+xtivreg TQ SIZ LEV TANG i.year (TPR=SUPLIQ), fe vce(cluster grp)
+xtreg TPR SUPLIQ ZLI LIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+test SUPLIQ ZLI
+xtreg TLI SUPLIQ ZLI LIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+test SUPLIQ ZLI
+xtreg TQ SUPLIQ ZLI LIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+test SUPLIQ ZLI
+xtivreg TQ LIQ SIZ LEV TANG i.year (TPR TLI=SUPLIQ ZLI), fe vce(cluster grp)
+restore
+
 
 * Nội sinh và IV
 * 1. Chuẩn bị dữ liệu IV nhà cung cấp
@@ -1148,7 +1460,601 @@ Linear regression                               Number of obs     =      5,522
        2025  |   .0071934   .0025761     2.79   0.005     .0021401    .0122467
              |
        _cons |  -.0052264   .0021176    -2.47   0.014    -.0093805   -.0010724
-------------------------------------------------------------------------------</pre></div><div class="read"><b>Đọc kết quả:</b> Còn 5.522 quan sát của 1.427 công ty (loại năm đầu và các năm không có quan sát liền trước). Năm gốc là 2022 vì năm 2021 không có năm trước để trừ. Hệ số D1.TPR = −0,148 (p &lt; 0,001): <b>âm và có ý nghĩa</b>, cùng chiều và cùng độ lớn với FEM. Năm nào công ty tăng tỷ lệ phải trả so với năm trước thì ROA giảm. Kết quả cùng chiều khi đổi cách loại hiệu ứng cố định. Độ nhạy với LEV và ngoại lệ trình bày ở mục 8 của báo cáo.</div></section><a href="#stata" onclick="showTab('stata');return false">↑ Mục lục Stata</a></div><div id="tab-b5"><section class="card"><h2>IV thanh khoản nhà cung cấp và phân tích bổ sung</h2><h3>SUPLIQ theo bảng I–O OECD năm 2019</h3>
+------------------------------------------------------------------------------</pre></div><div class="read"><b>Đọc kết quả:</b> Còn 5.522 quan sát của 1.427 công ty (loại năm đầu và các năm không có quan sát liền trước). Năm gốc là 2022 vì năm 2021 không có năm trước để trừ. Hệ số D1.TPR = −0,148 (p &lt; 0,001): <b>âm và có ý nghĩa</b>, cùng chiều và cùng độ lớn với FEM. Năm nào công ty tăng tỷ lệ phải trả so với năm trước thì ROA giảm. Kết quả cùng chiều khi đổi cách loại hiệu ứng cố định. Độ nhạy với LEV và ngoại lệ trình bày ở mục 8 của báo cáo.</div></section><section class="card"><h3>7. Ba biến phụ thuộc</h3><p><b>Mục tiêu:</b> so sánh ROA, ROS và Tobin’s Q. Giải nén bộ dữ liệu ở đầu trang trước khi chạy.</p><div class="step"><div class="step-head"><span class="step-no">Bước 7.1</span> Chạy đoạn code này <button type="button" class="btn copy-step">Sao chép</button></div><pre class="code stata-code"><code class="language-stata">* Three outcomes, 2021-2025. Run from the extracted directory.
+capture which winsor2
+if _rc ssc install winsor2
+capture which ebalance
+if _rc ssc install ebalance
+import delimited &quot;outcomes.csv&quot;, clear case(preserve) asdouble encoding(utf8)
+isid firm year
+assert _N == 6990
+assert abs(ROS-isa20/isa3)&lt;1e-7
+assert abs(TQ-(market_cap_vnd+bsa54)/bsa53)&lt;1e-7 if !missing(TQ)
+count if !missing(TQ)
+assert r(N)==2501
+clonevar ROS5=ROS
+winsor2 ROS5, cuts(5 95) replace
+winsor2 ROA ROS TQ Qnet TPR LIQ SIZ LEV TANG, cuts(1 99) replace
+generate double TLI=TPR*LIQ
+generate double TLD=TPR*DLI
+egen grp=group(io_sector)
+xtset firm year
+summarize ROA ROS TQ, detail
+preserve
+keep if !missing(ROA)
+xtset firm year
+* Model 1
+xtreg ROA TPR SIZ LEV TANG AGE i.year, fe
+estimates store fixed3
+xtreg ROA TPR SIZ LEV TANG AGE i.year, re
+estimates store random3
+capture noisily hausman fixed3 random3
+estimates drop fixed3 random3
+regress ROA TPR SIZ LEV TANG AGE i.year, vce(cluster firm)
+xtreg ROA TPR SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+xtreg ROA TPR SIZ LEV TANG AGE i.year, re vce(cluster firm)
+regress ROA TPR SIZ LEV TANG AGE i.year if !missing(TQ), vce(cluster firm)
+xtreg ROA TPR SIZ LEV TANG AGE i.year if !missing(TQ), fe vce(cluster firm)
+xtreg ROA TPR SIZ LEV TANG AGE i.year if !missing(TQ), re vce(cluster firm)
+* Model 2
+xtreg ROA TPR LIQ TLI SIZ LEV TANG AGE i.year, fe
+estimates store fixed3
+xtreg ROA TPR LIQ TLI SIZ LEV TANG AGE i.year, re
+estimates store random3
+capture noisily hausman fixed3 random3
+estimates drop fixed3 random3
+regress ROA TPR LIQ TLI SIZ LEV TANG AGE i.year, vce(cluster firm)
+xtreg ROA TPR LIQ TLI SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+xtreg ROA TPR LIQ TLI SIZ LEV TANG AGE i.year, re vce(cluster firm)
+regress ROA TPR LIQ TLI SIZ LEV TANG AGE i.year if !missing(TQ), vce(cluster firm)
+xtreg ROA TPR LIQ TLI SIZ LEV TANG AGE i.year if !missing(TQ), fe vce(cluster firm)
+xtreg ROA TPR LIQ TLI SIZ LEV TANG AGE i.year if !missing(TQ), re vce(cluster firm)
+* Model 3
+xtreg ROA TPR DLI TLD SIZ LEV TANG AGE i.year, fe
+estimates store fixed3
+xtreg ROA TPR DLI TLD SIZ LEV TANG AGE i.year, re
+estimates store random3
+capture noisily hausman fixed3 random3
+estimates drop fixed3 random3
+regress ROA TPR DLI TLD SIZ LEV TANG AGE i.year, vce(cluster firm)
+xtreg ROA TPR DLI TLD SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+xtreg ROA TPR DLI TLD SIZ LEV TANG AGE i.year, re vce(cluster firm)
+regress ROA TPR DLI TLD SIZ LEV TANG AGE i.year if !missing(TQ), vce(cluster firm)
+xtreg ROA TPR DLI TLD SIZ LEV TANG AGE i.year if !missing(TQ), fe vce(cluster firm)
+xtreg ROA TPR DLI TLD SIZ LEV TANG AGE i.year if !missing(TQ), re vce(cluster firm)
+regress D.ROA D.TPR D.SIZ D.LEV D.TANG i.year, vce(cluster firm)
+bysort firm: gen ny=_N
+xtreg ROA TPR SIZ LEV TANG AGE i.year if ny==5, fe vce(cluster firm)
+xtreg ROA TPR SIZ LEV TANG AGE i.year if icb2!=&quot;Bất động sản&quot;, fe vce(cluster firm)
+xtreg ROA TPR SIZ LEV TANG AGE i.year if !inlist(icb2,&quot;Bất động sản&quot;,&quot;Xây dựng và Vật liệu&quot;,&quot;Điện, nước &amp; xăng dầu khí đốt&quot;), fe vce(cluster firm)
+regress TPR SIZ LEV TANG AGE i.year
+predict double err, residuals
+summarize SIZ, meanonly
+gen double ZS=(SIZ-r(mean))*err
+summarize LEV, meanonly
+gen double ZV=(LEV-r(mean))*err
+summarize TANG, meanonly
+gen double ZT=(TANG-r(mean))*err
+summarize AGE, meanonly
+gen double ZA=(AGE-r(mean))*err
+ivregress 2sls ROA SIZ LEV TANG AGE i.year (TPR=ZS ZV ZT ZA), vce(cluster firm)
+summarize TPR, detail
+gen HTPR=TPR&gt;r(p50)
+ebalance HTPR SIZ LEV TANG AGE
+regress ROA HTPR SIZ LEV TANG AGE i.year [pw=_webal], vce(cluster firm)
+keep if !missing(SUPLIQ)
+gen double ZLI=SUPLIQ*LIQ
+xtset firm year
+regress TPR SUPLIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+test SUPLIQ
+regress ROA SUPLIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+test SUPLIQ
+ivregress 2sls ROA SIZ LEV TANG AGE i.year (TPR=SUPLIQ), vce(cluster grp)
+regress TPR SUPLIQ ZLI LIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+test SUPLIQ ZLI
+regress TLI SUPLIQ ZLI LIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+test SUPLIQ ZLI
+regress ROA SUPLIQ ZLI LIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+test SUPLIQ ZLI
+ivregress 2sls ROA LIQ SIZ LEV TANG AGE i.year (TPR TLI=SUPLIQ ZLI), vce(cluster grp)
+xtreg TPR SUPLIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+test SUPLIQ
+xtreg ROA SUPLIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+test SUPLIQ
+xtivreg ROA SIZ LEV TANG i.year (TPR=SUPLIQ), fe vce(cluster grp)
+xtreg TPR SUPLIQ ZLI LIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+test SUPLIQ ZLI
+xtreg TLI SUPLIQ ZLI LIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+test SUPLIQ ZLI
+xtreg ROA SUPLIQ ZLI LIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+test SUPLIQ ZLI
+xtivreg ROA LIQ SIZ LEV TANG i.year (TPR TLI=SUPLIQ ZLI), fe vce(cluster grp)
+restore
+preserve
+keep if !missing(ROS)
+xtset firm year
+* Model 1
+xtreg ROS TPR SIZ LEV TANG AGE i.year, fe
+estimates store fixed3
+xtreg ROS TPR SIZ LEV TANG AGE i.year, re
+estimates store random3
+capture noisily hausman fixed3 random3
+estimates drop fixed3 random3
+regress ROS TPR SIZ LEV TANG AGE i.year, vce(cluster firm)
+xtreg ROS TPR SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+xtreg ROS TPR SIZ LEV TANG AGE i.year, re vce(cluster firm)
+regress ROS TPR SIZ LEV TANG AGE i.year if !missing(TQ), vce(cluster firm)
+xtreg ROS TPR SIZ LEV TANG AGE i.year if !missing(TQ), fe vce(cluster firm)
+xtreg ROS TPR SIZ LEV TANG AGE i.year if !missing(TQ), re vce(cluster firm)
+* Model 2
+xtreg ROS TPR LIQ TLI SIZ LEV TANG AGE i.year, fe
+estimates store fixed3
+xtreg ROS TPR LIQ TLI SIZ LEV TANG AGE i.year, re
+estimates store random3
+capture noisily hausman fixed3 random3
+estimates drop fixed3 random3
+regress ROS TPR LIQ TLI SIZ LEV TANG AGE i.year, vce(cluster firm)
+xtreg ROS TPR LIQ TLI SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+xtreg ROS TPR LIQ TLI SIZ LEV TANG AGE i.year, re vce(cluster firm)
+regress ROS TPR LIQ TLI SIZ LEV TANG AGE i.year if !missing(TQ), vce(cluster firm)
+xtreg ROS TPR LIQ TLI SIZ LEV TANG AGE i.year if !missing(TQ), fe vce(cluster firm)
+xtreg ROS TPR LIQ TLI SIZ LEV TANG AGE i.year if !missing(TQ), re vce(cluster firm)
+* Model 3
+xtreg ROS TPR DLI TLD SIZ LEV TANG AGE i.year, fe
+estimates store fixed3
+xtreg ROS TPR DLI TLD SIZ LEV TANG AGE i.year, re
+estimates store random3
+capture noisily hausman fixed3 random3
+estimates drop fixed3 random3
+regress ROS TPR DLI TLD SIZ LEV TANG AGE i.year, vce(cluster firm)
+xtreg ROS TPR DLI TLD SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+xtreg ROS TPR DLI TLD SIZ LEV TANG AGE i.year, re vce(cluster firm)
+regress ROS TPR DLI TLD SIZ LEV TANG AGE i.year if !missing(TQ), vce(cluster firm)
+xtreg ROS TPR DLI TLD SIZ LEV TANG AGE i.year if !missing(TQ), fe vce(cluster firm)
+xtreg ROS TPR DLI TLD SIZ LEV TANG AGE i.year if !missing(TQ), re vce(cluster firm)
+regress D.ROS D.TPR D.SIZ D.LEV D.TANG i.year, vce(cluster firm)
+bysort firm: gen ny=_N
+xtreg ROS TPR SIZ LEV TANG AGE i.year if ny==5, fe vce(cluster firm)
+xtreg ROS TPR SIZ LEV TANG AGE i.year if icb2!=&quot;Bất động sản&quot;, fe vce(cluster firm)
+xtreg ROS TPR SIZ LEV TANG AGE i.year if !inlist(icb2,&quot;Bất động sản&quot;,&quot;Xây dựng và Vật liệu&quot;,&quot;Điện, nước &amp; xăng dầu khí đốt&quot;), fe vce(cluster firm)
+xtreg ROS5 TPR SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+xtreg ROS5 TPR LIQ TLI SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+regress TPR SIZ LEV TANG AGE i.year
+predict double err, residuals
+summarize SIZ, meanonly
+gen double ZS=(SIZ-r(mean))*err
+summarize LEV, meanonly
+gen double ZV=(LEV-r(mean))*err
+summarize TANG, meanonly
+gen double ZT=(TANG-r(mean))*err
+summarize AGE, meanonly
+gen double ZA=(AGE-r(mean))*err
+ivregress 2sls ROS SIZ LEV TANG AGE i.year (TPR=ZS ZV ZT ZA), vce(cluster firm)
+summarize TPR, detail
+gen HTPR=TPR&gt;r(p50)
+ebalance HTPR SIZ LEV TANG AGE
+regress ROS HTPR SIZ LEV TANG AGE i.year [pw=_webal], vce(cluster firm)
+keep if !missing(SUPLIQ)
+gen double ZLI=SUPLIQ*LIQ
+xtset firm year
+regress TPR SUPLIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+test SUPLIQ
+regress ROS SUPLIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+test SUPLIQ
+ivregress 2sls ROS SIZ LEV TANG AGE i.year (TPR=SUPLIQ), vce(cluster grp)
+regress TPR SUPLIQ ZLI LIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+test SUPLIQ ZLI
+regress TLI SUPLIQ ZLI LIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+test SUPLIQ ZLI
+regress ROS SUPLIQ ZLI LIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+test SUPLIQ ZLI
+ivregress 2sls ROS LIQ SIZ LEV TANG AGE i.year (TPR TLI=SUPLIQ ZLI), vce(cluster grp)
+xtreg TPR SUPLIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+test SUPLIQ
+xtreg ROS SUPLIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+test SUPLIQ
+xtivreg ROS SIZ LEV TANG i.year (TPR=SUPLIQ), fe vce(cluster grp)
+xtreg TPR SUPLIQ ZLI LIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+test SUPLIQ ZLI
+xtreg TLI SUPLIQ ZLI LIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+test SUPLIQ ZLI
+xtreg ROS SUPLIQ ZLI LIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+test SUPLIQ ZLI
+xtivreg ROS LIQ SIZ LEV TANG i.year (TPR TLI=SUPLIQ ZLI), fe vce(cluster grp)
+restore
+preserve
+keep if !missing(TQ)
+xtset firm year
+* Model 1
+xtreg TQ TPR SIZ LEV TANG AGE i.year, fe
+estimates store fixed3
+xtreg TQ TPR SIZ LEV TANG AGE i.year, re
+estimates store random3
+capture noisily hausman fixed3 random3
+estimates drop fixed3 random3
+regress TQ TPR SIZ LEV TANG AGE i.year, vce(cluster firm)
+xtreg TQ TPR SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+xtreg TQ TPR SIZ LEV TANG AGE i.year, re vce(cluster firm)
+* Model 2
+xtreg TQ TPR LIQ TLI SIZ LEV TANG AGE i.year, fe
+estimates store fixed3
+xtreg TQ TPR LIQ TLI SIZ LEV TANG AGE i.year, re
+estimates store random3
+capture noisily hausman fixed3 random3
+estimates drop fixed3 random3
+regress TQ TPR LIQ TLI SIZ LEV TANG AGE i.year, vce(cluster firm)
+xtreg TQ TPR LIQ TLI SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+xtreg TQ TPR LIQ TLI SIZ LEV TANG AGE i.year, re vce(cluster firm)
+* Model 3
+xtreg TQ TPR DLI TLD SIZ LEV TANG AGE i.year, fe
+estimates store fixed3
+xtreg TQ TPR DLI TLD SIZ LEV TANG AGE i.year, re
+estimates store random3
+capture noisily hausman fixed3 random3
+estimates drop fixed3 random3
+regress TQ TPR DLI TLD SIZ LEV TANG AGE i.year, vce(cluster firm)
+xtreg TQ TPR DLI TLD SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+xtreg TQ TPR DLI TLD SIZ LEV TANG AGE i.year, re vce(cluster firm)
+regress D.TQ D.TPR D.SIZ D.LEV D.TANG i.year, vce(cluster firm)
+bysort firm: gen ny=_N
+xtreg TQ TPR SIZ LEV TANG AGE i.year if ny==5, fe vce(cluster firm)
+xtreg TQ TPR SIZ LEV TANG AGE i.year if icb2!=&quot;Bất động sản&quot;, fe vce(cluster firm)
+xtreg TQ TPR SIZ LEV TANG AGE i.year if !inlist(icb2,&quot;Bất động sản&quot;,&quot;Xây dựng và Vật liệu&quot;,&quot;Điện, nước &amp; xăng dầu khí đốt&quot;), fe vce(cluster firm)
+xtreg Qnet TPR SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+xtreg Qnet TPR LIQ TLI SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+regress TPR SIZ LEV TANG AGE i.year
+predict double err, residuals
+summarize SIZ, meanonly
+gen double ZS=(SIZ-r(mean))*err
+summarize LEV, meanonly
+gen double ZV=(LEV-r(mean))*err
+summarize TANG, meanonly
+gen double ZT=(TANG-r(mean))*err
+summarize AGE, meanonly
+gen double ZA=(AGE-r(mean))*err
+ivregress 2sls TQ SIZ LEV TANG AGE i.year (TPR=ZS ZV ZT ZA), vce(cluster firm)
+summarize TPR, detail
+gen HTPR=TPR&gt;r(p50)
+ebalance HTPR SIZ LEV TANG AGE
+regress TQ HTPR SIZ LEV TANG AGE i.year [pw=_webal], vce(cluster firm)
+keep if !missing(SUPLIQ)
+gen double ZLI=SUPLIQ*LIQ
+xtset firm year
+regress TPR SUPLIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+test SUPLIQ
+regress TQ SUPLIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+test SUPLIQ
+ivregress 2sls TQ SIZ LEV TANG AGE i.year (TPR=SUPLIQ), vce(cluster grp)
+regress TPR SUPLIQ ZLI LIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+test SUPLIQ ZLI
+regress TLI SUPLIQ ZLI LIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+test SUPLIQ ZLI
+regress TQ SUPLIQ ZLI LIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+test SUPLIQ ZLI
+ivregress 2sls TQ LIQ SIZ LEV TANG AGE i.year (TPR TLI=SUPLIQ ZLI), vce(cluster grp)
+xtreg TPR SUPLIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+test SUPLIQ
+xtreg TQ SUPLIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+test SUPLIQ
+xtivreg TQ SIZ LEV TANG i.year (TPR=SUPLIQ), fe vce(cluster grp)
+xtreg TPR SUPLIQ ZLI LIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+test SUPLIQ ZLI
+xtreg TLI SUPLIQ ZLI LIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+test SUPLIQ ZLI
+xtreg TQ SUPLIQ ZLI LIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+test SUPLIQ ZLI
+xtivreg TQ LIQ SIZ LEV TANG i.year (TPR TLI=SUPLIQ ZLI), fe vce(cluster grp)
+restore
+</code></pre><p class="legend">Kết quả Stata (Python mô phỏng):</p><pre class="stata-out">. * Three outcomes, 2021-2025. Run from the extracted directory.
+&gt; capture which winsor2
+&gt; if _rc ssc install winsor2
+&gt; capture which ebalance
+&gt; if _rc ssc install ebalance
+&gt; import delimited &quot;outcomes.csv&quot;, clear case(preserve) asdouble encoding(utf8)
+&gt; isid firm year
+&gt; assert _N == 6990
+&gt; assert abs(ROS-isa20/isa3)&lt;1e-7
+&gt; assert abs(TQ-(market_cap_vnd+bsa54)/bsa53)&lt;1e-7 if !missing(TQ)
+&gt; count if !missing(TQ)
+&gt; assert r(N)==2501
+&gt; clonevar ROS5=ROS
+&gt; winsor2 ROS5, cuts(5 95) replace
+&gt; winsor2 ROA ROS TQ Qnet TPR LIQ SIZ LEV TANG, cuts(1 99) replace
+&gt; generate double TLI=TPR*LIQ
+&gt; generate double TLD=TPR*DLI
+&gt; egen grp=group(io_sector)
+&gt; xtset firm year
+&gt; summarize ROA ROS TQ, detail
+&gt; preserve
+&gt; keep if !missing(ROA)
+&gt; xtset firm year
+&gt; * Model 1
+&gt; xtreg ROA TPR SIZ LEV TANG AGE i.year, fe
+&gt; estimates store fixed3
+&gt; xtreg ROA TPR SIZ LEV TANG AGE i.year, re
+&gt; estimates store random3
+&gt; capture noisily hausman fixed3 random3
+&gt; estimates drop fixed3 random3
+&gt; regress ROA TPR SIZ LEV TANG AGE i.year, vce(cluster firm)
+&gt; xtreg ROA TPR SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+&gt; xtreg ROA TPR SIZ LEV TANG AGE i.year, re vce(cluster firm)
+&gt; regress ROA TPR SIZ LEV TANG AGE i.year if !missing(TQ), vce(cluster firm)
+&gt; xtreg ROA TPR SIZ LEV TANG AGE i.year if !missing(TQ), fe vce(cluster firm)
+&gt; xtreg ROA TPR SIZ LEV TANG AGE i.year if !missing(TQ), re vce(cluster firm)
+&gt; * Model 2
+&gt; xtreg ROA TPR LIQ TLI SIZ LEV TANG AGE i.year, fe
+&gt; estimates store fixed3
+&gt; xtreg ROA TPR LIQ TLI SIZ LEV TANG AGE i.year, re
+&gt; estimates store random3
+&gt; capture noisily hausman fixed3 random3
+&gt; estimates drop fixed3 random3
+&gt; regress ROA TPR LIQ TLI SIZ LEV TANG AGE i.year, vce(cluster firm)
+&gt; xtreg ROA TPR LIQ TLI SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+&gt; xtreg ROA TPR LIQ TLI SIZ LEV TANG AGE i.year, re vce(cluster firm)
+&gt; regress ROA TPR LIQ TLI SIZ LEV TANG AGE i.year if !missing(TQ), vce(cluster firm)
+&gt; xtreg ROA TPR LIQ TLI SIZ LEV TANG AGE i.year if !missing(TQ), fe vce(cluster firm)
+&gt; xtreg ROA TPR LIQ TLI SIZ LEV TANG AGE i.year if !missing(TQ), re vce(cluster firm)
+&gt; * Model 3
+&gt; xtreg ROA TPR DLI TLD SIZ LEV TANG AGE i.year, fe
+&gt; estimates store fixed3
+&gt; xtreg ROA TPR DLI TLD SIZ LEV TANG AGE i.year, re
+&gt; estimates store random3
+&gt; capture noisily hausman fixed3 random3
+&gt; estimates drop fixed3 random3
+&gt; regress ROA TPR DLI TLD SIZ LEV TANG AGE i.year, vce(cluster firm)
+&gt; xtreg ROA TPR DLI TLD SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+&gt; xtreg ROA TPR DLI TLD SIZ LEV TANG AGE i.year, re vce(cluster firm)
+&gt; regress ROA TPR DLI TLD SIZ LEV TANG AGE i.year if !missing(TQ), vce(cluster firm)
+&gt; xtreg ROA TPR DLI TLD SIZ LEV TANG AGE i.year if !missing(TQ), fe vce(cluster firm)
+&gt; xtreg ROA TPR DLI TLD SIZ LEV TANG AGE i.year if !missing(TQ), re vce(cluster firm)
+&gt; regress D.ROA D.TPR D.SIZ D.LEV D.TANG i.year, vce(cluster firm)
+&gt; bysort firm: gen ny=_N
+&gt; xtreg ROA TPR SIZ LEV TANG AGE i.year if ny==5, fe vce(cluster firm)
+&gt; xtreg ROA TPR SIZ LEV TANG AGE i.year if icb2!=&quot;Bất động sản&quot;, fe vce(cluster firm)
+&gt; xtreg ROA TPR SIZ LEV TANG AGE i.year if !inlist(icb2,&quot;Bất động sản&quot;,&quot;Xây dựng và Vật liệu&quot;,&quot;Điện, nước &amp; xăng dầu khí đốt&quot;), fe vce(cluster firm)
+&gt; regress TPR SIZ LEV TANG AGE i.year
+&gt; predict double err, residuals
+&gt; summarize SIZ, meanonly
+&gt; gen double ZS=(SIZ-r(mean))*err
+&gt; summarize LEV, meanonly
+&gt; gen double ZV=(LEV-r(mean))*err
+&gt; summarize TANG, meanonly
+&gt; gen double ZT=(TANG-r(mean))*err
+&gt; summarize AGE, meanonly
+&gt; gen double ZA=(AGE-r(mean))*err
+&gt; ivregress 2sls ROA SIZ LEV TANG AGE i.year (TPR=ZS ZV ZT ZA), vce(cluster firm)
+&gt; summarize TPR, detail
+&gt; gen HTPR=TPR&gt;r(p50)
+&gt; ebalance HTPR SIZ LEV TANG AGE
+&gt; regress ROA HTPR SIZ LEV TANG AGE i.year [pw=_webal], vce(cluster firm)
+&gt; keep if !missing(SUPLIQ)
+&gt; gen double ZLI=SUPLIQ*LIQ
+&gt; xtset firm year
+&gt; regress TPR SUPLIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+&gt; test SUPLIQ
+&gt; regress ROA SUPLIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+&gt; test SUPLIQ
+&gt; ivregress 2sls ROA SIZ LEV TANG AGE i.year (TPR=SUPLIQ), vce(cluster grp)
+&gt; regress TPR SUPLIQ ZLI LIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+&gt; test SUPLIQ ZLI
+&gt; regress TLI SUPLIQ ZLI LIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+&gt; test SUPLIQ ZLI
+&gt; regress ROA SUPLIQ ZLI LIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+&gt; test SUPLIQ ZLI
+&gt; ivregress 2sls ROA LIQ SIZ LEV TANG AGE i.year (TPR TLI=SUPLIQ ZLI), vce(cluster grp)
+&gt; xtreg TPR SUPLIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+&gt; test SUPLIQ
+&gt; xtreg ROA SUPLIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+&gt; test SUPLIQ
+&gt; xtivreg ROA SIZ LEV TANG i.year (TPR=SUPLIQ), fe vce(cluster grp)
+&gt; xtreg TPR SUPLIQ ZLI LIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+&gt; test SUPLIQ ZLI
+&gt; xtreg TLI SUPLIQ ZLI LIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+&gt; test SUPLIQ ZLI
+&gt; xtreg ROA SUPLIQ ZLI LIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+&gt; test SUPLIQ ZLI
+&gt; xtivreg ROA LIQ SIZ LEV TANG i.year (TPR TLI=SUPLIQ ZLI), fe vce(cluster grp)
+&gt; restore
+&gt; preserve
+&gt; keep if !missing(ROS)
+&gt; xtset firm year
+&gt; * Model 1
+&gt; xtreg ROS TPR SIZ LEV TANG AGE i.year, fe
+&gt; estimates store fixed3
+&gt; xtreg ROS TPR SIZ LEV TANG AGE i.year, re
+&gt; estimates store random3
+&gt; capture noisily hausman fixed3 random3
+&gt; estimates drop fixed3 random3
+&gt; regress ROS TPR SIZ LEV TANG AGE i.year, vce(cluster firm)
+&gt; xtreg ROS TPR SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+&gt; xtreg ROS TPR SIZ LEV TANG AGE i.year, re vce(cluster firm)
+&gt; regress ROS TPR SIZ LEV TANG AGE i.year if !missing(TQ), vce(cluster firm)
+&gt; xtreg ROS TPR SIZ LEV TANG AGE i.year if !missing(TQ), fe vce(cluster firm)
+&gt; xtreg ROS TPR SIZ LEV TANG AGE i.year if !missing(TQ), re vce(cluster firm)
+&gt; * Model 2
+&gt; xtreg ROS TPR LIQ TLI SIZ LEV TANG AGE i.year, fe
+&gt; estimates store fixed3
+&gt; xtreg ROS TPR LIQ TLI SIZ LEV TANG AGE i.year, re
+&gt; estimates store random3
+&gt; capture noisily hausman fixed3 random3
+&gt; estimates drop fixed3 random3
+&gt; regress ROS TPR LIQ TLI SIZ LEV TANG AGE i.year, vce(cluster firm)
+&gt; xtreg ROS TPR LIQ TLI SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+&gt; xtreg ROS TPR LIQ TLI SIZ LEV TANG AGE i.year, re vce(cluster firm)
+&gt; regress ROS TPR LIQ TLI SIZ LEV TANG AGE i.year if !missing(TQ), vce(cluster firm)
+&gt; xtreg ROS TPR LIQ TLI SIZ LEV TANG AGE i.year if !missing(TQ), fe vce(cluster firm)
+&gt; xtreg ROS TPR LIQ TLI SIZ LEV TANG AGE i.year if !missing(TQ), re vce(cluster firm)
+&gt; * Model 3
+&gt; xtreg ROS TPR DLI TLD SIZ LEV TANG AGE i.year, fe
+&gt; estimates store fixed3
+&gt; xtreg ROS TPR DLI TLD SIZ LEV TANG AGE i.year, re
+&gt; estimates store random3
+&gt; capture noisily hausman fixed3 random3
+&gt; estimates drop fixed3 random3
+&gt; regress ROS TPR DLI TLD SIZ LEV TANG AGE i.year, vce(cluster firm)
+&gt; xtreg ROS TPR DLI TLD SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+&gt; xtreg ROS TPR DLI TLD SIZ LEV TANG AGE i.year, re vce(cluster firm)
+&gt; regress ROS TPR DLI TLD SIZ LEV TANG AGE i.year if !missing(TQ), vce(cluster firm)
+&gt; xtreg ROS TPR DLI TLD SIZ LEV TANG AGE i.year if !missing(TQ), fe vce(cluster firm)
+&gt; xtreg ROS TPR DLI TLD SIZ LEV TANG AGE i.year if !missing(TQ), re vce(cluster firm)
+&gt; regress D.ROS D.TPR D.SIZ D.LEV D.TANG i.year, vce(cluster firm)
+&gt; bysort firm: gen ny=_N
+&gt; xtreg ROS TPR SIZ LEV TANG AGE i.year if ny==5, fe vce(cluster firm)
+&gt; xtreg ROS TPR SIZ LEV TANG AGE i.year if icb2!=&quot;Bất động sản&quot;, fe vce(cluster firm)
+&gt; xtreg ROS TPR SIZ LEV TANG AGE i.year if !inlist(icb2,&quot;Bất động sản&quot;,&quot;Xây dựng và Vật liệu&quot;,&quot;Điện, nước &amp; xăng dầu khí đốt&quot;), fe vce(cluster firm)
+&gt; xtreg ROS5 TPR SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+&gt; xtreg ROS5 TPR LIQ TLI SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+&gt; regress TPR SIZ LEV TANG AGE i.year
+&gt; predict double err, residuals
+&gt; summarize SIZ, meanonly
+&gt; gen double ZS=(SIZ-r(mean))*err
+&gt; summarize LEV, meanonly
+&gt; gen double ZV=(LEV-r(mean))*err
+&gt; summarize TANG, meanonly
+&gt; gen double ZT=(TANG-r(mean))*err
+&gt; summarize AGE, meanonly
+&gt; gen double ZA=(AGE-r(mean))*err
+&gt; ivregress 2sls ROS SIZ LEV TANG AGE i.year (TPR=ZS ZV ZT ZA), vce(cluster firm)
+&gt; summarize TPR, detail
+&gt; gen HTPR=TPR&gt;r(p50)
+&gt; ebalance HTPR SIZ LEV TANG AGE
+&gt; regress ROS HTPR SIZ LEV TANG AGE i.year [pw=_webal], vce(cluster firm)
+&gt; keep if !missing(SUPLIQ)
+&gt; gen double ZLI=SUPLIQ*LIQ
+&gt; xtset firm year
+&gt; regress TPR SUPLIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+&gt; test SUPLIQ
+&gt; regress ROS SUPLIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+&gt; test SUPLIQ
+&gt; ivregress 2sls ROS SIZ LEV TANG AGE i.year (TPR=SUPLIQ), vce(cluster grp)
+&gt; regress TPR SUPLIQ ZLI LIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+&gt; test SUPLIQ ZLI
+&gt; regress TLI SUPLIQ ZLI LIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+&gt; test SUPLIQ ZLI
+&gt; regress ROS SUPLIQ ZLI LIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+&gt; test SUPLIQ ZLI
+&gt; ivregress 2sls ROS LIQ SIZ LEV TANG AGE i.year (TPR TLI=SUPLIQ ZLI), vce(cluster grp)
+&gt; xtreg TPR SUPLIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+&gt; test SUPLIQ
+&gt; xtreg ROS SUPLIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+&gt; test SUPLIQ
+&gt; xtivreg ROS SIZ LEV TANG i.year (TPR=SUPLIQ), fe vce(cluster grp)
+&gt; xtreg TPR SUPLIQ ZLI LIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+&gt; test SUPLIQ ZLI
+&gt; xtreg TLI SUPLIQ ZLI LIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+&gt; test SUPLIQ ZLI
+&gt; xtreg ROS SUPLIQ ZLI LIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+&gt; test SUPLIQ ZLI
+&gt; xtivreg ROS LIQ SIZ LEV TANG i.year (TPR TLI=SUPLIQ ZLI), fe vce(cluster grp)
+&gt; restore
+&gt; preserve
+&gt; keep if !missing(TQ)
+&gt; xtset firm year
+&gt; * Model 1
+&gt; xtreg TQ TPR SIZ LEV TANG AGE i.year, fe
+&gt; estimates store fixed3
+&gt; xtreg TQ TPR SIZ LEV TANG AGE i.year, re
+&gt; estimates store random3
+&gt; capture noisily hausman fixed3 random3
+&gt; estimates drop fixed3 random3
+&gt; regress TQ TPR SIZ LEV TANG AGE i.year, vce(cluster firm)
+&gt; xtreg TQ TPR SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+&gt; xtreg TQ TPR SIZ LEV TANG AGE i.year, re vce(cluster firm)
+&gt; * Model 2
+&gt; xtreg TQ TPR LIQ TLI SIZ LEV TANG AGE i.year, fe
+&gt; estimates store fixed3
+&gt; xtreg TQ TPR LIQ TLI SIZ LEV TANG AGE i.year, re
+&gt; estimates store random3
+&gt; capture noisily hausman fixed3 random3
+&gt; estimates drop fixed3 random3
+&gt; regress TQ TPR LIQ TLI SIZ LEV TANG AGE i.year, vce(cluster firm)
+&gt; xtreg TQ TPR LIQ TLI SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+&gt; xtreg TQ TPR LIQ TLI SIZ LEV TANG AGE i.year, re vce(cluster firm)
+&gt; * Model 3
+&gt; xtreg TQ TPR DLI TLD SIZ LEV TANG AGE i.year, fe
+&gt; estimates store fixed3
+&gt; xtreg TQ TPR DLI TLD SIZ LEV TANG AGE i.year, re
+&gt; estimates store random3
+&gt; capture noisily hausman fixed3 random3
+&gt; estimates drop fixed3 random3
+&gt; regress TQ TPR DLI TLD SIZ LEV TANG AGE i.year, vce(cluster firm)
+&gt; xtreg TQ TPR DLI TLD SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+&gt; xtreg TQ TPR DLI TLD SIZ LEV TANG AGE i.year, re vce(cluster firm)
+&gt; regress D.TQ D.TPR D.SIZ D.LEV D.TANG i.year, vce(cluster firm)
+&gt; bysort firm: gen ny=_N
+&gt; xtreg TQ TPR SIZ LEV TANG AGE i.year if ny==5, fe vce(cluster firm)
+&gt; xtreg TQ TPR SIZ LEV TANG AGE i.year if icb2!=&quot;Bất động sản&quot;, fe vce(cluster firm)
+&gt; xtreg TQ TPR SIZ LEV TANG AGE i.year if !inlist(icb2,&quot;Bất động sản&quot;,&quot;Xây dựng và Vật liệu&quot;,&quot;Điện, nước &amp; xăng dầu khí đốt&quot;), fe vce(cluster firm)
+&gt; xtreg Qnet TPR SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+&gt; xtreg Qnet TPR LIQ TLI SIZ LEV TANG AGE i.year, fe vce(cluster firm)
+&gt; regress TPR SIZ LEV TANG AGE i.year
+&gt; predict double err, residuals
+&gt; summarize SIZ, meanonly
+&gt; gen double ZS=(SIZ-r(mean))*err
+&gt; summarize LEV, meanonly
+&gt; gen double ZV=(LEV-r(mean))*err
+&gt; summarize TANG, meanonly
+&gt; gen double ZT=(TANG-r(mean))*err
+&gt; summarize AGE, meanonly
+&gt; gen double ZA=(AGE-r(mean))*err
+&gt; ivregress 2sls TQ SIZ LEV TANG AGE i.year (TPR=ZS ZV ZT ZA), vce(cluster firm)
+&gt; summarize TPR, detail
+&gt; gen HTPR=TPR&gt;r(p50)
+&gt; ebalance HTPR SIZ LEV TANG AGE
+&gt; regress TQ HTPR SIZ LEV TANG AGE i.year [pw=_webal], vce(cluster firm)
+&gt; keep if !missing(SUPLIQ)
+&gt; gen double ZLI=SUPLIQ*LIQ
+&gt; xtset firm year
+&gt; regress TPR SUPLIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+&gt; test SUPLIQ
+&gt; regress TQ SUPLIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+&gt; test SUPLIQ
+&gt; ivregress 2sls TQ SIZ LEV TANG AGE i.year (TPR=SUPLIQ), vce(cluster grp)
+&gt; regress TPR SUPLIQ ZLI LIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+&gt; test SUPLIQ ZLI
+&gt; regress TLI SUPLIQ ZLI LIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+&gt; test SUPLIQ ZLI
+&gt; regress TQ SUPLIQ ZLI LIQ SIZ LEV TANG AGE i.year, vce(cluster grp)
+&gt; test SUPLIQ ZLI
+&gt; ivregress 2sls TQ LIQ SIZ LEV TANG AGE i.year (TPR TLI=SUPLIQ ZLI), vce(cluster grp)
+&gt; xtreg TPR SUPLIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+&gt; test SUPLIQ
+&gt; xtreg TQ SUPLIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+&gt; test SUPLIQ
+&gt; xtivreg TQ SIZ LEV TANG i.year (TPR=SUPLIQ), fe vce(cluster grp)
+&gt; xtreg TPR SUPLIQ ZLI LIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+&gt; test SUPLIQ ZLI
+&gt; xtreg TLI SUPLIQ ZLI LIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+&gt; test SUPLIQ ZLI
+&gt; xtreg TQ SUPLIQ ZLI LIQ SIZ LEV TANG i.year, fe vce(cluster grp)
+&gt; test SUPLIQ ZLI
+&gt; xtivreg TQ LIQ SIZ LEV TANG i.year (TPR TLI=SUPLIQ ZLI), fe vce(cluster grp)
+&gt; restore
+&gt;</pre></div><div class="read"><b>Đọc kết quả:</b> 
+<h3>ROA, ROS và Tobin’s Q · So sánh ba biến phụ thuộc</h3>
+<p>ROA đo lợi nhuận sau thuế trên tài sản. ROS đo lợi nhuận sau thuế trên doanh thu thuần. Tobin’s Q (TQ) xấp xỉ bằng vốn hóa cuối năm cộng tổng nợ phải trả, chia tổng tài sản. ROA là thước đo chính. ROS và TQ là hai phân tích mở rộng.</p>
+<a class="dl" href="supplier_network.zip" download>Tải dữ liệu ba biến, kết quả chi tiết và mã Stata</a>
+<h4>FEM trên từng mẫu có dữ liệu</h4>
+<div class="scroll"><table class="data"><thead><tr><th>Biến phụ thuộc</th><th>Quan sát</th><th>Công ty</th><th>M1 · TPR</th><th>M2 · TPR × LIQ</th><th>M3 · TPR × DLI</th></tr></thead><tbody><tr><td>ROA</td><td>6.990</td><td>1.449</td><td>−0,1086<br><small>p &lt; 0,001</small></td><td>0,0536<br><small>p = 0,006</small></td><td>0,0344<br><small>p = 0,422</small></td></tr><tr><td>ROS</td><td>6.990</td><td>1.449</td><td>−0,5885<br><small>p = 0,001</small></td><td>0,3694<br><small>p = 0,002</small></td><td>−0,2725<br><small>p = 0,328</small></td></tr><tr><td>TQ</td><td>2.501</td><td>601</td><td>0,0062<br><small>p = 0,965</small></td><td>−0,3508<br><small>p = 0,131</small></td><td>−0,9372<br><small>p = 0,003</small></td></tr></tbody></table></div>
+<p>Mỗi cột hiển thị hệ số và giá trị p của một mô hình riêng. M1 xét TPR, M2 tương tác với thanh khoản liên tục, M3 dùng DLI = 1 khi LIQ ≥ 1. Cả ba kiểm soát quy mô, nợ vay, tài sản cố định, hiệu ứng công ty và năm. AGE đồng tuyến với hiệu ứng cố định. Sai số chuẩn gom theo công ty. Các biến liên tục trừ AGE được chặn ở phân vị 1 và 99 trước khi giới hạn mẫu.</p>
+<h4>FEM trên cùng 2.501 quan sát có đủ ba biến</h4>
+<div class="scroll"><table class="data"><thead><tr><th>Biến phụ thuộc</th><th>Quan sát</th><th>Công ty</th><th>M1 · TPR</th><th>M2 · TPR × LIQ</th><th>M3 · TPR × DLI</th></tr></thead><tbody><tr><td>ROA</td><td>2.501</td><td>601</td><td>−0,0739<br><small>p = 0,004</small></td><td>0,0646<br><small>p = 0,013</small></td><td>−0,0098<br><small>p = 0,891</small></td></tr><tr><td>ROS</td><td>2.501</td><td>601</td><td>−0,3959<br><small>p &lt; 0,001</small></td><td>0,2694<br><small>p = 0,110</small></td><td>−0,2358<br><small>p = 0,657</small></td></tr><tr><td>TQ</td><td>2.501</td><td>601</td><td>0,0062<br><small>p = 0,965</small></td><td>−0,3508<br><small>p = 0,131</small></td><td>−0,9372<br><small>p = 0,003</small></td></tr></tbody></table></div>
+<div class="read"><b>TPR cao hơn đi kèm ROA và ROS thấp hơn.</b> Với TQ, hệ số M1 gần 0 và chưa có ý nghĩa thống kê. Tương tác liên tục trong M2 còn có ý nghĩa ở mức 5% với ROA. Với ROS, p tăng lên 0,110 trên mẫu chung. Tương tác âm của TQ trong M3 chỉ xuất hiện có ý nghĩa khi chia nhóm theo ngưỡng thanh khoản. Đây là kết quả thăm dò, chưa hiệu chỉnh cho nhiều phép thử.</div>
+<details><summary>Nguồn vốn hóa và số quan sát từng năm</summary>
+<div class="scroll"><table class="data"><thead><tr><th>Năm</th><th>ROA</th><th>ROS</th><th>TQ</th><th>Tỷ lệ ghép TQ</th></tr></thead><tbody><tr><td>2021</td><td>1382</td><td>1382</td><td>522</td><td>37,8%</td></tr><tr><td>2022</td><td>1401</td><td>1401</td><td>466</td><td>33,3%</td></tr><tr><td>2023</td><td>1403</td><td>1403</td><td>500</td><td>35,6%</td></tr><tr><td>2024</td><td>1401</td><td>1401</td><td>509</td><td>36,3%</td></tr><tr><td>2025</td><td>1403</td><td>1403</td><td>504</td><td>35,9%</td></tr></tbody></table></div>
+<p>Nguồn tài chính Vietcap. Vốn hóa theo bảng lịch sử <a href="https://stockanalysis.com/quote/hose/FPT/market-cap/">Stock Analysis</a> của từng mã, quy đổi về VND từ số đã làm tròn. Ngày chốt lần lượt là 31/12/2021, 30/12/2022, 29/12/2023, 31/12/2024 và 31/12/2025. Tệp outcomes.csv lưu đường dẫn, ngày và giá trị gốc. Có 2.502 dòng ghép đúng ngày, loại KSD năm 2022 do chênh lệch cân đối vượt 0,5% tổng tài sản. Các dòng thiếu giữ trống.</p>
+<p>Mẫu TQ chỉ gồm mã ghép được trên HOSE và HNX. Phạm vi này có thể thiên về cổ phiếu giao dịch thường xuyên. Có 34 công ty chỉ có một năm, không cung cấp biến thiên trong công ty cho FEM. Chưa xác minh ngày cuối niên độ riêng cho từng công ty.</p></details>
+<details><summary>OLS gộp, REM và kiểm tra lựa chọn mô hình</summary>
+<h4>OLS gộp</h4><div class="scroll"><table class="data"><thead><tr><th>Biến phụ thuộc</th><th>Quan sát</th><th>Công ty</th><th>M1 · TPR</th><th>M2 · TPR × LIQ</th><th>M3 · TPR × DLI</th></tr></thead><tbody><tr><td>ROA</td><td>6.990</td><td>1.449</td><td>−0,1192<br><small>p &lt; 0,001</small></td><td>0,0784<br><small>p &lt; 0,001</small></td><td>0,0570<br><small>p = 0,165</small></td></tr><tr><td>ROS</td><td>6.990</td><td>1.449</td><td>−0,6172<br><small>p &lt; 0,001</small></td><td>0,2812<br><small>p = 0,041</small></td><td>0,3232<br><small>p = 0,296</small></td></tr><tr><td>TQ</td><td>2.501</td><td>601</td><td>−0,4494<br><small>p = 0,003</small></td><td>−0,2593<br><small>p = 0,211</small></td><td>−0,2030<br><small>p = 0,630</small></td></tr></tbody></table></div><h4>REM</h4><div class="scroll"><table class="data"><thead><tr><th>Biến phụ thuộc</th><th>Quan sát</th><th>Công ty</th><th>M1 · TPR</th><th>M2 · TPR × LIQ</th><th>M3 · TPR × DLI</th></tr></thead><tbody><tr><td>ROA</td><td>6.990</td><td>1.449</td><td>−0,1105<br><small>p &lt; 0,001</small></td><td>0,0676<br><small>p &lt; 0,001</small></td><td>0,0655<br><small>p = 0,049</small></td></tr><tr><td>ROS</td><td>6.990</td><td>1.449</td><td>−0,5831<br><small>p &lt; 0,001</small></td><td>0,3336<br><small>p = 0,002</small></td><td>0,1866<br><small>p = 0,443</small></td></tr><tr><td>TQ</td><td>2.501</td><td>601</td><td>−0,2802<br><small>p = 0,008</small></td><td>−0,3169<br><small>p = 0,108</small></td><td>−0,7259<br><small>p = 0,005</small></td></tr></tbody></table></div>
+<p>Hausman cổ điển có cảnh báo ma trận chênh lệch phương sai không xác định dương ở các mô hình. Không dựa riêng vào giá trị p này để chọn mô hình. Dùng FEM để so sánh cùng một doanh nghiệp qua thời gian. Hệ số đầy đủ, sai số chuẩn và kết quả trên mẫu chung nằm trong các tệp outcomes_*.csv.</p></details>
+<details><summary>Kiểm tra độ nhạy và các phương pháp bổ sung</summary>
+<div class="scroll"><table class="data"><thead><tr><th>Biến thể</th><th>TPR · M1</th><th>TPR × LIQ · M2</th></tr></thead><tbody><tr><td>ROS chặn p5–p95</td><td>−0,1620<br><small>p &lt; 0,001</small></td><td>0,0422<br><small>p = 0,147</small></td></tr><tr><td>Q trừ phải trả người bán / tài sản</td><td>−0,9785<br><small>p &lt; 0,001</small></td><td>−0,3311<br><small>p = 0,155</small></td></tr></tbody></table></div>
+<p>Khi chặn ROS mạnh hơn, tương tác không còn ý nghĩa ở mức 5%. Vì nợ phải trả chứa khoản phải trả người bán, trừ TPR khỏi Q làm hệ số M1 giảm gần một đơn vị theo đại số. Đây chỉ là minh họa sự chồng lấn kế toán, không phải bằng chứng độc lập.</p>
+<div class="scroll"><table class="data"><thead><tr><th>Biến</th><th>Sai phân</th><th>Đủ 5 năm</th><th>Bỏ BĐS</th><th>Bỏ 3 ngành</th><th>Lewbel</th><th>Entropy · HTPR</th></tr></thead><tbody><tr><td>ROA</td><td>−0,1484<br><small>p &lt; 0,001</small></td><td>−0,1013<br><small>p &lt; 0,001</small></td><td>−0,1212<br><small>p &lt; 0,001</small></td><td>−0,1245<br><small>p &lt; 0,001</small></td><td>−0,1135<br><small>p = 0,016</small></td><td>−0,0144<br><small>p &lt; 0,001</small></td></tr><tr><td>ROS</td><td>−0,7087<br><small>p &lt; 0,001</small></td><td>−0,4573<br><small>p = 0,002</small></td><td>−0,6020<br><small>p &lt; 0,001</small></td><td>−0,5955<br><small>p = 0,005</small></td><td>−0,9210<br><small>p = 0,016</small></td><td>−0,0982<br><small>p &lt; 0,001</small></td></tr><tr><td>TQ</td><td>0,0399<br><small>p = 0,799</small></td><td>−0,0469<br><small>p = 0,785</small></td><td>0,0029<br><small>p = 0,984</small></td><td>−0,0992<br><small>p = 0,571</small></td><td>−0,4799<br><small>p = 0,196</small></td><td>−0,0655<br><small>p = 0,069</small></td></tr></tbody></table></div>
+<p>Ba ngành là bất động sản, xây dựng và vật liệu, điện nước và xăng dầu khí đốt. Entropy so sánh nhóm TPR trên trung vị với phần còn lại sau cân bằng đặc điểm quan sát được.</p></details>
+<h4>IV thanh khoản nhà cung cấp · SUPLIQ</h4><div class="scroll"><table class="data"><thead><tr><th>Biến</th><th>N</th><th>Cụm</th><th>F bước 1</th><th>TPR IV (SE)</th><th>p AR</th><th>KP F · H2</th><th>TPR × LIQ IV (SE)</th><th>p AR chung</th></tr></thead><tbody><tr><td>ROA</td><td>1.958</td><td>16</td><td>0,53</td><td>0,271 (1,966)</td><td>0,886</td><td>0,22</td><td>2,142 (3,494)</td><td>0,123</td></tr><tr><td>ROS</td><td>1.958</td><td>16</td><td>0,53</td><td>−1,244 (4,854)</td><td>0,805</td><td>0,22</td><td>1,736 (8,330)</td><td>0,951</td></tr><tr><td>TQ</td><td>723</td><td>16</td><td>3,45</td><td>−6,192 (5,234)</td><td>0,342</td><td>0,89</td><td>1,255 (3,069)</td><td>0,419</td></tr></tbody></table></div>
+<p>Công cụ yếu với cả ba biến. Kiểm định Anderson–Rubin (AR) chưa bác bỏ giả thuyết hệ số bằng 0 ở mức 5% trong H1. Không diễn giải nhân quả. Mục 9 trình bày cách dựng công cụ.</p>
+<details><summary>IV gộp và cách chạy lại</summary><div class="scroll"><table class="data"><thead><tr><th>Biến</th><th>N</th><th>Cụm</th><th>F bước 1</th><th>TPR IV (SE)</th><th>p AR</th><th>KP F · H2</th><th>TPR × LIQ IV (SE)</th><th>p AR chung</th></tr></thead><tbody><tr><td>ROA</td><td>1.958</td><td>16</td><td>0,95</td><td>−0,948 (0,655)</td><td>0,212</td><td>0,44</td><td>0,542 (1,384)</td><td>0,022</td></tr><tr><td>ROS</td><td>1.958</td><td>16</td><td>0,95</td><td>−0,885 (2,267)</td><td>0,763</td><td>0,44</td><td>−6,251 (7,570)</td><td>0,078</td></tr><tr><td>TQ</td><td>723</td><td>16</td><td>1,34</td><td>0,922 (4,333)</td><td>0,807</td><td>1,71</td><td>4,264 (7,632)</td><td>0,650</td></tr></tbody></table></div><p>Giải nén và chạy outcomes.do. Các chỉ số KP, SW được tính riêng bằng Python. Toàn bộ kết quả do Python mô phỏng Stata, chưa đối chiếu trên Stata.</p></details></div></section><a href="#stata" onclick="showTab('stata');return false">↑ Mục lục Stata</a></div><div id="tab-b5"><section class="card"><h2>IV thanh khoản nhà cung cấp và phân tích bổ sung</h2><h3>SUPLIQ theo bảng I–O OECD năm 2019</h3>
 <p>Giải nén <a href="supplier_network.zip" download>bộ dữ liệu và mã SUPLIQ</a>. Dùng network_panel.csv cho phần IV. Các phân tích bổ sung dùng raw_data.csv của toàn mẫu.</p></section><section class="card"><h3>1. Chuẩn bị dữ liệu IV nhà cung cấp</h3><p><b>Mục tiêu:</b> winsor toàn mẫu trước khi lọc.</p><div class="step"><div class="step-head"><span class="step-no">Bước 1.1</span> Chạy đoạn code này <button type="button" class="btn copy-step">Sao chép</button></div><pre class="code stata-code"><code class="language-stata">import delimited &quot;network_panel.csv&quot;, clear encoding(&quot;utf-8&quot;) case(preserve) asdouble
 winsor2 ROA TPR LIQ SIZ LEV TANG, cuts(1 99) replace
 count if !missing(SUPLIQ)</code></pre><p class="legend">Kết quả Stata (Python mô phỏng):</p><pre class="stata-out">. import delimited &quot;network_panel.csv&quot;, clear encoding(&quot;utf-8&quot;) case(preserve) asdouble
